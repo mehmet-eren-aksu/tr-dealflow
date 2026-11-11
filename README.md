@@ -2,7 +2,7 @@
 
 A structured database of Turkish startup funding rounds and acquisitions, built from news articles with an LLM, and a short analysis of what it shows.
 
-**Interactive map (Turkish):** https://maksu24-tech.github.io/tr-dealflow/
+**Interactive map (Turkish):** https://mehmet-eren-aksu.github.io/tr-dealflow/
 
 ## Key finding: most rounds are reported without the basics
 
