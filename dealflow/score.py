@@ -22,7 +22,8 @@ STAGE_TR = {"ön tohum": "pre_seed", "tohum": "seed", "seri a": "series_a", "ser
 LINK_TR = {"türkiye merkezli": "hq_turkey", "yurtdışında türk kurucu": "turkish_founders",
            "sadece türk yatırımcı": "turkish_investor", "yok": "none"}
 FIELDS = ["deal_detected", "company", "stage", "amount", "lead_investors", "turkey_link"]
-NOISE = re.compile(r"\b(vc|ventures?|capital|partners|gsyf|fund|holding|a\.ş\.|inc|ltd|group|management)\b")
+# Lookarounds instead of \b, which fails after the final dot of "a.ş.".
+NOISE = re.compile(r"(?<!\w)(vc|ventures?|capital|partners|gsyf|fund|holding|a\.ş\.?|inc|ltd|group|management)(?!\w)")
 
 
 def _name(s: str) -> str:
