@@ -22,7 +22,8 @@ STAGE_TR = {"ön tohum": "pre_seed", "tohum": "seed", "seri a": "series_a", "ser
 LINK_TR = {"türkiye merkezli": "hq_turkey", "yurtdışında türk kurucu": "turkish_founders",
            "sadece türk yatırımcı": "turkish_investor", "yok": "none"}
 FIELDS = ["deal_detected", "company", "stage", "amount", "lead_investors", "turkey_link"]
-NOISE = re.compile(r"\b(vc|ventures?|capital|partners|gsyf|fund|holding|a\.ş\.|inc|ltd|group|management)\b")
+# Lookarounds instead of \b, which fails after the final dot of "a.ş.".
+NOISE = re.compile(r"(?<!\w)(vc|ventures?|capital|partners|gsyf|fund|holding|a\.ş\.?|inc|ltd|group|management)(?!\w)")
 
 
 def _name(s: str) -> str:
@@ -34,7 +35,14 @@ def same_name(a: str, b: str) -> bool:
     x, y = _name(a), _name(b)
     if not x or not y:
         return False
-    return x == y or x in y or y in x or SequenceMatcher(None, x, y).ratio() >= 0.85
+    if x == y:
+        return True
+    # One name may be a shorter form of the other ("bek" vs "bek ventures"), but only with whole
+    # words: "ak" must not match "akkök holding".
+    wx, wy = set(x.split()), set(y.split())
+    if wx <= wy or wy <= wx:
+        return True
+    return SequenceMatcher(None, x, y).ratio() >= 0.85  # small typos
 
 
 def same_set(truth: list[str], pred: list[str]) -> bool:
@@ -42,10 +50,29 @@ def same_set(truth: list[str], pred: list[str]) -> bool:
            all(any(same_name(p, t) for t in truth) for p in pred)
 
 
+MULTIPLIERS = {"bin": 1e3, "milyon": 1e6, "mn": 1e6, "milyar": 1e9, "mr": 1e9}
+
+
 def _amount(v):
-    if v is None or str(v).strip() == "":
+    """Parse a label cell. Excel numbers pass through; text is read in Turkish format:
+    "2,75 milyon" -> 2750000, "2.750.000" -> 2750000, "1.500" -> 1500."""
+    if v is None:
         return None
-    return float(re.sub(r"[^\d.]", "", str(v)))
+    if isinstance(v, (int, float)):
+        return float(v)
+    text = str(v).strip().lower()
+    unit = next((m for w, m in MULTIPLIERS.items() if re.search(rf"\d\s*{w}\b", text)), 1)
+    num = re.sub(r"[^\d.,]", "", text)
+    if not re.search(r"\d", num):
+        return None
+    if "," in num and "." in num:      # the separator that comes last is the decimal one
+        dec = "," if num.rfind(",") > num.rfind(".") else "."
+        num = num.replace("." if dec == "," else ",", "").replace(dec, ".")
+    elif "," in num:                   # Turkish decimal comma, unless used as a thousands separator
+        num = num.replace(",", "") if num.count(",") > 1 else num.replace(",", ".")
+    elif num.count(".") > 1 or re.fullmatch(r"\d{1,3}\.\d{3}", num):
+        num = num.replace(".", "")     # Turkish thousands dots: "2.750.000", "1.500"
+    return float(num) * unit
 
 
 def load_labels(path):

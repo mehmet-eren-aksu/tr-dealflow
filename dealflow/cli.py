@@ -3,19 +3,21 @@
     python -m dealflow fetch --since 2025-01-01
     python -m dealflow extract --limit 20
     python -m dealflow stats
+    python -m dealflow export
     python -m dealflow sample-for-labeling --n 150
 """
 import argparse
 import csv
 import random
 import sys
+from contextlib import closing
+from pathlib import Path
 
 from . import db, sources
 from .extract import MODEL, PROVIDER, extract_deals
 
 
-def cmd_fetch(args):
-    conn = db.connect(args.db)
+def cmd_fetch(args, conn):
     batches = []
     print("Fetching Egirişim ...")
     batches += sources.fetch_egirisim(since=args.since)
@@ -24,13 +26,16 @@ def cmd_fetch(args):
         batches += sources.fetch_webrazzi()
     except Exception as e:  # one source failing should not kill the run
         print(f"  webrazzi failed: {e}", file=sys.stderr)
-    new = sum(db.upsert_article(conn, a) for a in batches)
+    new = sum(db.insert_article(conn, a) for a in batches)
     conn.commit()
     print(f"Done: {len(batches)} fetched, {new} new articles stored.")
 
 
-def cmd_extract(args):
-    conn = db.connect(args.db)
+def cmd_extract(args, conn):
+    if args.retry_errors:
+        n = conn.execute("UPDATE articles SET extracted = 0 WHERE extracted = -1").rowcount
+        conn.commit()
+        print(f"Retrying {n} articles that failed before.")
     todo = db.pending_articles(conn, args.limit)
     print(f"{len(todo)} articles to process with {PROVIDER}:{MODEL}")
     saved = skipped = empty = errors = 0
@@ -58,27 +63,51 @@ def cmd_extract(args):
     print(f"Saved {saved} deals | {empty} non-deal articles | {skipped} prefiltered | {errors} errors")
 
 
-def cmd_stats(args):
-    conn = db.connect(args.db)
+def cmd_stats(args, conn):
     q = lambda sql: conn.execute(sql).fetchall()
     print("Articles by status:", {r[0]: r[1] for r in q("SELECT extracted, COUNT(*) FROM articles GROUP BY 1")})
-    has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
-    live = "duplicate_of IS NULL" if has_dup else "1=1"
-    print("Deals:", q(f"SELECT COUNT(*) FROM deals WHERE {live}")[0][0])
+    print("Deals:", q("SELECT COUNT(*) FROM deals WHERE duplicate_of IS NULL")[0][0])
     print("\nTürkiye-linked deals by stage:")
     for r in q("""SELECT stage, COUNT(*) n, ROUND(SUM(amount_usd)/1e6,1) musd FROM deals
-                  WHERE turkey_link != 'none' AND {live} GROUP BY stage ORDER BY n DESC""".format(live=live)):
+                  WHERE turkey_link != 'none' AND duplicate_of IS NULL GROUP BY stage ORDER BY n DESC"""):
         print(f"  {r['stage']:<14} {r['n']:>4} deals  {r['musd'] or 0:>8} M USD")
     print("\nMost active investors in Türkiye-linked deals:")
     for r in q("""SELECT investor, COUNT(*) n, SUM(role='lead') leads FROM deal_investors di
-                  JOIN deals d ON d.id = di.deal_id WHERE d.turkey_link != 'none' AND d.{live}
-                  GROUP BY investor ORDER BY n DESC LIMIT 15""".format(live=live)):
+                  JOIN deals d ON d.id = di.deal_id WHERE d.turkey_link != 'none' AND d.duplicate_of IS NULL
+                  GROUP BY investor ORDER BY n DESC LIMIT 15"""):
         print(f"  {r['investor']:<35} {r['n']:>3} deals ({r['leads']} led)")
 
 
-def cmd_sample(args):
-    """Export a random sample for hand-labelling (Day 2 accuracy eval)."""
-    conn = db.connect(args.db)
+def cmd_export(args, conn):
+    """Write the published CSVs: every deal not marked as a duplicate, its investors and its articles."""
+    deals = conn.execute("""SELECT d.id, d.announced_date, d.company, d.description, d.sector, d.hq_country,
+                                    d.turkey_link, d.stage, d.amount, d.currency, d.amount_usd, a.url
+                             FROM deals d JOIN articles a ON a.id = d.article_id
+                             WHERE d.duplicate_of IS NULL ORDER BY d.announced_date DESC, d.id""").fetchall()
+    investors = conn.execute("""SELECT d.id, d.company, di.investor, di.role
+                                FROM deal_investors di JOIN deals d ON d.id = di.deal_id
+                                WHERE d.duplicate_of IS NULL
+                                ORDER BY d.announced_date DESC, d.id, di.role = 'participant', di.rowid""").fetchall()
+    articles = conn.execute("""SELECT d.id, d.company, s.source, substr(s.published_at, 1, 10), s.url
+                               FROM deal_sources s JOIN deals d ON d.id = s.deal_id
+                               ORDER BY d.announced_date DESC, d.id, s.published_at, s.url""").fetchall()
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, header, rows in [
+        ("deals.csv", ["deal_id", "announced_date", "company", "description", "sector", "hq_country", "turkey_link",
+                       "stage", "amount", "currency", "amount_usd", "source_url"], deals),
+        ("deal_investors.csv", ["deal_id", "company", "investor", "role"], investors),
+        ("deal_sources.csv", ["deal_id", "company", "source", "published_date", "url"], articles),
+    ]:
+        with open(out / name, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+    print(f"Wrote {len(deals)} deals, {len(investors)} investor rows and {len(articles)} source articles to {out}/")
+
+
+def cmd_sample(args, conn):
+    """Export a random sample of processed articles for hand-labelling (accuracy check)."""
     rows = conn.execute("""SELECT a.id, a.url, a.title, d.company, d.stage, d.amount, d.currency,
                                   d.turkey_link, d.sector, d.raw_json
                            FROM articles a LEFT JOIN deals d ON d.article_id = a.id
@@ -97,7 +126,7 @@ def cmd_sample(args):
     print(f"Wrote {len(sample)} rows to {args.out}. Fill the true_* columns by reading each article.")
 
 
-def cmd_eval_run(args):
+def cmd_eval_run(args, conn):
     """Run one model on the fixed test set only. Results go to model_runs, never to deals."""
     import json
     import time
@@ -105,7 +134,6 @@ def cmd_eval_run(args):
     if args.model:
         extract.MODEL = args.model
     name = f"{extract.PROVIDER}:{extract.MODEL}"
-    conn = db.connect(args.db)
     todo = conn.execute("""SELECT a.* FROM eval_set e JOIN articles a ON a.id = e.article_id
                            WHERE a.id NOT IN (SELECT article_id FROM model_runs
                                               WHERE model = ? AND (deal_json IS NULL OR deal_json NOT LIKE '{"error"%'))
@@ -129,12 +157,11 @@ def cmd_eval_run(args):
                          (a["id"], name, json.dumps({"error": str(e)})))
             print(f"ERROR: {e}", flush=True)
         conn.commit()
-    print("Done. Send data/dealflow.db back for scoring.")
+    print("Done. Score the results with: python -m dealflow score --labels <labels.xlsx>")
 
 
-def cmd_clean(args):
+def cmd_clean(args, conn):
     from . import clean
-    conn = db.connect(args.db)
     n, dups = clean.run(conn)
     print(f"Renamed {n} investor aliases.")
     for company, dup, keep, reason in dups:
@@ -145,13 +172,20 @@ def cmd_clean(args):
         print("  " + " | ".join(f"{r[1]} {r[2]} {r[3]}" for r in rows))
 
 
-def cmd_score(args):
+def cmd_refresh_fx(args, conn):
+    from . import fx
+    print(f"Updated the USD amounts of {fx.refresh_deals(conn)} non-USD deals (rate of the announcement date).")
+
+
+def cmd_score(args, conn):
     import json
     from . import score as S
-    conn = db.connect(args.db)
     labels = S.load_labels(args.labels)
     models = [m for (m,) in conn.execute("SELECT DISTINCT model FROM model_runs WHERE article_id IN (SELECT article_id FROM eval_set)")]
-    overrides = json.load(open(args.overrides)) if args.overrides else None
+    overrides = None
+    if args.overrides:
+        with open(args.overrides, encoding="utf-8") as f:
+            overrides = json.load(f)
     table, rows = S.score(conn, labels, models, overrides)
     print(f"{'field':16}" + "".join(f"{m[:28]:>30}" for m in models))
     for f in S.FIELDS:
@@ -169,18 +203,25 @@ def main(argv=None):
     p.add_argument("--db", default="data/dealflow.db")
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch"); f.add_argument("--since", default="2025-01-01"); f.set_defaults(fn=cmd_fetch)
-    e = sub.add_parser("extract"); e.add_argument("--limit", type=int); e.set_defaults(fn=cmd_extract)
+    e = sub.add_parser("extract"); e.add_argument("--limit", type=int)
+    e.add_argument("--retry-errors", action="store_true", help="also retry articles that failed before")
+    e.set_defaults(fn=cmd_extract)
     s = sub.add_parser("stats"); s.set_defaults(fn=cmd_stats)
+    x = sub.add_parser("export", help="write deals.csv, deal_investors.csv and deal_sources.csv")
+    x.add_argument("--out-dir", default="data"); x.set_defaults(fn=cmd_export)
     l = sub.add_parser("sample-for-labeling"); l.add_argument("--n", type=int, default=150)
     l.add_argument("--out", default="data/labels.csv"); l.set_defaults(fn=cmd_sample)
     sc = sub.add_parser("score", help="score models against hand labels")
     sc.add_argument("--labels", required=True); sc.add_argument("--overrides")
     sc.add_argument("--out", default="data/eval_rows.csv"); sc.set_defaults(fn=cmd_score)
     cl = sub.add_parser("clean", help="merge investor aliases and duplicate rounds"); cl.set_defaults(fn=cmd_clean)
+    fx = sub.add_parser("refresh-fx", help="recompute USD amounts at the rate of each deal's date")
+    fx.set_defaults(fn=cmd_refresh_fx)
     ev = sub.add_parser("eval-run", help="run a model on the fixed test set only")
     ev.add_argument("--model", help="e.g. gemma3:4b"); ev.set_defaults(fn=cmd_eval_run)
     args = p.parse_args(argv)
-    args.fn(args)
+    with closing(db.connect(args.db)) as conn:  # one connection per command, always closed
+        args.fn(args, conn)
 
 
 if __name__ == "__main__":

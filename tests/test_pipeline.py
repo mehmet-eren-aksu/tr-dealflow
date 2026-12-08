@@ -116,12 +116,47 @@ class TestExtract(unittest.TestCase):
         self.assertEqual(deals, [])
 
 
+class TestFX(unittest.TestCase):
+    def test_rate_of_the_publication_date(self):
+        seen = []
+        rate = lambda cur, date: seen.append((cur, date)) or 1.10
+        d = normalise({"company": "X", "amount": 2e6, "currency": "eur", "valuation": 1e7}, "2025-06-18T09:00:00", rate)
+        self.assertEqual(seen, [("EUR", "2025-06-18")])
+        self.assertEqual((d["amount_usd"], d["valuation_usd"]), (2200000, 11000000))
+
+    def test_usd_per_calls_api_once(self):
+        from dealflow import fx
+        calls = []
+
+        class HTTP:
+            def get(self, url, **kw):
+                calls.append((url, kw["params"]))
+                return SimpleNamespace(status_code=200, raise_for_status=lambda: None,
+                                       json=lambda: {"rates": {"USD": 0.025}})
+        fx._cache.clear()
+        self.assertEqual(fx.usd_per("TRY", "2025-06-18", http=HTTP()), 0.025)
+        self.assertEqual(fx.usd_per("TRY", "2025-06-18", http=HTTP()), 0.025)  # cached
+        self.assertEqual(fx.usd_per("USD", "2025-06-18", http=HTTP()), 1.0)    # no call
+        self.assertEqual(calls, [(f"{fx.FX_API}/2025-06-18", {"base": "TRY", "symbols": "USD"})])
+
+    def test_refresh_stored_deals(self):
+        from dealflow import fx
+        conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES ('a','s','u','t','2025-06-18','b')")
+        db.save_deal(conn, "a", normalise({"company": "X", "amount": 4e6, "currency": "TRY"}, "2025-06-18",
+                                          lambda c, d: 0.024), "m")
+        self.assertEqual(fx.refresh_deals(conn, rate=lambda c, d: 0.025), 1)
+        self.assertEqual(conn.execute("SELECT amount_usd FROM deals").fetchone()[0], 100000)
+
+
 class TestDB(unittest.TestCase):
     def test_roundtrip(self):
         conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
         art = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))[0]
-        self.assertTrue(db.upsert_article(conn, art))
-        self.assertFalse(db.upsert_article(conn, art))  # dedupe
+        self.assertTrue(db.insert_article(conn, art))
+        self.assertFalse(db.insert_article(conn, art))  # dedupe
         d = normalise(CIRCLE_GAMES["deals"][0], art["published_at"])
         db.save_deal(conn, art["id"], d, "test-model")
         db.save_deal(conn, art["id"], d, "test-model")  # re-run is idempotent
@@ -132,10 +167,49 @@ class TestDB(unittest.TestCase):
         self.assertEqual(db.pending_articles(conn), [])
 
 
+class TestCLI(unittest.TestCase):
+    def test_export_and_retry_errors(self):
+        import csv
+        import tempfile
+        from dealflow import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            path = f"{tmp}/t.db"
+            conn = db.connect(path)
+            art = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))[0]
+            db.insert_article(conn, art)
+            db.save_deal(conn, art["id"], normalise(CIRCLE_GAMES["deals"][0], art["published_at"]), "m")
+            db.mark_extracted(conn, art["id"], -1)
+            conn.commit()
+            conn.close()
+
+            cli.main(["--db", path, "export", "--out-dir", tmp])
+            with open(f"{tmp}/deals.csv", encoding="utf-8") as f:
+                deals = list(csv.DictReader(f))
+            with open(f"{tmp}/deal_investors.csv", encoding="utf-8") as f:
+                investors = list(csv.DictReader(f))
+            self.assertEqual([(d["company"], d["amount_usd"], d["source_url"]) for d in deals],
+                             [("Circle Games", "25000000.0", art["url"])])
+            self.assertEqual(investors[0]["role"], "lead")  # leads first
+            self.assertEqual(len(investors), 3)
+            with open(f"{tmp}/deal_sources.csv", encoding="utf-8") as f:
+                self.assertEqual([r["url"] for r in csv.DictReader(f)], [art["url"]])
+
+            calls = []
+            original = cli.extract_deals
+            cli.extract_deals = lambda a: calls.append(a["id"]) or []
+            try:
+                cli.main(["--db", path, "extract"])                    # errors are skipped by default
+                cli.main(["--db", path, "extract", "--retry-errors"])  # and retried on request
+            finally:
+                cli.extract_deals = original
+            self.assertEqual(calls, [art["id"]])
+
+
 class TestClean(unittest.TestCase):
     def test_aliases_and_duplicates(self):
         from dealflow import clean
         conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
         for i, (src, date) in enumerate([("egirisim", "2026-09-28"), ("webrazzi", "2026-09-28")]):
             conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES (?,?,?,?,?,?)",
                          (f"{src}:{i}", src, f"u{i}", "t", date, "b"))
@@ -151,6 +225,40 @@ class TestClean(unittest.TestCase):
         self.assertEqual(len(kept), 1)
         invs = {r[0] for r in conn.execute("SELECT investor FROM deal_investors WHERE deal_id=?", kept[0])}
         self.assertEqual(invs, {"Silverton Partners", "Sharks & Partners", "RePie Portföy"})
+
+        # the kept deal shows both articles, once each
+        sources = conn.execute("SELECT article_id, url FROM deal_sources WHERE deal_id = ?", kept[0]).fetchall()
+        self.assertEqual(sorted(tuple(r) for r in sources), [("egirisim:0", "u0"), ("webrazzi:1", "u1")])
+
+        # re-extracting either article updates in place: same ids, links kept, no foreign key error
+        before = conn.execute("SELECT id, article_id, duplicate_of FROM deals ORDER BY id").fetchall()
+        for i, (src, date) in enumerate([("egirisim", "2026-09-28"), ("webrazzi", "2026-09-28")]):
+            d = normalise({"company": "Bluecore Energy", "stage": "seed", "lead_investors": ["X"]}, date)
+            self.assertEqual(db.save_deal(conn, f"{src}:{i}", d, "m2"), before[i]["id"])
+        conn.commit()
+        after = conn.execute("SELECT id, article_id, duplicate_of FROM deals ORDER BY id").fetchall()
+        self.assertEqual([tuple(r) for r in after], [tuple(r) for r in before])
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM deal_sources").fetchone()[0], 2)
+
+    def test_one_article_is_listed_once(self):
+        conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES ('a','s','u','t','d','b')")
+        keep = db.save_deal(conn, "a", normalise({"company": "Acme"}, "2025-01-01"), "m")
+        dup = db.save_deal(conn, "a", normalise({"company": "Acme Inc"}, "2025-01-01"), "m")
+        conn.execute("UPDATE deals SET duplicate_of = ? WHERE id = ?", (keep, dup))
+        self.assertEqual([tuple(r) for r in conn.execute("SELECT deal_id, url FROM deal_sources")], [(keep, "u")])
+
+    def test_old_database_gets_duplicate_column(self):
+        import sqlite3
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            old = sqlite3.connect(f"{tmp}/old.db")
+            old.execute("CREATE TABLE deals (id INTEGER PRIMARY KEY, article_id TEXT, company TEXT)")
+            old.close()
+            conn = db.connect(f"{tmp}/old.db")
+            self.assertIn("duplicate_of", {r[1] for r in conn.execute("PRAGMA table_info(deals)")})
+            conn.close()
 
 
 if __name__ == "__main__":
