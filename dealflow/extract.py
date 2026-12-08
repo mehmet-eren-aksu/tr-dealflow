@@ -16,7 +16,7 @@ import requests
 from .fx import usd_per
 
 PROVIDER = os.getenv("DEALFLOW_PROVIDER", "ollama")
-DEFAULT_MODELS = {"ollama": "qwen3:4b", "gemini": "gemini-flash-latest", "anthropic": "claude-haiku-4-5-20251001"}
+DEFAULT_MODELS = {"ollama": "gemma3:4b", "gemini": "gemini-flash-latest", "anthropic": "claude-haiku-4-5-20251001"}
 MODEL = os.getenv("DEALFLOW_MODEL", DEFAULT_MODELS.get(PROVIDER, ""))
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 # 4096 tokens fits a 6000-char article + prompt; larger contexts use more RAM (tight on 8 GB machines)

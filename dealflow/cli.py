@@ -4,6 +4,7 @@
     python -m dealflow extract --limit 20
     python -m dealflow stats
     python -m dealflow export
+    python -m dealflow build-site
     python -m dealflow sample-for-labeling --n 150
 """
 import argparse
@@ -104,6 +105,12 @@ def cmd_export(args, conn):
             w.writerow(header)
             w.writerows(rows)
     print(f"Wrote {len(deals)} deals, {len(investors)} investor rows and {len(articles)} source articles to {out}/")
+
+
+def cmd_build_site(args, conn):
+    from . import site
+    data = site.run(conn, args.out, args.eval)
+    print(f"Wrote {len(data['deals'])} Türkiye-linked deals to {args.out}" + ("" if data["eval"] else f" ({args.eval} not found: no model-accuracy section)"))
 
 
 def cmd_sample(args, conn):
@@ -209,6 +216,9 @@ def main(argv=None):
     s = sub.add_parser("stats"); s.set_defaults(fn=cmd_stats)
     x = sub.add_parser("export", help="write deals.csv, deal_investors.csv and deal_sources.csv")
     x.add_argument("--out-dir", default="data"); x.set_defaults(fn=cmd_export)
+    b = sub.add_parser("build-site", help="write the map page's data (docs/assets/data.js)")
+    b.add_argument("--out", default="docs/assets/data.js"); b.add_argument("--eval", default="data/site_eval.json")
+    b.set_defaults(fn=cmd_build_site)
     l = sub.add_parser("sample-for-labeling"); l.add_argument("--n", type=int, default=150)
     l.add_argument("--out", default="data/labels.csv"); l.set_defaults(fn=cmd_sample)
     sc = sub.add_parser("score", help="score models against hand labels")
