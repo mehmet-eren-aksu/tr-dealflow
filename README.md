@@ -60,7 +60,9 @@ python -m dealflow stats
 python -m unittest discover tests          # offline tests
 ```
 
-Providers: `ollama` (default, local), `gemini` (free tier, needs `GEMINI_API_KEY`) or `anthropic` (paid, needs `ANTHROPIC_API_KEY`), set with `DEALFLOW_PROVIDER`. See `.env.example`.
+Providers: `ollama` (default, local), `gemini` (free tier, needs `GEMINI_API_KEY`) or `anthropic` (paid, needs `ANTHROPIC_API_KEY`), set with `DEALFLOW_PROVIDER` (model: `DEALFLOW_MODEL`). Copy `.env.example` to `.env` and fill it in; it is read automatically from the folder you run the commands in.
+
+The default local model is `qwen3:4b`. It was not part of the accuracy test above, which compared Claude with Gemma 3 4B; run `python -m dealflow eval-run --model <name>` and `score` to test another model on the same set.
 
 ## Limitations
 
