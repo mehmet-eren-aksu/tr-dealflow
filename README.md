@@ -32,6 +32,7 @@ Two further observations, with weaker evidence (small samples, a single main new
 |---|---|
 | `data/deals.csv` | 349 deals: date, company, one-line description, sector, HQ country, Türkiye link, stage, amount (original currency and USD), source article URL |
 | `data/deal_investors.csv` | 977 investor–deal pairs, with role (lead / participant) |
+| `data/deal_sources.csv` | 356 deal–article links: every distinct news article that reported a deal (6 deals were reported in two or three articles) |
 
 Article texts are not included; every row links to its source. Türkiye link categories: `hq_turkey` (headquartered in Türkiye), `turkish_founders` (headquartered abroad, Turkish founders), `turkish_investor` (foreign company, Turkish investor in the round), `none`.
 
@@ -46,7 +47,7 @@ Webrazzi (RSS) ───────────┘   (SQLite)   extraction └�
 1. `fetch` downloads investment news from Egirişim and Webrazzi into SQLite.
 2. A keyword prefilter skips articles that are clearly not about a deal.
 3. `extract` sends each remaining article to an LLM that must answer in one fixed JSON schema (company, stage, amount, investors, sector, Türkiye link).
-4. Currency conversion and investor-name merging run in Python, not in the model. Amounts are converted to USD at the ECB reference rate of the announcement date ([Frankfurter](https://frankfurter.dev), free, no key). `clean` merges alias spellings of the same fund and marks rounds that were reported twice.
+4. Currency conversion and investor-name merging run in Python, not in the model. Amounts are converted to USD at the ECB reference rate of the announcement date ([Frankfurter](https://frankfurter.dev), free, no key). `clean` merges alias spellings of the same fund and marks rounds that were reported twice; the round keeps a link to every article that reported it.
 
 To check accuracy, I hand-labelled a random set of 50 articles. On that set the extraction model (Claude) got the round stage right in 41 of 44 cases and the amount in 42 of 45. A small local model (Gemma 3 4B via Ollama) was much weaker: 11 of 44 and 25 of 45. The published dataset therefore uses Claude's extraction.
 

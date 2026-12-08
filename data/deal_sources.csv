@@ -1,0 +1,357 @@
+deal_id,company,source,published_date,url
+7,Bluecore Energy,egirisim,2026-09-28,https://egirisim.com/2026/09/28/bluecore-energy-borusan-venturesin-katildigi-turda-50-milyon-dolar-yatirim-aldi/
+7,Bluecore Energy,webrazzi,2026-09-28,https://webrazzi.com/2026/09/28/borusan-ventures-bluecore-energy-nin-50-milyon-dolarlik-yatirim-turuna-katildi/
+8,Precision,webrazzi,2026-09-25,https://webrazzi.com/2026/09/25/beyin-bilgisayar-ara-yuzleri-alanina-odaklanan-precision-250-milyon-dolar-yatirim-aldi/
+9,Ema,webrazzi,2026-09-24,https://webrazzi.com/2026/09/24/kurumsal-yapay-zeka-alaninda-calisan-ema-77-milyon-dolar-yatirim-aldi/
+10,Enveda,webrazzi,2026-09-24,https://webrazzi.com/2026/09/24/yapay-zeka-destekli-biyoteknoloji-sirketi-enveda-311-milyon-dolar-yatirim-aldi/
+11,Circle Games,egirisim,2026-09-24,https://egirisim.com/2026/09/24/yerli-oyun-studyosu-circle-games-tencent-liderliginde-25-milyon-dolar-yatirim-aldi/
+12,Hubble Network,webrazzi,2026-09-24,https://webrazzi.com/2026/09/24/hubble-network-1-6-milyar-dolar-degerlemeyle-200-milyon-dolar-yatirim-aldi/
+13,Quartz,egirisim,2026-09-23,https://egirisim.com/2026/09/23/revolut-ve-n26nin-eski-calisanlarinin-kurdugu-quartz-2-75-milyon-pound-yatirim-aldi/
+14,Verda,webrazzi,2026-09-22,https://webrazzi.com/2026/09/22/yapay-zeka-uygulamalari-icin-bulut-altyapisi-gelistiren-verda-189-milyon-dolar-yatirim-aldi/
+15,Kairos Power,webrazzi,2026-09-22,https://webrazzi.com/2026/09/22/nukleer-enerji-teknolojileri-gelistiren-kairos-power-70-milyon-dolar-yatirim-aldi/
+16,Disera,egirisim,2026-09-22,https://egirisim.com/2026/09/22/disera-tskbnin-ana-yatirimci-oldugu-turkiye-yesil-fonundan-10-milyon-dolar-yatirim-aldi/
+17,Altis Labs,webrazzi,2026-09-21,https://webrazzi.com/2026/09/21/onkoloji-ve-klinik-arastirmalari-icin-yapay-zeka-gelistiren-altis-labs-25-milyon-dolar-yatirim-aldi/
+18,Vantora,webrazzi,2026-09-21,https://webrazzi.com/2026/09/21/fiziksel-yapay-zeka-girisimi-vantora-100-milyon-dolarin-uzerinde-yatirim-aldi/
+19,Ingosa,webrazzi,2026-09-21,https://webrazzi.com/2026/09/21/ingosa-futurebright-venturestan-ikinci-yatirimini-aldi/
+20,EnduroSat,webrazzi,2026-09-18,https://webrazzi.com/2026/09/18/uydu-ureticisi-endurosat-205-milyon-dolar-yatirim-aldi/
+21,Arcee AI,webrazzi,2026-09-17,https://webrazzi.com/2026/09/17/arcee-ai-1-milyar-dolarin-uzerinde-degerlemeyle-yatirim-aldi/
+22,CADDi,webrazzi,2026-09-17,https://webrazzi.com/2026/09/17/uretim-odakli-yapay-zeka-platformu-caddi-114-milyon-dolar-yatirim-aldi/
+23,Arcustin Games,egirisim,2026-09-14,https://egirisim.com/2026/09/14/istanbul-merkezli-mobil-oyun-studyosu-arcustin-games-500-bin-dolar-yatirim-aldi/
+24,Safahat.ai,egirisim,2026-09-10,https://egirisim.com/2026/09/10/yapay-zeka-destekli-hukuk-teknolojileri-girisimi-safahat-insha-gsyfden-590-bin-dolar-on-tohum-yatirim-aldi/
+25,Akkim,egirisim,2026-09-04,https://egirisim.com/2026/09/04/isvicre-merkezli-sika-turkiye-merkezli-akkimin-satin-alimini-tamamladi/
+26,HubX,egirisim,2026-08-28,https://egirisim.com/2026/08/28/turkiyenin-yeni-unicornu-izmirde-kurulan-hubx-1-2-milyar-dolar-degerleme-uzerinden-75-milyon-dolar-yatirim-aldi/
+27,Basil,egirisim,2026-08-24,https://egirisim.com/2026/08/24/ankara-merkezli-basilde-kurucu-ekip-exit-etti-yeni-surec-zeynep-koksal-yaykiran-liderliginde-baslayacak/
+28,Surge Games,egirisim,2026-08-24,https://egirisim.com/2026/08/24/yapay-zeka-odakli-oyun-studyosu-surge-games-3-milyon-dolar-yatirim-aldi/
+29,Provenance,egirisim,2026-08-16,https://egirisim.com/2026/08/17/turk-girisimcilerin-san-franciscoda-kurdugu-provenance-20-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+30,Rotatelab,egirisim,2026-08-13,https://egirisim.com/2026/08/13/rotatelab-tohum-turda-laton-ventures-ve-arcadia-gaming-partners-es-liderliginde-yatirim-aldi/
+31,Kahuna,egirisim,2026-08-12,https://egirisim.com/2026/08/12/yapay-zeka-fabrikasi-turk-girisimcilerin-londrada-kurdugu-kahunanin-tohum-yatirim-turuna-katildi/
+32,HOUF Games,egirisim,2026-08-11,https://egirisim.com/2026/08/11/houf-games-4-milyon-dolar-degerleme-uzerinden-ilk-yatirimini-aldi/
+33,Ingosa,egirisim,2026-08-06,https://egirisim.com/2026/08/06/reklam-teknolojilerine-odaklanan-yerli-girisim-ingosa-futurebright-venturestan-yatirim-aldi/
+34,Ore Energy,egirisim,2026-08-04,https://egirisim.com/2026/08/04/turk-kurucu-ortakli-hollanda-merkezli-ore-energy-43-milyon-dolar-yatirim-aldi/
+35,Otosende,egirisim,2026-07-31,https://egirisim.com/2026/07/31/ergun-holding-taksitle-arac-sahibi-olma-imkani-sunan-otosendeyi-satin-aldi/
+36,Tasklet,egirisim,2026-07-31,https://egirisim.com/2026/07/31/oleka-capital-yapay-zeka-ajanlari-gelistiren-taskletin-13-milyon-dolarlik-yatirim-turuna-katildi/
+37,Crescenta Biosciences,egirisim,2026-07-30,https://egirisim.com/2026/07/30/enlila-abd-merkezli-crescenta-biosciencesin-p1-hissesini-24-milyon-dolara-satin-aldi/
+38,5U AI,egirisim,2026-07-28,https://egirisim.com/2026/07/28/turk-girisimcilerin-munihte-kurdugu-5u-ai-3-2-milyon-dolar-yatirim-aldi/
+39,Enocta,egirisim,2026-07-27,https://egirisim.com/2026/07/27/ogrenme-teknolojileri-sirketi-enocta-aquila-tarafindan-satin-alindi/
+40,Kalder,egirisim,2026-07-27,https://egirisim.com/2026/07/27/gokce-guvenin-kurucusu-oldugu-kalder-luumis-tarafindan-satin-alindi/
+41,Gosan Tech,egirisim,2026-07-27,https://egirisim.com/2026/07/27/epson-murekkep-puskurtmeli-sistemler-gelistiren-gosan-teche-ek-yatirim-yapti/
+42,MyGarage Global,egirisim,2026-07-25,https://egirisim.com/2026/07/25/turk-girisimcilerin-abdde-kurdugu-mygarage-global-150-bin-dolar-yatirim-aldi/
+43,NewFrame,egirisim,2026-07-24,https://egirisim.com/2026/07/24/akan-abdulanin-liderligindeki-futurebright-venturestan-ilk-yatirim-newframe/
+44,imagi,egirisim,2026-07-24,https://egirisim.com/2026/07/24/guvenli-yapay-zeka-egitimini-siniflara-tasiyan-imagi-4-5-milyon-dolar-tohum-yatirim-aldi/
+45,Rabam,egirisim,2026-07-23,https://egirisim.com/2026/07/23/rabam-10-milyon-dolar-degerleme-uzerinden-500-bin-dolar-yatirim-aldi/
+46,EELI Technology,egirisim,2026-07-21,https://egirisim.com/2026/07/21/dr-mert-akinin-kurucusu-oldugu-abd-merkezli-eeli-technology-2-milyon-dolar-yatirim-aldi/
+47,microagi,egirisim,2026-07-16,https://egirisim.com/2026/07/16/bercan-kilicin-kurucu-ortagi-oldugu-munih-merkezli-microagi-55-milyon-dolar-yatirim-aldi/
+48,ya da Multicosmetics,egirisim,2026-07-14,https://egirisim.com/2026/07/14/ya-da-multicosmetics-nevzat-aydindan-yatirim-aldi/
+49,Kant Labs,egirisim,2026-07-14,https://egirisim.com/2026/07/14/kant-labs-anka-venturestan-250-bin-dolar-yatirim-aldi/
+50,DSALTA,egirisim,2026-07-13,https://egirisim.com/2026/07/13/turk-girisimcilerin-abdde-kurdugu-dsalta-18-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+51,PulpoAR,egirisim,2026-07-13,https://egirisim.com/2026/07/13/dijital-ortamda-deneyerek-satin-alma-ozelligi-sunan-yerli-girisim-pulpoar-2-7-milyon-dolar-yatirim-aldi/
+52,Omen AI,egirisim,2026-07-08,https://egirisim.com/2026/07/08/borusan-ventures-sivi-analizi-yapan-omen-aiin-41-5-milyon-dolarlik-yatirim-turuna-katildi/
+53,Monogram,egirisim,2026-07-08,https://egirisim.com/2026/07/08/eren-balinin-kuruculari-arasinda-yer-aldigi-monogram-40-milyon-dolar-yatirim-aldi/
+54,Apollo,egirisim,2026-07-07,https://egirisim.com/2026/07/07/yerli-enerji-teknolojileri-girisimi-apollo-unlu-venturestan-yatirim-aldi/
+55,Vignetim,egirisim,2026-07-03,https://egirisim.com/2026/07/03/mobilite-lojistik-ve-finansal-teknoloji-girisimi-vignetim-itu-ari-teknokent-gsyfden-yatirim-aldi/
+91,Talp,egirisim,2026-07-02,https://egirisim.com/2026/07/02/turk-girisimcilerin-abdde-kurdugu-talp-20-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+92,Spaceflow,egirisim,2026-07-02,https://egirisim.com/2026/07/02/turk-girisimcilerin-kurdugu-spaceflow-y-combinatora-kabul-edildi-ve-1-milyon-dolar-yatirim-aldi/
+56,Timus Networks,egirisim,2026-06-30,https://egirisim.com/2026/06/30/amerika-merkezli-cyberfox-yerli-sirket-timus-networksu-satin-aldi/
+93,Lucida AI,egirisim,2026-04-15,https://egirisim.com/2026/04/15/ses-tabanli-yapay-zeka-dil-ogrenme-uygulamasi-lucida-bogazici-venturestan-1-2-milyon-dolar-yatirim-aldi/
+93,Lucida AI,egirisim,2026-06-30,https://egirisim.com/2026/06/30/yapay-zeka-ses-teknolojileri-ile-ogrenmeyi-kolaylastiran-yerli-girisim-lucida-ai-7-milyon-dolar-yatirim-aldi/
+94,Derya,egirisim,2026-06-30,https://egirisim.com/2026/06/30/turk-girisimciler-tarafindan-abdde-kurulan-derya-1-1-milyon-dolar-yatirim-aldi/
+95,Ideasets,egirisim,2026-06-23,https://egirisim.com/2026/06/23/ideasets-10-milyon-dolar-degerleme-uzerinden-1-25-milyon-dolar-yatirim-aldi/
+96,Causa Prima,egirisim,2026-06-23,https://egirisim.com/2026/06/23/causa-prima-borusan-venturesin-katildigi-turda-10-milyon-dolar-yatirim-aldi/
+97,Revogo,egirisim,2026-06-22,https://egirisim.com/2026/06/22/akbank-calisanlari-gelistirdi-akbank-300-bin-dolar-yatirim-yapti-revogo/
+98,Syzygy Plasmonics,egirisim,2026-06-18,https://egirisim.com/2026/06/18/tupras-venturestan-uc-yeni-yatirim-syzygy-plasmonics-aqualung-carbon-capture-ve-via-separations/
+99,Via Separations,egirisim,2026-06-18,https://egirisim.com/2026/06/18/tupras-venturestan-uc-yeni-yatirim-syzygy-plasmonics-aqualung-carbon-capture-ve-via-separations/
+100,Aqualung Carbon Capture,egirisim,2026-06-18,https://egirisim.com/2026/06/18/tupras-venturestan-uc-yeni-yatirim-syzygy-plasmonics-aqualung-carbon-capture-ve-via-separations/
+101,Turbo Law,egirisim,2026-06-18,https://egirisim.com/2026/06/18/turbo-law-revo-capital-liderliginde-3-8-milyon-dolar-yatirim-aldi/
+102,Poltio,egirisim,2026-06-16,https://egirisim.com/2026/06/16/yerli-girisim-poltio-1-milyon-dolar-yatirim-aldi/
+103,Atana Elements,egirisim,2026-06-12,https://egirisim.com/2026/06/12/borusan-ventures-kritik-mineral-kaynaklarini-yapay-zekayla-kesfeden-atana-elementsa-yatirim-yapti/
+104,Compuvi,egirisim,2026-06-11,https://egirisim.com/2026/06/11/san-francisco-merkezli-turk-girisim-compuvi-40-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+57,Spektra Games,egirisim,2026-06-08,https://egirisim.com/2026/06/08/mobil-oyun-studyosu-spektra-games-apy-ventures-liderliginde-yatirim-aldi/
+105,Atlantic,egirisim,2026-06-02,https://egirisim.com/2026/06/02/17-ve-18-yaslarindaki-ruzgar-ile-ege-tarafindan-kurulan-atlantic-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+106,Vendorside,egirisim,2026-05-25,https://egirisim.com/2026/05/25/turk-hava-yollari-gsyfden-ilk-yatirim-vendorside/
+107,Viseur AI,egirisim,2026-05-21,https://egirisim.com/2026/05/21/yerli-saglik-teknolojisi-girisimi-viseur-ai-350-bin-dolar-yatirim-aldi/
+108,Driven AVS,egirisim,2026-05-20,https://egirisim.com/2026/05/20/ankara-merkezli-driven-avs-yaris-teknolojisi-platformu-racedata-ai-icin-yeni-yatirim-aldi/
+109,Stonki,egirisim,2026-05-18,https://egirisim.com/2026/05/18/ulas-bilgenoglunun-kurucularindan-oldugu-stonki-investing-com-tarafindan-satin-alindi/
+110,Bluecore,egirisim,2026-05-13,https://egirisim.com/2026/05/13/turkiyenin-unicornu-insider-one-abd-merkezli-unicorn-bluecoreu-satin-aldi/
+111,Paydaş,egirisim,2026-05-13,https://egirisim.com/2026/05/13/prop-fintech-girisimi-paydas-uc-turda-1-25-milyon-dolardan-fazla-yatirim-aldi/
+112,Grand Games,egirisim,2026-05-11,https://egirisim.com/2026/05/11/yerli-mobil-oyun-sirketi-grand-games-70-milyon-dolar-yatirim-aldi/
+113,Hardal,egirisim,2026-05-11,https://egirisim.com/2026/05/11/yerli-veri-platformu-hardal-1-55-milyon-dolar-yatirim-aldi/
+114,MobileAction,egirisim,2026-05-07,https://egirisim.com/2026/05/07/aykut-karaalioglunun-kurucusu-oldugu-mobileaction-inmobi-tarafindan-satin-alindi/
+58,Bluedot,egirisim,2026-05-06,https://egirisim.com/2026/05/06/turk-girisimciler-tarafindan-kurulan-bluedot-epic-charging-tarafindan-satin-alindi/
+115,Mindtail,egirisim,2026-05-05,https://egirisim.com/2026/05/05/yerli-mobil-oyun-girisimi-mindtail-2-milyon-dolar-yatirim-aldi/
+116,Karavan,egirisim,2026-05-04,https://egirisim.com/2026/05/04/dis-ticaret-sureclerini-dijitallestiren-karavan-startupcentrum-alpha-gsyfden-10-milyon-tl-yatirim-aldi/
+117,Patientdesk.ai,egirisim,2026-04-29,https://egirisim.com/2026/04/29/turk-girisimcilerin-kurdugu-y-combinator-girisimi-patientdesk-3-8-milyon-dolar-yatirim-aldi/
+118,Maxi Mobilite,egirisim,2026-04-27,https://egirisim.com/2026/04/27/maxi-mobilite-sirketortagim-liderliginde-225-bin-dolar-yatirim-aldi/
+59,Playable Factory,egirisim,2026-04-22,https://egirisim.com/2026/04/22/mobil-oyun-yayincisi-tamatem-yerli-girisim-playable-factorynin-tamamini-satin-aldi/
+119,Lumnion,egirisim,2026-04-22,https://egirisim.com/2026/04/22/kopru-turu-tamamlayan-lumnion-bugune-kadar-toplam-2-5-milyon-dolar-yatirim-aldi/
+121,Mission Control Games,egirisim,2026-04-15,https://egirisim.com/2026/04/15/turk-oyun-studyosu-mission-control-games-general-catalyst-liderliginde-4-milyon-dolar-yatirim-aldi/
+122,Replenit,egirisim,2026-04-13,https://egirisim.com/2026/04/13/turk-girisimciler-tarafindan-polonyada-kurulan-replenit-2-5-milyon-dolar-yatirim-aldi/
+123,PhiTech,egirisim,2026-04-08,https://egirisim.com/2026/04/08/yerli-saglik-biyoteknolojisi-girisimi-phitech-ucuncu-turda-2-4-milyon-dolar-yatirim-aldi/
+124,Eloquent AI,egirisim,2025-09-10,https://egirisim.com/2025/09/10/tugce-bulutun-kurucu-ortagi-oldugu-san-francisco-merkezli-eloquent-ai-7-4-milyon-dolar-yatirim-aldi/
+124,Eloquent AI,egirisim,2026-04-07,https://egirisim.com/2026/04/07/san-francisco-merkezli-eloquent-ai-revo-capitalin-katildigi-turda-8-4-milyon-dolar-yatirim-aldi/
+125,Lebby Snacks,egirisim,2026-03-31,https://egirisim.com/2026/03/31/abd-merkezli-lebby-snacks-balsu-gidadan-1-milyon-dolar-yatirim-aldi/
+60,SWAZA,egirisim,2026-03-30,https://egirisim.com/2026/03/30/kaliforniya-merkezli-saglik-teknolojileri-girisimi-swaza-techventure-vcden-400-bin-dolar-yatirim-aldi/
+61,Vignetim,egirisim,2026-03-30,https://egirisim.com/2026/03/30/dijital-yol-hizmetleri-sunan-mobilite-platformu-vignetim-driventuredan-yatirim-aldi/
+126,Intechne Teknoloji,egirisim,2026-03-27,https://egirisim.com/2026/03/27/intechne-teknoloji-gedik-holdingin-girisim-yatirim-programi-gearuptan-yatirim-aldi/
+62,iRobot,egirisim,2026-03-26,https://egirisim.com/2026/03/26/abd-merkezli-irobot-picea-robotics-tarafindan-satin-alindi/
+127,TARCOM,egirisim,2026-03-26,https://egirisim.com/2026/03/26/ergun-holding-agri-fintech-sirketi-tarcomu-satin-aldi/
+128,Aidea,egirisim,2026-03-26,https://egirisim.com/2026/03/26/yerli-girisim-aidea-tohum-oncesi-turda-ena-venture-capital-ve-repie-portfoyden-yatirim-aldi/
+129,lem0n.ai,egirisim,2026-03-25,https://egirisim.com/2026/03/25/yusuf-berkan-altunun-kurucusu-oldugu-lem0n-ai-ingiltere-merkezli-bombora-digital-tarafindan-satin-alindi/
+130,Pocket eSIM,egirisim,2026-03-25,https://egirisim.com/2026/03/25/esim-tabanli-mobil-baglanti-cozumleri-gelistiren-pocket-esim-1-5-milyon-dolar-yatirim-aldi/
+63,Forithmus,egirisim,2026-03-23,https://egirisim.com/2026/03/23/turk-girisimcilerin-zurihte-kurdugu-forithmus-4-milyon-dolar-yatirim-aldi/
+131,Müzigo,egirisim,2026-03-12,https://egirisim.com/2026/03/12/doremusicin-girisimi-rhym-ikinci-el-muzik-ekipmani-pazar-yeri-muzigoyu-satin-aldi/
+132,Clave,egirisim,2026-03-11,https://egirisim.com/2026/03/11/paribu-turk-girisimcilerin-londrada-kurdugu-merkeziyetsiz-akilli-cuzdan-clavei-bunyesine-katti/
+133,YED Teknoloji,egirisim,2026-03-09,https://egirisim.com/2026/03/09/elektrikli-araclar-icin-hizli-sarj-cozumleri-gelistiren-yed-teknoloji-driventuredan-yatirim-aldi/
+134,Archimetis,egirisim,2026-03-09,https://egirisim.com/2026/03/09/san-francisco-merkezli-archimetis-borusan-venturesin-katildigi-turda-11-5-milyon-dolar-yatirim-aldi/
+135,Cheer Games,egirisim,2026-03-06,https://egirisim.com/2026/03/06/barselona-merkezli-turk-oyun-studyosu-cheer-games-4-5-milyon-dolar-yatirim-aldi/
+136,Cognizo,egirisim,2026-03-06,https://egirisim.com/2026/03/06/iki-turk-girisimcinin-new-yorkta-kurdugu-cognizo-1-8-milyon-dolar-yatirim-aldi/
+137,Vento Games,egirisim,2026-03-03,https://egirisim.com/2026/03/03/istanbul-merkezli-oyun-studyosu-vento-games-4-milyon-dolar-yatirim-aldi/
+138,Antiverse,egirisim,2026-03-03,https://egirisim.com/2026/03/03/yapay-zeka-destekli-ilac-kesfi-girisimi-antiverse-seri-a-turda-9-3-milyon-dolar-yatirim-aldi/
+139,Validfor,egirisim,2026-02-25,https://egirisim.com/2026/02/25/dijital-validasyon-platformu-validfor-domino-ventures-liderliginde-1-2-milyon-dolar-yatirim-aldi/
+140,Monq,egirisim,2026-02-23,https://egirisim.com/2026/02/23/londra-merkezli-monq-revo-capitalin-katildigi-turda-3-milyon-dolar-yatirim-aldi/
+141,Loom Games,egirisim,2026-02-19,https://egirisim.com/2026/02/19/turk-oyun-sirketi-loom-gamesin-cogunluk-hissesi-1-milyar-dolar-degerlemeden-satin-alindi/
+142,Vimesoft,egirisim,2026-02-19,https://egirisim.com/2026/02/19/vimesoft-15-milyon-dolar-degerleme-uzerinden-1-5-milyon-dolar-yatirim-aldi/
+64,Aepnus,egirisim,2026-02-17,https://egirisim.com/2026/02/17/dr-bilen-akuzumun-kurucularindan-oldugu-abd-merkezli-aepnus-seri-a-oncesi-yatirim-aldi/
+143,Paket Mutfak,egirisim,2026-02-17,https://egirisim.com/2026/02/17/bulut-mutfak-agi-paket-mutfak-3-8-milyon-dolar-yatirim-aldi/
+144,Neptune,egirisim,2026-02-16,https://egirisim.com/2026/02/16/turk-girisimcilerin-berlinde-kurdugu-neptune-1-5-milyon-dolar-yatirim-aldi/
+145,Cendra,egirisim,2026-02-11,https://egirisim.com/2026/02/11/gayrimenkul-operasyon-platformu-cendra-1-milyon-dolar-tohum-yatirim-aldi/
+146,HOGO Games,egirisim,2026-02-11,https://egirisim.com/2026/02/11/hogo-games-nokta-gamesten-10-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+65,Getir,egirisim,2026-02-09,https://egirisim.com/2026/02/09/uberden-turkiyeye-yeni-yatirim-getiri-satin-aliyor/
+147,Haelixa,egirisim,2026-02-03,https://egirisim.com/2026/02/03/dna-teknolojisiyle-urun-dogrulayan-haelixa-212-nextin-katildigi-turda-2-milyon-euro-yatirim-aldi/
+148,Orion Twin,egirisim,2026-02-03,https://egirisim.com/2026/02/03/yerli-girisim-orion-twin-2-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+149,Datatruck,egirisim,2026-01-29,https://egirisim.com/2026/01/29/tasimacilik-platformu-datatruck-domino-venturesin-katildigi-turda-12-milyon-dolar-yatirim-aldi/
+150,Corezzle Electronics,egirisim,2026-01-28,https://egirisim.com/2026/01/28/cip-paketleme-ve-entegrasyon-cozumleri-gelistiren-corezzle-electronics-gedik-holdingden-yatirim-aldi/
+66,Flowla,egirisim,2026-01-27,https://egirisim.com/2026/01/27/turk-girisimciler-tarafindan-ingilterede-kurulan-flowla-2-5-milyon-dolar-yatirim-aldi/
+151,Monetari,egirisim,2026-01-27,https://egirisim.com/2026/01/27/finansal-teknoloji-sirketi-monetari-tera-girisimden-stratejik-yatirim-aldi/
+152,Arctis AI,egirisim,2026-01-27,https://egirisim.com/2026/01/27/dila-ekremin-kurucu-ortagi-oldugu-arctis-ai-ve-1-milyon-dolarin-uzerinde-aldigi-yeni-yatirim/
+153,Qrambo,egirisim,2026-01-21,https://egirisim.com/2026/01/21/uc-turk-girisimcinin-amerikada-kurdugu-yapay-zeka-girisimi-qrambo-212-liderliginde-yatirim-aldi/
+154,TaleMonster Games,egirisim,2026-01-15,https://egirisim.com/2026/01/15/peakin-eski-calisanlari-tarafindan-kurulan-talemonster-games-30-milyon-dolar-yatirim-aldi/
+155,Mindsite,egirisim,2026-01-14,https://egirisim.com/2026/01/14/e-ticaret-ve-dijital-raf-analitigi-cozumleri-sunan-mindsite-2-milyon-dolar-yatirim-aldi/
+156,Dataroid,egirisim,2026-01-13,https://egirisim.com/2026/01/13/dijital-analitik-ve-musteri-etkilesim-platformu-dataroid-seri-a-oncesi-turda-6-6-milyon-dolar-yatirim-aldi/
+157,VidRush,egirisim,2026-01-12,https://egirisim.com/2026/01/12/yapay-zeka-tabanli-uzun-format-video-uretim-platformu-vidrush-1-2-milyon-dolar-yatirim-aldi/
+158,xAI,egirisim,2026-01-07,https://egirisim.com/2026/01/07/xai-20-milyar-dolarlik-seri-e-yatirim-turunu-tamamladi/
+159,Brandefense,egirisim,2026-01-06,https://egirisim.com/2026/01/06/yerli-girisim-brandefense-yapay-zeka-fabrikasindan-yatirim-aldi/
+160,Loom Games,egirisim,2026-01-05,https://egirisim.com/2026/01/05/turk-girisimcilerin-gelistirdigi-oyun-pixel-flow-akin-babayigit-ve-e2vcden-yatirim-aldi/
+161,Okulyo,egirisim,2025-12-29,https://egirisim.com/2025/12/29/okul-operasyonlarini-tek-cati-altinda-toplayan-okulyo-insha-gsyfden-yatirim-aldi/
+162,Büyütech,egirisim,2025-12-26,https://egirisim.com/2025/12/26/otomotiv-odakli-yapay-zeka-cozumleri-gelistiren-buyutech-yapay-zeka-fabrikasindan-yatirim-aldi/
+163,GameByte,egirisim,2025-12-26,https://egirisim.com/2025/12/26/yapay-zeka-ile-oyun-uretme-platformu-gamebyte-1-milyon-dolar-yatirim-aldi/
+164,Healmeup,egirisim,2025-12-25,https://egirisim.com/2025/12/25/markasini-healmeup-olarak-yenileyen-evimdeki-psikolog-7-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+165,FiberLAST,egirisim,2025-12-25,https://egirisim.com/2025/12/25/koray-gsyo-yerli-lazer-teknolojileri-gelistiren-fiberlasta-yatirim-yapti/
+67,Bixcod Teknoloji,egirisim,2025-12-24,https://egirisim.com/2025/12/24/ahlatci-holding-yapay-zeka-odakli-dijital-cozumler-gelistiren-bixcod-teknolojiyi-satin-aldi/
+166,Bloocell Sağlık Teknolojileri,egirisim,2025-12-24,https://egirisim.com/2025/12/24/agesa-big-bang-2025te-iki-girisim-bloocell-ve-biges-kompozite-toplamda-1-milyon-tl-hibe-verdi/
+167,Biges Kompozit,egirisim,2025-12-24,https://egirisim.com/2025/12/24/agesa-big-bang-2025te-iki-girisim-bloocell-ve-biges-kompozite-toplamda-1-milyon-tl-hibe-verdi/
+168,Zenith FPV,egirisim,2025-12-24,https://egirisim.com/2025/12/24/yuzer-gunes-enerjisi-sistemleri-gelistiren-yerli-girisim-zenith-fpv-330-bin-dolar-yatirim-aldi/
+169,Rudiq,egirisim,2025-12-24,https://egirisim.com/2025/12/24/dijital-varlik-yonetim-platformu-rudiq-simya-vc-liderliginde-1-milyon-dolar-yatirim-aldi/
+170,Buluttan,egirisim,2025-12-24,https://egirisim.com/2025/12/24/yapay-zeka-tabanli-hava-zekasi-cozumleri-gelistiren-buluttan-1-milyon-dolar-yatirim-aldi/
+171,Getmobil,egirisim,2025-12-23,https://egirisim.com/2025/12/23/yerli-girisim-getmobil-ifcnin-katildigi-turda-22-milyon-dolar-seri-a-yatirim-aldi/
+68,HrPanda,egirisim,2025-12-22,https://egirisim.com/2025/12/22/yapay-zeka-destekli-aday-takip-ve-yonetim-sistemi-hrpanda-hubxten-500-bin-dolar-yatirim-aldi/
+172,Rownd Precision,egirisim,2025-12-22,https://egirisim.com/2025/12/22/bursa-merkezli-rownd-precision-apy-venturestan-600-bin-dolar-yatirim-aldi/
+173,Best Grup,egirisim,2025-12-20,https://egirisim.com/2025/12/20/tera-yatirim-teknoloji-holding-yerli-savunma-sirketi-best-grupu-satin-aliyor/
+174,dentalPrices,egirisim,2025-12-18,https://egirisim.com/2025/12/18/yerli-girisim-dentalprices-15-milyon-dolar-degerleme-uzerinden-120-bin-dolar-yatirim-aldi/
+175,Roamless,egirisim,2025-12-17,https://egirisim.com/2025/12/17/turk-kurucular-tarafindan-hayata-gecirilen-roamless-12-milyon-dolar-yatirim-aldi/
+176,Aibuild,egirisim,2025-12-16,https://egirisim.com/2025/12/16/daghan-camin-kuruculari-arasinda-oldugu-londra-merkezli-aibuild-yatirim-turunu-duyurdu/
+177,Abonesepeti,egirisim,2025-12-16,https://egirisim.com/2025/12/16/abonesepeti-fonoriondan-200-bin-dolar-yatirim-aldi/
+178,ARC Clean Technology,egirisim,2025-12-16,https://egirisim.com/2025/12/16/arc-clean-technology-cleantech-venturesin-katildigi-turda-15-milyon-dolar-yatirim-aldi/
+179,Mükellef Teknoloji,egirisim,2025-12-16,https://egirisim.com/2025/12/16/mukellef-teknoloji-turkiye-kalkinma-fonu-liderliginde-yatirim-aldi/
+69,Ono,egirisim,2025-12-09,https://egirisim.com/2025/12/09/iso-gsyf-ilk-yatirimini-yapay-zeka-odakli-insan-kaynaklari-girisimi-onoya-yapti/
+180,fal.ai,egirisim,2025-12-09,https://egirisim.com/2025/12/09/fal-ai-4-5-milyar-dolar-degerleme-uzerinden-140-milyon-dolar-seri-d-yatirim-aldi/
+181,Bolt Insight,egirisim,2025-12-09,https://egirisim.com/2025/12/09/ingiltere-merkezli-bolt-insight-212nin-katildigi-turda-7-milyon-sterlin-yatirim-aldi/
+182,Abrakadabra Games,egirisim,2025-12-09,https://egirisim.com/2025/12/09/abrakadabra-games-link-bilgisayardan-2-milyon-dolar-yatirim-aldi/
+183,UnoMoi,egirisim,2025-12-08,https://egirisim.com/2025/12/08/dongusel-moda-markasi-nivo-kiralik-kiyafet-aboneligi-platformu-unomoiyi-satin-aldi/
+184,Parabellum Systems,egirisim,2025-12-05,https://egirisim.com/2025/12/05/savunma-teknolojileri-girisimi-parabellum-systems-1-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+185,CoinMENA,egirisim,2025-12-05,https://egirisim.com/2025/12/05/paribu-coinmenayi-yaklasik-240-milyon-dolar-degerleme-uzerinden-satin-aldi/
+186,SeedScope AI,egirisim,2025-12-04,https://egirisim.com/2025/12/04/ankara-merkezli-seedscope-ai-2-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+187,Werer Energy,egirisim,2025-12-03,https://egirisim.com/2025/12/03/enerji-teknolojileri-girisimi-werer-energy-10-milyon-dolar-degerleme-uzerinden-600-bin-dolar-yatirim-aldi/
+188,Influencer Finance,egirisim,2025-12-03,https://egirisim.com/2025/12/03/influencer-finance-pars-vc-liderliginde-1-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+189,EVE,egirisim,2025-12-03,https://egirisim.com/2025/12/03/inbox-revenue-engine-platformu-eve-domino-venturesin-katildigi-turda-2-4-milyon-dolar-yatirim-aldi/
+190,Basil,egirisim,2025-12-02,https://egirisim.com/2025/12/02/ankara-merkezli-yeni-nesil-saglikli-restoran-zinciri-basil-300-bin-dolar-yatirim-aldi/
+70,Abrakadabra Games,egirisim,2025-12-01,https://egirisim.com/2025/12/01/mia-teknoloji-abrakadabra-gamesin-yuzde-5-hissesi-icin-500-bin-dolar-yatirim-yapti/
+191,Agra Fintech,egirisim,2025-12-01,https://egirisim.com/2025/12/01/finansal-saglik-analizi-ve-fintech-cozumleri-sunan-agra-fintech-sistem-globalden-yatirim-aldi/
+192,Wonderful,egirisim,2025-12-01,https://egirisim.com/2025/12/01/turkiye-pazarina-giren-yapay-zeka-platformu-wonderful-100-milyon-dolar-yatirim-aldi/
+193,Helio AI,egirisim,2025-11-26,https://egirisim.com/2025/11/26/abd-merkezli-helio-ai-domino-venturesin-katildigi-turda-1-milyon-dolar-yatirim-aldi/
+194,EasyCep,egirisim,2025-11-26,https://egirisim.com/2025/11/26/yerli-girisim-easycep-45-milyon-dolar-yatirim-aldi/
+195,SuperGears,egirisim,2025-11-24,https://egirisim.com/2025/11/24/istanbul-merkezli-mobil-oyun-studyosu-supergears-2-1-milyon-dolar-tohum-yatirim-aldi/
+196,Blueit,egirisim,2025-11-21,https://egirisim.com/2025/11/21/su-ve-atik-su-sureclerini-dijital-ortamda-yoneten-blueit-oxtech-gsyfden-yatirim-aldi/
+197,Apsiyon,egirisim,2025-11-19,https://egirisim.com/2025/11/19/yerli-girisim-apsiyon-almanya-merkezli-aareon-groupun-catisi-altina-girdi/
+198,GoWit,egirisim,2025-11-19,https://egirisim.com/2025/11/19/adtech-sirketi-gowit-nuwa-capital-liderliginde-yatirim-aldi/
+199,Venlo,egirisim,2025-11-19,https://egirisim.com/2025/11/19/yatirim-turu-devam-eden-venlonun-yatirimcilari-arasina-kayacan-ventures-katildi/
+200,Onlayer,egirisim,2025-11-19,https://egirisim.com/2025/11/19/yerli-finansal-teknoloji-girisimi-onlayer-8-2-milyon-dolar-yatirim-aldi/
+201,Everstar,egirisim,2025-11-17,https://egirisim.com/2025/11/17/nukleer-enerji-ve-endustriyel-operasyonlara-cozumler-gelistiren-everstar-borusan-venturestan-yatirim-aldi/
+202,Novus,egirisim,2025-11-13,https://egirisim.com/2025/11/13/novus-yapay-zeka-fabrikasindan-yatirim-aldi/
+71,Traick AI,egirisim,2025-11-11,https://egirisim.com/2025/11/11/saglik-teknolojileri-girisimi-traick-ai-ilabden-1-5-milyon-dolar-yatirim-aldi/
+203,TeklifimGelsin,egirisim,2025-11-06,https://egirisim.com/2025/11/06/teklifimgelsin-40-milyon-dolar-degerleme-uzerinden-4-milyon-dolar-yatirim-aldi/
+204,Borusan Lojistik,egirisim,2025-11-06,https://egirisim.com/2025/11/06/turkiye-pazarinda-buyumeye-odaklanan-ceva-logistics-borusan-lojistiki-383-milyon-dolara-satin-aldi/
+205,Iron Games,egirisim,2025-11-04,https://egirisim.com/2025/11/04/gram-gamesin-eski-calisanlari-tarafindan-kurulan-iron-games-4-milyon-dolar-yatirim-aldi/
+206,Bucked Games,egirisim,2025-11-04,https://egirisim.com/2025/11/04/egitsel-mobil-oyunlar-ve-interaktif-egitim-icerikleri-gelistiren-bucked-games-500-bin-dolar-yatirim-aldi/
+207,Mindra,egirisim,2025-11-03,https://egirisim.com/2025/11/03/yerli-yapay-zeka-girisimi-mindra-tq-venturestan-1-2-milyon-dolar-yatirim-aldi/
+208,Polygraf AI,egirisim,2025-10-30,https://egirisim.com/2025/10/30/texas-merkezli-polygraf-ai-domino-venturesin-katildigi-turda-9-5-milyon-dolar-yatirim-aldi/
+209,Carvak,egirisim,2025-10-27,https://egirisim.com/2025/10/27/borusan-next-ikinci-el-arac-platformu-carvaki-resmen-satin-aldi/
+210,Şarjnerde,egirisim,2025-10-27,https://egirisim.com/2025/10/27/sarjnerde-2-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+72,Pax Animi Games,egirisim,2025-10-17,https://egirisim.com/2025/10/17/mobil-oyunlar-gelistiren-istanbul-merkezli-pax-animi-games-250-bin-dolar-yatirim-aldi/
+211,Upsonic,egirisim,2025-10-14,https://egirisim.com/2025/10/14/yerli-girisim-upsonic-1-milyon-dolar-yatirim-aldi/
+212,Surveill,egirisim,2025-10-13,https://egirisim.com/2025/10/13/regulasyon-teknolojisi-platformu-surveill-simya-vcnin-de-katildigi-turda-1-milyon-dolar-yatirim-aldi/
+73,Envoyo,egirisim,2025-10-10,https://egirisim.com/2025/10/10/navlungo-e-ihracat-servis-platformu-envoyoyu-satin-aldi/
+213,Flai,egirisim,2025-10-09,https://egirisim.com/2025/10/09/borusan-ventures-abd-merkezli-flainin-4-5-milyon-dolarlik-yatirim-turuna-katildi/
+214,Skymod,egirisim,2025-10-08,https://egirisim.com/2025/10/08/skymod-egiad-meleklerinden-100-bin-dolar-yatirim-aldi/
+74,ConverJinn,egirisim,2025-10-06,https://egirisim.com/2025/10/06/yapay-zeka-tabanli-e-ticaret-cozumleri-gelistiren-converjinn-alestadan-2-08-milyon-tl-yatirim-aldi/
+216,Beespenser,egirisim,2025-10-06,https://egirisim.com/2025/10/06/eit-manufacturing-turkiyedeki-ilk-yatirimini-100-bin-euro-ile-beespensera-yapti/
+217,GetirAraç,egirisim,2025-10-06,https://egirisim.com/2025/10/06/tiktak-getiraracin-tum-hisselerini-satin-aldi/
+217,GetirAraç,egirisim,2025-10-07,https://egirisim.com/2025/10/07/tiktakin-getiraraci-satin-almasiyla-ilgili-tum-detaylar/
+218,Cypher Games,egirisim,2025-10-02,https://egirisim.com/2025/10/02/istanbul-merkezli-mobil-oyun-studyosu-cypher-games-30-milyon-dolar-yatirim-aldi/
+219,Marqby,egirisim,2025-10-01,https://egirisim.com/2025/10/01/hukuk-teknolojisi-platformu-marqby-sistem-globalden-stratejik-yatirim-aldi/
+220,Periodic Labs,egirisim,2025-10-01,https://egirisim.com/2025/10/01/ekin-dogus-cubukun-kuruculari-arasinda-oldugu-periodic-labs-300-milyon-dolar-yatirim-aldi/
+75,PixelByte,egirisim,2025-09-24,https://egirisim.com/2025/09/24/mobil-uygulamalar-gelistiren-pixelbyte-vlmediadan-400-bin-dolar-yatirim-aldi/
+221,EchoTwin AI,egirisim,2025-09-24,https://egirisim.com/2025/09/24/echotwin-ai-metis-ventures-liderliginde-8-milyon-dolar-tohum-yatirim-aldi/
+222,Dorinsight,egirisim,2025-09-24,https://egirisim.com/2025/09/24/teklifimgelsin-online-arastirma-ve-analiz-sirketi-dorinsighti-satin-aldi/
+223,Apollo,egirisim,2025-09-24,https://egirisim.com/2025/09/24/surdurulebilirlik-zekasi-platformu-apollo-arya-vcden-yatirim-aldi/
+224,ConectoHub,egirisim,2025-09-23,https://egirisim.com/2025/09/23/ik-yazilimi-idenfit-performans-yonetimi-cozumu-sunan-conectohubi-satin-aldi/
+76,Loops AI,egirisim,2025-09-22,https://egirisim.com/2025/09/22/loops-ai-silikon-vadisi-merkezli-launch-acceleratordan-yatirim-aldi/
+225,Kahuna,egirisim,2025-09-22,https://egirisim.com/2025/09/22/bagimsiz-sanatcilar-icin-finans-dagitim-ve-pazarlama-platformu-kahuna-revo-capitaldan-yatirim-aldi/
+226,Grvt,egirisim,2025-09-19,https://egirisim.com/2025/09/19/merkeziyetsiz-borsa-grvt-19-milyon-dolar-seri-a-yatirim-aldi/
+227,VReators,egirisim,2025-09-19,https://egirisim.com/2025/09/19/istanbul-merkezli-teknoloji-girisimi-vreators-1-4-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+228,Interzoon Teknoloji,egirisim,2025-09-18,https://egirisim.com/2025/09/18/interzoon-teknoloji-10-milyon-dolar-degerleme-uzerinden-800-bin-dolar-yatirim-aldi/
+229,SmartAlpha,egirisim,2025-09-18,https://egirisim.com/2025/09/18/iki-yerli-girisim-smartalpha-ve-phitech-bioinformatics-eksim-venturestan-yatirim-aldi/
+230,PhiTech,egirisim,2025-09-18,https://egirisim.com/2025/09/18/iki-yerli-girisim-smartalpha-ve-phitech-bioinformatics-eksim-venturestan-yatirim-aldi/
+231,Fonmap,egirisim,2025-09-17,https://egirisim.com/2025/09/17/fon-platformu-fonmap-3-milyon-dolar-tohum-yatirim-aldi/
+232,dentalPrices,egirisim,2025-09-16,https://egirisim.com/2025/09/16/distedavim-15-milyon-dolar-degerleme-uzerinden-440-bin-dolar-yatirim-aldi/
+233,PeriVision,egirisim,2025-09-16,https://egirisim.com/2025/09/16/goz-hastaliklarini-yapay-zeka-ile-erken-asamada-tespit-eden-pervision-3-milyon-dolar-yatirim-aldi/
+77,Born,egirisim,2025-09-11,https://egirisim.com/2025/09/11/yapay-zeka-girisimi-born-laton-venturesin-da-dahil-oldugu-turda-15-milyon-dolar-yatirim-aldi/
+234,SuLe,egirisim,2025-09-11,https://egirisim.com/2025/09/11/londra-merkezli-hukuk-teknolojileri-girisimi-sule-sharks-partnerstan-yatirim-aldi/
+78,Affiniture Cards Limited,egirisim,2025-09-08,https://egirisim.com/2025/09/08/moka-united-fca-onayi-ardindan-affiniture-cards-limitedin-satin-alimini-tamamladi/
+236,Itz Nutz,egirisim,2025-09-08,https://egirisim.com/2025/09/08/bitkisel-bazli-yerli-gida-markasi-itz-nutz-535-bin-dolar-yatirim-aldi/
+237,Eachlabs,egirisim,2025-09-03,https://egirisim.com/2025/09/03/yapay-zeka-uygulamalarinin-gelistirilmesini-kolaylastiran-eachlabs-revo-capitaldan-yatirim-aldi/
+238,Winfluencer,egirisim,2025-04-29,https://egirisim.com/2025/04/29/pazarlama-teknolojisi-platformu-winfluencer-yapay-zeka-fabrikasindan-yatirim-aldi/
+238,Winfluencer,egirisim,2025-08-19,https://egirisim.com/2025/08/19/winfluencerin-devam-eden-yatirim-turuna-decacorn-angels-katildi/
+238,Winfluencer,egirisim,2025-09-01,https://egirisim.com/2025/09/01/influencerlar-ile-markalari-bir-araya-getiren-winfluencer-fcb-artgroupdan-stratejik-yatirim-aldi/
+239,reprai,egirisim,2025-09-01,https://egirisim.com/2025/09/01/ilac-sektorunun-pazarlama-ve-satis-sureclerini-donusturen-reprai-simya-vcden-500-bin-dolar-yatirim-aldi/
+240,Breathment,egirisim,2025-08-29,https://egirisim.com/2025/08/29/uc-turk-girisimcinin-almanyada-kurdugu-breathment-800-bin-euro-yatirim-aldi/
+241,Onedocs,egirisim,2025-08-29,https://egirisim.com/2025/08/29/hukuk-dikeyinde-yapay-zeka-cozumleri-gelistiren-onedocs-apy-ventures-ve-arz-portfoyden-yatirim-aldi/
+242,MagicPay,egirisim,2025-08-29,https://egirisim.com/2025/08/29/yerli-fintech-magicpay-ena-venture-capitalden-yatirim-aldi/
+243,Manibux,egirisim,2025-08-28,https://egirisim.com/2025/08/28/yerli-girisim-manibuxun-cogunluk-hissesi-insha-ventures-tarafindan-satin-aliniyor/
+244,ThingsHappen,egirisim,2025-08-28,https://egirisim.com/2025/08/28/tuketici-sigortasi-platformu-thingshappen-2-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+245,Myth AI,egirisim,2025-08-28,https://egirisim.com/2025/08/28/yapay-zeka-destekli-moda-tasarim-platformu-myth-ai-revo-capital-ve-inveo-venturestan-yatirim-aldi/
+246,Aalo,egirisim,2025-08-25,https://egirisim.com/2025/08/25/mikro-nukleer-reaktor-gelistiren-aalo-itk-ventures-ve-startupfonun-da-katilimiyla-100-milyon-dolar-yatirim-aldi/
+247,Mamentis,egirisim,2025-08-25,https://egirisim.com/2025/08/25/dil-modeli-bagimsizligi-sunan-mamentis-4-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+248,Kodgem,egirisim,2025-08-21,https://egirisim.com/2025/08/21/giyilebilir-saglik-teknolojileri-gelistiren-yerli-girisim-kodgem-4-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+249,Midas,egirisim,2025-08-19,https://egirisim.com/2025/08/19/yerli-yatirim-uygulamasi-midas-80-milyon-dolar-seri-b-yatirim-aldi/
+251,Arf Lojistik Teknolojileri,egirisim,2025-08-18,https://egirisim.com/2025/08/18/yerli-girisim-lojimod-arf-lojistik-teknolojilerini-satin-aldi/
+79,Kondukto,egirisim,2025-08-15,https://egirisim.com/2025/08/15/scalex-ventures-ve-e2vcnin-exit-ettigi-yerli-girisim-kondukto-invicti-tarafindan-satin-alindi/
+252,Bilet.com,egirisim,2025-08-15,https://egirisim.com/2025/08/15/bilet-superappi-bilet-com-insha-venturestan-yatirim-aldi/
+253,Kuantist,egirisim,2025-08-11,https://egirisim.com/2025/08/11/kripto-varlik-alim-satim-platformu-kuantist-35-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+254,Wupdoc,egirisim,2025-08-11,https://egirisim.com/2025/08/11/hollanda-merkezli-saglik-teknolojileri-girisimi-wupdoc-250-bin-euro-yatirim-aldi/
+255,Platform Sağlık Hizmetleri,egirisim,2025-08-08,https://egirisim.com/2025/08/08/bupa-turkiye-platform-saglik-hizmetlerinin-cogunluk-hissesini-satin-aliyor/
+256,Unmind,egirisim,2025-07-31,https://egirisim.com/2025/07/31/ruh-sagligina-odaklanan-ingiltere-merkezli-unmind-30-6-milyon-euro-yatirim-aldi/
+257,fal.ai,egirisim,2025-07-31,https://egirisim.com/2025/07/31/turk-girisimcilerin-kurdugu-fal-ai-125-milyon-dolar-yatirim-alarak-unicorn-oldu/
+80,IDaNote,egirisim,2025-07-28,https://egirisim.com/2025/07/28/guney-kore-merkezli-oyun-girisimi-idanote-bogazici-venturestan-yatirim-aldi/
+258,Compuvi,egirisim,2025-07-27,https://egirisim.com/2025/07/27/ataberk-ciftliklinin-kurucusu-oldugu-compuvi-2-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+259,Vitayou,egirisim,2025-07-27,https://egirisim.com/2025/07/27/kisisellestirilmis-gida-takviyesi-markasi-vitayou-150-bin-dolar-tohum-yatirim-aldi/
+260,Ortus4C,egirisim,2025-07-24,https://egirisim.com/2025/07/24/bupa-turkiye-dijital-saglik-hizmetleri-sunan-ortus4cyi-satin-aliyor/
+261,Delve,egirisim,2025-07-23,https://egirisim.com/2025/07/23/selin-kocalarin-kurucularindan-oldugu-delve-seri-a-turda-32-milyon-dolar-yatirim-aldi/
+262,Startups.watch,egirisim,2025-07-22,https://egirisim.com/2025/07/22/startups-watch-inveo-venturestan-yatirim-aldi/
+263,Remus Enerji,egirisim,2025-07-22,https://egirisim.com/2025/07/22/enerji-verimliligine-odaklanan-remus-enerji-6-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+264,Milvus Robotics,egirisim,2025-05-27,https://egirisim.com/2025/05/27/ankarada-kurulan-milvus-robotics-4-5-milyon-dolar-yatirim-aldi/
+264,Milvus Robotics,egirisim,2025-07-21,https://egirisim.com/2025/07/21/1-milyon-dolar-daha-yatirim-alan-milvus-roboticsin-seri-a-turu-5-5-milyon-dolara-yukseldi/
+81,Nanomik,egirisim,2025-07-17,https://egirisim.com/2025/07/17/dogal-koruma-cozumleri-gelistiren-yerli-girisim-nanomik-1-milyon-euro-yatirim-aldi/
+265,TASS Vision,egirisim,2025-07-16,https://egirisim.com/2025/07/16/amerika-merkezli-tass-vision-domino-venturesin-katildigi-turda-1-5-milyon-dolar-yatirim-aldi/
+266,Virgosol,egirisim,2025-07-16,https://egirisim.com/2025/07/16/virgosol-revo-capitaldan-3-5-milyon-dolar-yatirim-aldi/
+267,Saykal Elektronik,egirisim,2025-07-16,https://egirisim.com/2025/07/16/mobilite-teknolojilerinde-cozumler-gelistiren-saykal-elektronik-4-milyon-dolar-yatirim-aldi/
+268,Treasy,egirisim,2025-07-11,https://egirisim.com/2025/07/11/yerli-fintech-treasy-apy-ventures-liderliginde-1-1-milyon-dolar-yatirim-aldi/
+82,Circle Games,egirisim,2025-07-10,https://egirisim.com/2025/07/10/turk-oyun-sirketi-circle-games-7-25-milyon-dolar-yatirim-aldi/
+269,Logate,egirisim,2025-07-10,https://egirisim.com/2025/07/10/odine-karadag-merkezli-logatein-yuzde-53unu-satin-aldi/
+270,Loops AI,egirisim,2025-07-09,https://egirisim.com/2025/07/09/turk-yapay-zeka-girisimi-loop-smart-ilk-turda-400-bin-dolar-yatirim-aldi/
+271,Tark Games,egirisim,2025-07-09,https://egirisim.com/2025/07/09/tark-games-ludus-ventures-liderliginde-gerceklesen-turda-2-5-milyon-dolar-yatirim-aldi/
+272,DT Cloud,egirisim,2025-07-08,https://egirisim.com/2025/07/08/yerli-bulut-hizmet-saglayicisi-dt-cloud-yenilikci-ve-ileri-teknolojiler-gsyfden-yatirim-aldi/
+273,OctoXLabs,egirisim,2025-07-03,https://egirisim.com/2025/07/03/siber-guvenlik-girisimi-octoxlabs-yapi-kredi-frwrd-gsyf-liderliginde-yatirim-aldi/
+274,Baktek,egirisim,2025-07-03,https://egirisim.com/2025/07/03/baktek-haluk-bayraktarin-da-katildigi-turda-yatirim-aldi/
+275,Easyapp,egirisim,2025-07-02,https://egirisim.com/2025/07/02/easyapp-seri-a-oncesi-turda-aykut-karaalioglundan-yatirim-aldi/
+276,Tamamlıyo,egirisim,2025-06-26,https://egirisim.com/2025/06/26/yerli-insurtech-girisim-tamamliyo-4-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+277,ManageCash,egirisim,2025-06-26,https://egirisim.com/2025/06/26/isletmelerin-nakit-toplama-sureclerini-dijitallestiren-managecash-1-4-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+278,EverDye,egirisim,2025-06-25,https://egirisim.com/2025/06/25/fransa-merkezli-girisim-everdye-212-nextin-katildigi-turda-15-milyon-euro-yatirim-aldi/
+279,Orbina AI,egirisim,2025-06-25,https://egirisim.com/2025/06/25/musteri-iletisimi-ve-ic-surecleri-yapay-zeka-ile-donusturen-orbina-ai-ena-venture-capitaldan-yatirim-aldi/
+280,Beekod,egirisim,2025-06-24,https://egirisim.com/2025/06/24/turu-devam-eden-beekod-h2o-investmenttan-2-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+281,Doktar,egirisim,2025-06-24,https://egirisim.com/2025/06/24/tarim-teknolojilerine-odaklanan-yerli-girisim-doktar-7-5-milyon-euro-yatirim-aldi/
+282,Ticimax,egirisim,2025-06-19,https://egirisim.com/2025/06/19/ticimaxin-cogunluk-hissesi-team-blue-tarafindan-satin-alindi/
+283,IdeaSoft,egirisim,2025-06-18,https://egirisim.com/2025/06/18/20-yillik-bir-hikayenin-yepyeni-seruveni-ideasoft-sipay-global-tarafindan-satin-alindi/
+284,Enlighty AI,egirisim,2025-06-18,https://egirisim.com/2025/06/18/tuketici-icgorulerine-yapay-zeka-ile-derinlik-kazandiran-enlighty-ai-4-milyon-tl-yatirim-aldi/
+285,Bigger Games,egirisim,2025-06-17,https://egirisim.com/2025/06/17/yerli-oyun-girisimi-bigger-games-25-milyon-dolar-yatirim-aldi/
+286,Hummingdrone,egirisim,2025-06-17,https://egirisim.com/2025/06/17/6-milyon-dolar-degerlemeli-turu-devam-eden-hummingdroneun-yatirimcilari-arasina-itu-ari-teknokent-katildi/
+287,Nebyan Doğal,egirisim,2025-06-13,https://egirisim.com/2025/06/13/nebyan-dogal-is-girisim-sermayesinden-2-milyon-dolar-yatirim-aldi/
+288,Payrails,egirisim,2025-06-12,https://egirisim.com/2025/06/12/emre-talay-ile-tanidigimiz-payrails-seri-a-turda-32-milyon-dolar-yatirim-aldi/
+289,Kolaj Co,egirisim,2025-06-11,https://egirisim.com/2025/06/11/kolaj-co-bixcod-teknolojiden-1-milyon-dolar-yatirim-aldi/
+290,VenueX,egirisim,2025-06-10,https://egirisim.com/2025/06/10/yerli-girisim-venuex-orbit-startupsin-liderliginde-1-2-milyon-dolar-yatirim-aldi/
+291,Branchsight,egirisim,2025-06-04,https://egirisim.com/2025/06/04/cok-lokasyonlu-markalar-icin-pazarlama-platformu-branchsight-550-bin-dolar-yatirim-aldi/
+292,idenfit,egirisim,2025-05-29,https://egirisim.com/2025/05/29/insan-kaynaklari-ve-is-gucu-yonetimi-platformu-idenfit-yeni-yatirim-turunu-tamamladi/
+293,Werover,egirisim,2025-05-28,https://egirisim.com/2025/05/28/londra-merkezli-turk-teknoloji-girisimi-werover-1-7-milyon-dolar-yatirim-aldi/
+295,Virasoft,egirisim,2025-05-21,https://egirisim.com/2025/05/21/eksim-ventures-iki-girisim-virasoft-ve-defensxe-yatirim-yapti/
+296,DefensX,egirisim,2025-05-21,https://egirisim.com/2025/05/21/eksim-ventures-iki-girisim-virasoft-ve-defensxe-yatirim-yapti/
+297,Algoma,egirisim,2025-05-16,https://egirisim.com/2025/05/16/gayrimenkul-gelistirme-platformu-algoma-domino-venturesin-da-katildigi-turda-2-3-milyon-dolar-yatirim-aldi/
+298,Valenspara,egirisim,2025-05-15,https://egirisim.com/2025/05/15/albaraka-turk-insha-gsyf-araciligiyla-valenspara-odeme-kurulusunu-satin-aldi/
+299,TaleMonster Games,egirisim,2025-05-14,https://egirisim.com/2025/05/14/talemonster-games-general-catalyst-liderliginde-7-milyon-dolar-tohum-yatirim-aldi/
+300,Co-one,egirisim,2025-05-12,https://egirisim.com/2025/05/12/yerli-yapay-zeka-girisimi-co-one-ak-portfoy-liderliginde-1-milyon-euro-yatirim-aldi/
+301,Alpaka Games,egirisim,2025-05-09,https://egirisim.com/2025/05/09/yerli-mobil-oyun-girisimi-alpaka-games-2-25-milyon-dolar-tohum-yatirim-aldi/
+83,AppLovin game studios,egirisim,2025-05-08,https://egirisim.com/2025/05/08/akin-babayigitli-tripledot-studios-applovinin-oyun-portfoyunu-800-milyon-dolara-satin-aldi/
+302,Fuse Games,egirisim,2025-05-07,https://egirisim.com/2025/05/07/turk-oyun-girisimi-fuse-games-griffin-gaming-partners-liderliginde-7-milyon-dolar-yatirim-aldi/
+303,Rentser,egirisim,2025-05-07,https://egirisim.com/2025/05/07/paylasimli-yasam-platformu-rentser-3-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+304,Trendyol GO,egirisim,2025-05-06,https://egirisim.com/2025/05/06/uber-trendyol-gonun-cogunluk-hissesini-satin-aliyor/
+305,Fuze,egirisim,2025-05-05,https://egirisim.com/2025/05/05/dijital-varlik-altyapi-cozumleri-sunan-fuze-seri-a-turda-12-milyon-dolar-yatirim-aldi/
+306,Sneaks Up,egirisim,2025-05-02,https://egirisim.com/2025/05/02/sneaks-upa-maxis-girisim-sermayesi-lycian-capital-ve-azimut-portfoy-ortak-oldu/
+307,Dream Games,egirisim,2025-05-01,https://egirisim.com/2025/05/01/2-milyar-dolar-yatirim-alan-turk-oyun-sirketi-dream-games-5-milyar-dolar-degerlemeye-ulasti/
+309,Kiralarsın,egirisim,2025-04-25,https://egirisim.com/2025/04/25/elektronik-cihazlarin-kiralanarak-kullanilabilmesini-saglayan-kiralarsin-900-bin-dolar-yatirim-aldi/
+310,HOGO Games,egirisim,2025-04-24,https://egirisim.com/2025/04/24/yerli-oyun-studyosu-hogo-games-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+311,Datatruck,egirisim,2025-04-22,https://egirisim.com/2025/04/22/datatruck-domino-venturesin-da-katildigi-turda-15-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+84,Planla.ai,egirisim,2025-04-17,https://egirisim.com/2025/04/17/planla-ai-5-milyon-dolar-degerleme-uzerinden-250-bin-dolar-yatirim-aldi/
+312,Boby AI,egirisim,2025-04-15,https://egirisim.com/2025/04/15/son-kullanici-odakli-yapay-zeka-uygulamalari-gelistiren-boby-ai-1-25-milyon-dolar-tohum-yatirim-aldi/
+313,Fourier,egirisim,2025-04-14,https://egirisim.com/2025/04/14/fourier-borusan-venturesin-da-katildigi-seri-a-turda-18-5-milyon-dolar-yatirim-aldi/
+314,MaestroHub,egirisim,2025-04-10,https://egirisim.com/2025/04/10/600-bin-euro-yatirim-alan-yerli-girisim-maestrohub-global-pazarda-buyumeye-odaklanacak/
+85,Sipay,egirisim,2025-04-08,https://egirisim.com/2025/04/08/yerli-fintech-sipay-877-milyon-dolar-degerleme-uzerinden-78-milyon-dolar-yatirim-aldi/
+315,PhilosopherKing,egirisim,2025-04-08,https://egirisim.com/2025/04/08/intertaktif-hikaye-anlatimi-teknolojisi-gelistiren-philosopherking-3-milyon-dolar-yatirim-aldi/
+316,Time Reactor,egirisim,2025-03-27,https://egirisim.com/2025/03/27/galaksiyanin-spin-offu-time-reactor-2-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+317,Feraset,egirisim,2025-03-24,https://egirisim.com/2025/03/24/son-kullanicilara-yapay-zeka-uygulamalari-gelistiren-feraset-4-5-milyon-dolar-tohum-yatirim-aldi/
+318,FlexyWatt,egirisim,2025-03-24,https://egirisim.com/2025/03/24/akilli-enerji-yonetim-platformu-flexywatt-ahmet-bilgenden-tohum-oncesi-yatirim-aldi/
+86,Uniti AI,egirisim,2025-03-19,https://egirisim.com/2025/03/19/emre-altinokun-kuruculari-arasinda-oldugu-uniti-ai-4-milyon-dolar-tohum-yatirim-aldi/
+87,MehirApp,egirisim,2025-03-18,https://egirisim.com/2025/03/18/evlilik-finansmani-odakli-fintech-girisim-mehirapp-insha-ventures-liderliginde-yatirim-aldi/
+319,Büyütech,egirisim,2025-03-18,https://egirisim.com/2025/03/18/yerli-kamera-ureticisi-buyutech-teknoloji-ve-inovasyon-fonundan-yatirim-aldi/
+320,Peak,egirisim,2025-03-14,https://egirisim.com/2025/03/14/uipath-ingiltere-merkezli-yapay-zeka-sirketi-peaki-satin-aldi/
+88,Jobtogo,egirisim,2025-03-13,https://egirisim.com/2025/03/13/freelance-platformu-jobtogo-aldigi-yeni-yatirimla-buyumesini-surduruyor/
+321,CornerBox,egirisim,2025-03-13,https://egirisim.com/2025/03/13/turk-girisimcilerin-hollandada-kurdugu-cornerbox-1-milyon-dolar-yatirim-aldi/
+322,Fazla,egirisim,2025-03-12,https://egirisim.com/2025/03/12/atik-yonetimi-girisimi-fazla-yeni-turda-deniz-portfoy-ve-oxtech-venturestan-yatirim-aldi/
+323,Replenit,egirisim,2025-03-11,https://egirisim.com/2025/03/11/turk-girisimciler-tarafindan-polonyada-kurulan-replenit-yatirim-turunu-tamamladi/
+324,Navlungo,egirisim,2025-03-11,https://egirisim.com/2025/03/11/navlungo-seri-a-oncesi-turlarda-6-5-milyon-dolar-yatirim-aldi/
+325,Workflex,egirisim,2025-03-10,https://egirisim.com/2025/03/10/expertera-yetenek-acigi-problemine-cozum-sunan-workflexi-satin-aldi/
+326,Perculus,egirisim,2025-03-07,https://egirisim.com/2025/03/07/yerli-egitim-teknolojileri-girisimi-perculus-isvicre-merkezli-constructor-tech-tarafindan-satin-alindi/
+327,Yuva,egirisim,2025-03-04,https://egirisim.com/2025/03/04/ebeveyn-ve-cocuk-platformu-yuva-startanstan-yatirim-aldi/
+328,Surpass Games,egirisim,2025-02-26,https://egirisim.com/2025/02/26/yerli-mobil-oyun-studyosu-surpass-games-laton-venturestan-1-5-milyon-dolar-yatirim-aldi/
+329,Angel Effect,egirisim,2025-02-26,https://egirisim.com/2025/02/26/netsafe-3-milyon-dolarlik-hisse-karsiliginda-angel-effecti-satin-aliyor/
+330,EtraPay,egirisim,2025-02-24,https://egirisim.com/2025/02/24/yerli-girisim-etrapay-abd-merkezli-ava-labs-tarafindan-satin-alindi/
+331,Pointship,egirisim,2025-02-24,https://egirisim.com/2025/02/24/dijital-varlik-yonetim-platformu-pointship-1-9-milyon-dolar-yatirim-aldi/
+332,Splitvolt,egirisim,2025-02-21,https://egirisim.com/2025/02/21/vestel-ventures-elektrikli-arac-sarj-cozumleri-sunan-abd-merkezli-splitvolta-yatirim-yapti/
+333,Eachlabs,egirisim,2025-02-20,https://egirisim.com/2025/02/20/turk-girisimcilerin-san-franciscoda-kurdugu-eachlabs-right-side-capital-liderliginde-yatirim-aldi/
+334,Albert Health,egirisim,2025-02-18,https://egirisim.com/2025/02/18/yapay-zeka-tabanli-kronik-hastalik-yonetimi-platformu-albert-health-1-5-milyon-dolar-yatirim-aldi/
+335,QuEra,egirisim,2025-02-17,https://egirisim.com/2025/02/17/kuantum-bilisim-sirketi-quera-sabanci-venturesin-da-katildigi-turda-230-milyon-dolar-yatirim-aldi/
+336,Tripy,egirisim,2025-02-14,https://egirisim.com/2025/02/14/surdurulebilir-ulasim-cozumleri-gelistiren-tripy-ahu-serter-ve-selcen-uyguntuzelden-yatirim-aldi/
+337,Aposto,egirisim,2025-02-14,https://egirisim.com/2025/02/14/yeni-nesil-dijital-medya-sirketi-aposto-paribu-tarafindan-satin-aliniyor/
+338,Mundi,egirisim,2025-02-12,https://egirisim.com/2025/02/12/2-5-milyon-dolar-yatirim-alan-yerli-girisim-mundi-speedinvestin-turkiyedeki-ucuncu-yatirimi-oldu/
+339,Tyba,egirisim,2025-02-10,https://egirisim.com/2025/02/10/tyba-borusan-venturesin-da-katildigi-turda-13-9-milyon-dolar-yatirim-aldi/
+340,Playable Factory,egirisim,2025-02-06,https://egirisim.com/2025/02/06/ludus-venturestan-stratejik-yatirim-alan-playable-factorynin-oyunun-otesine-uzanan-yeni-yol-haritasi/
+341,Eluvium,egirisim,2025-02-05,https://egirisim.com/2025/02/05/sean-yunun-kuruculari-arasinda-oldugu-eluvium-simya-vc-liderliginde-700-bin-dolar-yatirim-aldi/
+342,Fimple,egirisim,2025-02-04,https://egirisim.com/2025/02/04/tam-esnek-ve-moduler-bir-ana-bankacilik-platformu-gelistiren-fimple-12-milyon-dolar-yatirim-aldi/
+343,Onlayer,egirisim,2025-02-04,https://egirisim.com/2025/02/04/uctan-uca-risk-yonetimi-cozumleri-sunan-onlayer-1-milyon-dolar-yatirim-aldi/
+344,Müthiş Psikoloji,egirisim,2025-02-03,https://egirisim.com/2025/02/03/muthis-psikoloji-tohum-oncesi-turda-100-bin-dolar-yatirim-aldi/
+345,Everpixel,egirisim,2025-01-30,https://egirisim.com/2025/01/30/odtu-teknokentte-faaliyet-gosteren-vlmedia-everpixele-stratejik-yatirim-yapti/
+346,TeamSec,egirisim,2025-01-30,https://egirisim.com/2025/01/30/yerli-girisim-teamsec-deniz-venturesin-da-katildigi-turda-7-6-milyon-dolar-yatirim-aldi/
+347,Hepsiburada,egirisim,2025-01-29,https://egirisim.com/2025/01/29/hepsiburadanin-cogunluk-hissesinin-kaspi-kzye-devri-gerceklesti/
+348,Turan,egirisim,2025-01-29,https://egirisim.com/2025/01/29/united-payment-turanin-cogunluk-hissesini-satin-aldi/
+349,HockeyStack,egirisim,2025-01-28,https://egirisim.com/2025/01/28/turk-girisimcilerin-san-franciscoda-kurdugu-hockeystack-seri-a-turda-20-milyon-dolar-yatirim-aldi/
+350,Grower,egirisim,2025-01-23,https://egirisim.com/2025/01/23/dijital-pazarlama-sistemi-grower-2-5-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+351,Wboxgo,egirisim,2025-01-20,https://egirisim.com/2025/01/20/sadik-vuralin-abdde-kurdugu-wboxgo-1-25-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+352,Mega Fortuna,egirisim,2025-01-18,https://egirisim.com/2025/01/18/yerli-girisim-mega-fortuna-aonicten-10-milyon-dolar-yatirim-aldi/
+353,Büyütech,egirisim,2025-01-14,https://egirisim.com/2025/01/14/araclara-akilli-kamera-sistemleri-gelistiren-buyutech-t3-gsyfden-250-bin-dolar-yatirim-aldi/
+354,FineDine,egirisim,2025-01-13,https://egirisim.com/2025/01/13/yerli-girisim-finedine-seri-a-oncesi-kopru-turda-1-milyon-dolar-yatirim-aldi/
+89,Minted Connect,egirisim,2025-01-10,https://egirisim.com/2025/01/10/gomulu-finans-platformu-minted-connect-10-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+355,Lojipay,egirisim,2025-01-10,https://egirisim.com/2025/01/10/lojipay-diginaktan-3-milyon-dolar-degerleme-uzerinden-yatirim-aldi/
+356,NN Hayat ve Emeklilik,egirisim,2025-01-10,https://egirisim.com/2025/01/10/zurich-turkiye-nn-hayat-ve-emekliliki-satin-alma-surecini-tamamladi/
+357,ActZero,egirisim,2025-01-10,https://egirisim.com/2025/01/10/watchguard-siber-guvenlik-hizmetleri-sunan-actzeroyu-satin-aldi/
+358,Grand Games,egirisim,2025-01-09,https://egirisim.com/2025/01/09/yerli-oyun-girisimi-grand-games-30-milyon-dolar-seri-a-yatirim-aldi/
+359,Skai Apple Search Ads business,egirisim,2025-01-08,https://egirisim.com/2025/01/08/mobileaction-stratejik-yatirimla-skaiin-apple-arama-agi-reklamlari-kanalini-satin-aldi/
+360,Magnus,egirisim,2025-01-08,https://egirisim.com/2025/01/08/yatirim-ve-varlik-yonetimi-cozumleri-sunan-magnusun-devam-eden-yatirim-turuna-decacorn-angels-katildi/
+90,NEOPAY,egirisim,2025-01-07,https://egirisim.com/2025/01/07/dgpays-ve-arcapita-neopayin-cogunluk-hissesini-385-milyon-dolara-satin-aldi/
+361,Meetgate,egirisim,2025-01-06,https://egirisim.com/2025/01/06/yapay-zeka-tabanli-ise-alim-platformu-meetgate-250-bin-dolar-yatirim-aldi/
