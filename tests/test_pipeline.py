@@ -142,17 +142,18 @@ class TestFX(unittest.TestCase):
     def test_refresh_stored_deals(self):
         from dealflow import fx
         conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
         conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES ('a','s','u','t','2025-06-18','b')")
         db.save_deal(conn, "a", normalise({"company": "X", "amount": 4e6, "currency": "TRY"}, "2025-06-18",
                                           lambda c, d: 0.024), "m")
         self.assertEqual(fx.refresh_deals(conn, rate=lambda c, d: 0.025), 1)
         self.assertEqual(conn.execute("SELECT amount_usd FROM deals").fetchone()[0], 100000)
-        conn.close()
 
 
 class TestDB(unittest.TestCase):
     def test_roundtrip(self):
         conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
         art = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))[0]
         self.assertTrue(db.insert_article(conn, art))
         self.assertFalse(db.insert_article(conn, art))  # dedupe
@@ -206,6 +207,7 @@ class TestClean(unittest.TestCase):
     def test_aliases_and_duplicates(self):
         from dealflow import clean
         conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
         for i, (src, date) in enumerate([("egirisim", "2026-09-28"), ("webrazzi", "2026-09-28")]):
             conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES (?,?,?,?,?,?)",
                          (f"{src}:{i}", src, f"u{i}", "t", date, "b"))

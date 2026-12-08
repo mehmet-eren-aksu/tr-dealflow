@@ -4,7 +4,7 @@ Run:  python -m unittest discover tests
 """
 import unittest
 
-from dealflow.score import _amount, _name, same_name, same_set
+from dealflow.score import _amount, _name, compare, same_name, same_set
 
 
 class TestNames(unittest.TestCase):
@@ -48,6 +48,29 @@ class TestAmounts(unittest.TestCase):
         self.assertIsNone(_amount(None))
         self.assertIsNone(_amount(""))
         self.assertIsNone(_amount("belirtilmemiş"))
+
+
+class TestCompare(unittest.TestCase):
+    TRUTH = {"is_deal": True, "company": "Circle Games", "stage": "series_a", "amount": 25e6, "currency": "USD",
+             "lead": ["Tencent"], "turkey_link": "hq_turkey"}
+
+    def test_correct_answer(self):
+        pred = [{"company": "Circle Games", "stage": "series_a", "amount": 25.2e6, "currency": "usd",
+                 "lead_investors": ["Tencent Holdings"], "turkey_link": "hq_turkey"}]
+        self.assertEqual(set(compare(self.TRUTH, pred).values()), {True})
+
+    def test_wrong_fields(self):
+        pred = [{"company": "Circle Games", "stage": "seed", "amount": 25e6, "currency": "EUR",
+                 "lead_investors": [], "turkey_link": "none"}]
+        r = compare(self.TRUTH, pred)
+        self.assertTrue(r["company"])
+        self.assertFalse(any(r[f] for f in ["stage", "amount", "lead_investors", "turkey_link"]))
+
+    def test_missed_deal_and_non_deal(self):
+        r = compare(self.TRUTH, [])
+        self.assertFalse(r["deal_detected"])
+        self.assertFalse(r["stage"])
+        self.assertEqual(compare({"is_deal": False}, []), {"deal_detected": True})
 
 
 if __name__ == "__main__":

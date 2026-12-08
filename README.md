@@ -1,5 +1,7 @@
 # Türkiye Early-Stage Funding Map
 
+[![tests](https://github.com/mehmet-eren-aksu/tr-dealflow/actions/workflows/tests.yml/badge.svg)](https://github.com/mehmet-eren-aksu/tr-dealflow/actions/workflows/tests.yml)
+
 A structured database of Turkish startup funding rounds and acquisitions, built from news articles with an LLM, and a short analysis of what it shows.
 
 **Interactive map (Turkish):** https://mehmet-eren-aksu.github.io/tr-dealflow/
@@ -50,6 +52,8 @@ To check accuracy, I hand-labelled a random set of 50 articles. On that set the 
 
 ## Run it
 
+Needs Python 3.10 or newer.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -58,7 +62,7 @@ python -m dealflow extract --limit 20      # default provider: Ollama (free, loc
 python -m dealflow extract --retry-errors  # retry articles that failed (e.g. network errors)
 python -m dealflow clean
 python -m dealflow stats
-python -m dealflow export                   # writes data/deals.csv and data/deal_investors.csv
+python -m dealflow export                  # writes data/deals.csv and data/deal_investors.csv
 python -m unittest discover tests          # offline tests
 ```
 

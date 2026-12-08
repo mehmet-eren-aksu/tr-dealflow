@@ -10,14 +10,14 @@ import argparse
 import csv
 import random
 import sys
+from contextlib import closing
 from pathlib import Path
 
 from . import db, sources
 from .extract import MODEL, PROVIDER, extract_deals
 
 
-def cmd_fetch(args):
-    conn = db.connect(args.db)
+def cmd_fetch(args, conn):
     batches = []
     print("Fetching Egirişim ...")
     batches += sources.fetch_egirisim(since=args.since)
@@ -31,8 +31,7 @@ def cmd_fetch(args):
     print(f"Done: {len(batches)} fetched, {new} new articles stored.")
 
 
-def cmd_extract(args):
-    conn = db.connect(args.db)
+def cmd_extract(args, conn):
     if args.retry_errors:
         n = conn.execute("UPDATE articles SET extracted = 0 WHERE extracted = -1").rowcount
         conn.commit()
@@ -64,8 +63,7 @@ def cmd_extract(args):
     print(f"Saved {saved} deals | {empty} non-deal articles | {skipped} prefiltered | {errors} errors")
 
 
-def cmd_stats(args):
-    conn = db.connect(args.db)
+def cmd_stats(args, conn):
     q = lambda sql: conn.execute(sql).fetchall()
     print("Articles by status:", {r[0]: r[1] for r in q("SELECT extracted, COUNT(*) FROM articles GROUP BY 1")})
     has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
@@ -82,9 +80,8 @@ def cmd_stats(args):
         print(f"  {r['investor']:<35} {r['n']:>3} deals ({r['leads']} led)")
 
 
-def cmd_export(args):
+def cmd_export(args, conn):
     """Write the published CSVs: every deal not marked as a duplicate, and its investors."""
-    conn = db.connect(args.db)
     has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
     live = "d.duplicate_of IS NULL" if has_dup else "1=1"
     deals = conn.execute(f"""SELECT d.id, d.announced_date, d.company, d.description, d.sector, d.hq_country,
@@ -109,9 +106,8 @@ def cmd_export(args):
     print(f"Wrote {len(deals)} deals and {len(investors)} investor rows to {out}/")
 
 
-def cmd_sample(args):
+def cmd_sample(args, conn):
     """Export a random sample of processed articles for hand-labelling (accuracy check)."""
-    conn = db.connect(args.db)
     rows = conn.execute("""SELECT a.id, a.url, a.title, d.company, d.stage, d.amount, d.currency,
                                   d.turkey_link, d.sector, d.raw_json
                            FROM articles a LEFT JOIN deals d ON d.article_id = a.id
@@ -130,7 +126,7 @@ def cmd_sample(args):
     print(f"Wrote {len(sample)} rows to {args.out}. Fill the true_* columns by reading each article.")
 
 
-def cmd_eval_run(args):
+def cmd_eval_run(args, conn):
     """Run one model on the fixed test set only. Results go to model_runs, never to deals."""
     import json
     import time
@@ -138,7 +134,6 @@ def cmd_eval_run(args):
     if args.model:
         extract.MODEL = args.model
     name = f"{extract.PROVIDER}:{extract.MODEL}"
-    conn = db.connect(args.db)
     todo = conn.execute("""SELECT a.* FROM eval_set e JOIN articles a ON a.id = e.article_id
                            WHERE a.id NOT IN (SELECT article_id FROM model_runs
                                               WHERE model = ? AND (deal_json IS NULL OR deal_json NOT LIKE '{"error"%'))
@@ -165,9 +160,8 @@ def cmd_eval_run(args):
     print("Done. Score the results with: python -m dealflow score --labels <labels.xlsx>")
 
 
-def cmd_clean(args):
+def cmd_clean(args, conn):
     from . import clean
-    conn = db.connect(args.db)
     n, dups = clean.run(conn)
     print(f"Renamed {n} investor aliases.")
     for company, dup, keep, reason in dups:
@@ -178,19 +172,20 @@ def cmd_clean(args):
         print("  " + " | ".join(f"{r[1]} {r[2]} {r[3]}" for r in rows))
 
 
-def cmd_refresh_fx(args):
+def cmd_refresh_fx(args, conn):
     from . import fx
-    conn = db.connect(args.db)
     print(f"Updated the USD amounts of {fx.refresh_deals(conn)} non-USD deals (rate of the announcement date).")
 
 
-def cmd_score(args):
+def cmd_score(args, conn):
     import json
     from . import score as S
-    conn = db.connect(args.db)
     labels = S.load_labels(args.labels)
     models = [m for (m,) in conn.execute("SELECT DISTINCT model FROM model_runs WHERE article_id IN (SELECT article_id FROM eval_set)")]
-    overrides = json.load(open(args.overrides)) if args.overrides else None
+    overrides = None
+    if args.overrides:
+        with open(args.overrides, encoding="utf-8") as f:
+            overrides = json.load(f)
     table, rows = S.score(conn, labels, models, overrides)
     print(f"{'field':16}" + "".join(f"{m[:28]:>30}" for m in models))
     for f in S.FIELDS:
@@ -225,7 +220,8 @@ def main(argv=None):
     ev = sub.add_parser("eval-run", help="run a model on the fixed test set only")
     ev.add_argument("--model", help="e.g. gemma3:4b"); ev.set_defaults(fn=cmd_eval_run)
     args = p.parse_args(argv)
-    args.fn(args)
+    with closing(db.connect(args.db)) as conn:  # one connection per command, always closed
+        args.fn(args, conn)
 
 
 if __name__ == "__main__":
