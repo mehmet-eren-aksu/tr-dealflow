@@ -34,7 +34,14 @@ def same_name(a: str, b: str) -> bool:
     x, y = _name(a), _name(b)
     if not x or not y:
         return False
-    return x == y or x in y or y in x or SequenceMatcher(None, x, y).ratio() >= 0.85
+    if x == y:
+        return True
+    # One name may be a shorter form of the other ("bek" vs "bek ventures"), but only with whole
+    # words: "ak" must not match "akkök holding".
+    wx, wy = set(x.split()), set(y.split())
+    if wx <= wy or wy <= wx:
+        return True
+    return SequenceMatcher(None, x, y).ratio() >= 0.85  # small typos
 
 
 def same_set(truth: list[str], pred: list[str]) -> bool:
