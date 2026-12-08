@@ -4,7 +4,7 @@ Run:  python -m unittest discover tests
 """
 import unittest
 
-from dealflow.score import _name, same_name, same_set
+from dealflow.score import _amount, _name, same_name, same_set
 
 
 class TestNames(unittest.TestCase):
@@ -32,6 +32,22 @@ class TestNames(unittest.TestCase):
     def test_sets(self):
         self.assertTrue(same_set(["e2vc", "Revo Capital"], ["Revo", "e2vc"]))
         self.assertFalse(same_set(["e2vc"], ["e2vc", "Akkök"]))
+
+
+class TestAmounts(unittest.TestCase):
+    def test_turkish_formats(self):
+        cases = {"2,75": 2.75, "2.750.000": 2750000, "1.500": 1500, "2,75 milyon": 2750000,
+                 "32.25 milyon": 32250000, "1,5 milyar": 1.5e9, "500 bin": 500000, "$2,750,000": 2750000,
+                 "2.750.000,50": 2750000.5, "2,750,000.50": 2750000.5, "4500000": 4500000}
+        for text, want in cases.items():
+            self.assertAlmostEqual(_amount(text), want, msg=text)
+
+    def test_excel_numbers_and_blanks(self):
+        self.assertEqual(_amount(2750000), 2750000.0)
+        self.assertEqual(_amount(2.75), 2.75)
+        self.assertIsNone(_amount(None))
+        self.assertIsNone(_amount(""))
+        self.assertIsNone(_amount("belirtilmemiş"))
 
 
 if __name__ == "__main__":
