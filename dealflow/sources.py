@@ -2,7 +2,7 @@
 
 - Egirişim: WordPress REST API, "Yatırım" category (id 32). Paginates back in time.
 - Webrazzi: RSS feed of the "Yatırım" category. RSS only returns recent posts, so
-  run `fetch` regularly (Day 3: GitHub Actions cron) to build history over time.
+  `fetch` has to run regularly (e.g. a weekly scheduled job) to build history over time.
 
 Be polite: identify yourself, sleep between requests, never hammer the sites.
 """

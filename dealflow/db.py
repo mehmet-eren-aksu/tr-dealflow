@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS deals (
     valuation_usd   REAL,
     announced_date  TEXT,
     confidence      REAL,   -- model's own 0-1 confidence
-    raw_json        TEXT NOT NULL,
+    raw_json        TEXT NOT NULL,          -- extracted record after normalisation, before `clean`
     model           TEXT NOT NULL,
     created_at      TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (article_id, company)
@@ -71,7 +71,7 @@ def connect(path: str | Path = "data/dealflow.db") -> sqlite3.Connection:
     return conn
 
 
-def upsert_article(conn, a: dict) -> bool:
+def insert_article(conn, a: dict) -> bool:
     """Insert an article; returns True if it was new."""
     cur = conn.execute(
         """INSERT OR IGNORE INTO articles (id, source, url, title, published_at, body)

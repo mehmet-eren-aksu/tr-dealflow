@@ -1,6 +1,7 @@
 """Post-extraction cleaning: investor name aliases and duplicate rounds.
 
-Both steps are idempotent and keep the raw model output in deals.raw_json.
+Both steps are idempotent. They change deals and deal_investors only; deals.raw_json keeps
+the record as it was first extracted (after normalisation, before cleaning).
 Run: python -m dealflow clean
 """
 import unicodedata

@@ -24,7 +24,7 @@ def cmd_fetch(args):
         batches += sources.fetch_webrazzi()
     except Exception as e:  # one source failing should not kill the run
         print(f"  webrazzi failed: {e}", file=sys.stderr)
-    new = sum(db.upsert_article(conn, a) for a in batches)
+    new = sum(db.insert_article(conn, a) for a in batches)
     conn.commit()
     print(f"Done: {len(batches)} fetched, {new} new articles stored.")
 
@@ -77,7 +77,7 @@ def cmd_stats(args):
 
 
 def cmd_sample(args):
-    """Export a random sample for hand-labelling (Day 2 accuracy eval)."""
+    """Export a random sample of processed articles for hand-labelling (accuracy check)."""
     conn = db.connect(args.db)
     rows = conn.execute("""SELECT a.id, a.url, a.title, d.company, d.stage, d.amount, d.currency,
                                   d.turkey_link, d.sector, d.raw_json
@@ -129,7 +129,7 @@ def cmd_eval_run(args):
                          (a["id"], name, json.dumps({"error": str(e)})))
             print(f"ERROR: {e}", flush=True)
         conn.commit()
-    print("Done. Send data/dealflow.db back for scoring.")
+    print("Done. Score the results with: python -m dealflow score --labels <labels.xlsx>")
 
 
 def cmd_clean(args):

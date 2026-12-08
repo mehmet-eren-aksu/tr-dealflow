@@ -154,8 +154,8 @@ class TestDB(unittest.TestCase):
     def test_roundtrip(self):
         conn = db.connect(":memory:")
         art = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))[0]
-        self.assertTrue(db.upsert_article(conn, art))
-        self.assertFalse(db.upsert_article(conn, art))  # dedupe
+        self.assertTrue(db.insert_article(conn, art))
+        self.assertFalse(db.insert_article(conn, art))  # dedupe
         d = normalise(CIRCLE_GAMES["deals"][0], art["published_at"])
         db.save_deal(conn, art["id"], d, "test-model")
         db.save_deal(conn, art["id"], d, "test-model")  # re-run is idempotent
