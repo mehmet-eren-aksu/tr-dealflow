@@ -13,6 +13,8 @@ import time
 
 import requests
 
+from .fx import usd_per
+
 PROVIDER = os.getenv("DEALFLOW_PROVIDER", "ollama")
 DEFAULT_MODELS = {"ollama": "qwen3:4b", "gemini": "gemini-flash-latest", "anthropic": "claude-haiku-4-5-20251001"}
 MODEL = os.getenv("DEALFLOW_MODEL", DEFAULT_MODELS.get(PROVIDER, ""))
@@ -25,9 +27,6 @@ STAGES = ["pre_seed", "seed", "series_a", "series_b", "series_c", "series_d_plus
 TURKEY_LINKS = ["hq_turkey", "turkish_founders", "turkish_investor", "none"]
 SECTORS = ["fintech", "gaming", "ecommerce_retail", "b2b_saas", "ai_ml", "health", "mobility_logistics",
            "energy_climate", "edtech", "deeptech_hardware", "food_agri", "media_consumer", "other"]
-
-# Approximate FX to USD. Update these to current rates before running the analysis.
-USD_PER = {"USD": 1.0, "EUR": 1.15, "GBP": 1.33, "TRY": 0.024}
 
 RECORD_DEALS_TOOL = {
     "name": "record_deals",
@@ -86,8 +85,8 @@ def build_prompt(article) -> str:
             f"Title: {article['title']}\n\n{body}\n</article>")
 
 
-def normalise(deal: dict, published_at: str) -> dict:
-    """Validate enums and compute USD fields in Python."""
+def normalise(deal: dict, published_at: str, rate=usd_per) -> dict:
+    """Validate enums and compute USD fields in Python, at the rate of the publication date."""
     d = dict(deal)
     d["company"] = d["company"].strip()
     if d.get("stage") not in STAGES:
@@ -98,10 +97,10 @@ def normalise(deal: dict, published_at: str) -> dict:
         d["turkey_link"] = "none"
     cur = (d.get("currency") or "").upper() or None
     d["currency"] = cur
-    rate = USD_PER.get(cur) if cur else None
-    d["amount_usd"] = round(d["amount"] * rate) if d.get("amount") and rate else None
-    d["valuation_usd"] = round(d["valuation"] * rate) if d.get("valuation") and rate else None
     d["announced_date"] = (published_at or "")[:10]
+    fx = rate(cur, d["announced_date"]) if cur else None
+    d["amount_usd"] = round(d["amount"] * fx) if d.get("amount") and fx else None
+    d["valuation_usd"] = round(d["valuation"] * fx) if d.get("valuation") and fx else None
     lead = [x.strip() for x in d.get("lead_investors", []) if x.strip()]
     d["lead_investors"] = lead
     d["other_investors"] = [x.strip() for x in d.get("other_investors", []) if x.strip() and x.strip() not in lead]

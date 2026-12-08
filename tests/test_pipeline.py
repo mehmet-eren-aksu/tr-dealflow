@@ -116,6 +116,40 @@ class TestExtract(unittest.TestCase):
         self.assertEqual(deals, [])
 
 
+class TestFX(unittest.TestCase):
+    def test_rate_of_the_publication_date(self):
+        seen = []
+        rate = lambda cur, date: seen.append((cur, date)) or 1.10
+        d = normalise({"company": "X", "amount": 2e6, "currency": "eur", "valuation": 1e7}, "2025-06-18T09:00:00", rate)
+        self.assertEqual(seen, [("EUR", "2025-06-18")])
+        self.assertEqual((d["amount_usd"], d["valuation_usd"]), (2200000, 11000000))
+
+    def test_usd_per_calls_api_once(self):
+        from dealflow import fx
+        calls = []
+
+        class HTTP:
+            def get(self, url, **kw):
+                calls.append((url, kw["params"]))
+                return SimpleNamespace(status_code=200, raise_for_status=lambda: None,
+                                       json=lambda: {"rates": {"USD": 0.025}})
+        fx._cache.clear()
+        self.assertEqual(fx.usd_per("TRY", "2025-06-18", http=HTTP()), 0.025)
+        self.assertEqual(fx.usd_per("TRY", "2025-06-18", http=HTTP()), 0.025)  # cached
+        self.assertEqual(fx.usd_per("USD", "2025-06-18", http=HTTP()), 1.0)    # no call
+        self.assertEqual(calls, [(f"{fx.FX_API}/2025-06-18", {"base": "TRY", "symbols": "USD"})])
+
+    def test_refresh_stored_deals(self):
+        from dealflow import fx
+        conn = db.connect(":memory:")
+        conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES ('a','s','u','t','2025-06-18','b')")
+        db.save_deal(conn, "a", normalise({"company": "X", "amount": 4e6, "currency": "TRY"}, "2025-06-18",
+                                          lambda c, d: 0.024), "m")
+        self.assertEqual(fx.refresh_deals(conn, rate=lambda c, d: 0.025), 1)
+        self.assertEqual(conn.execute("SELECT amount_usd FROM deals").fetchone()[0], 100000)
+        conn.close()
+
+
 class TestDB(unittest.TestCase):
     def test_roundtrip(self):
         conn = db.connect(":memory:")

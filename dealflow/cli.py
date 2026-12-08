@@ -145,6 +145,12 @@ def cmd_clean(args):
         print("  " + " | ".join(f"{r[1]} {r[2]} {r[3]}" for r in rows))
 
 
+def cmd_refresh_fx(args):
+    from . import fx
+    conn = db.connect(args.db)
+    print(f"Updated the USD amounts of {fx.refresh_deals(conn)} non-USD deals (rate of the announcement date).")
+
+
 def cmd_score(args):
     import json
     from . import score as S
@@ -177,6 +183,8 @@ def main(argv=None):
     sc.add_argument("--labels", required=True); sc.add_argument("--overrides")
     sc.add_argument("--out", default="data/eval_rows.csv"); sc.set_defaults(fn=cmd_score)
     cl = sub.add_parser("clean", help="merge investor aliases and duplicate rounds"); cl.set_defaults(fn=cmd_clean)
+    fx = sub.add_parser("refresh-fx", help="recompute USD amounts at the rate of each deal's date")
+    fx.set_defaults(fn=cmd_refresh_fx)
     ev = sub.add_parser("eval-run", help="run a model on the fixed test set only")
     ev.add_argument("--model", help="e.g. gemma3:4b"); ev.set_defaults(fn=cmd_eval_run)
     args = p.parse_args(argv)
