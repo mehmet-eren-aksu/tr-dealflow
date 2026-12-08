@@ -66,44 +66,44 @@ def cmd_extract(args, conn):
 def cmd_stats(args, conn):
     q = lambda sql: conn.execute(sql).fetchall()
     print("Articles by status:", {r[0]: r[1] for r in q("SELECT extracted, COUNT(*) FROM articles GROUP BY 1")})
-    has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
-    live = "duplicate_of IS NULL" if has_dup else "1=1"
-    print("Deals:", q(f"SELECT COUNT(*) FROM deals WHERE {live}")[0][0])
+    print("Deals:", q("SELECT COUNT(*) FROM deals WHERE duplicate_of IS NULL")[0][0])
     print("\nTürkiye-linked deals by stage:")
     for r in q("""SELECT stage, COUNT(*) n, ROUND(SUM(amount_usd)/1e6,1) musd FROM deals
-                  WHERE turkey_link != 'none' AND {live} GROUP BY stage ORDER BY n DESC""".format(live=live)):
+                  WHERE turkey_link != 'none' AND duplicate_of IS NULL GROUP BY stage ORDER BY n DESC"""):
         print(f"  {r['stage']:<14} {r['n']:>4} deals  {r['musd'] or 0:>8} M USD")
     print("\nMost active investors in Türkiye-linked deals:")
     for r in q("""SELECT investor, COUNT(*) n, SUM(role='lead') leads FROM deal_investors di
-                  JOIN deals d ON d.id = di.deal_id WHERE d.turkey_link != 'none' AND d.{live}
-                  GROUP BY investor ORDER BY n DESC LIMIT 15""".format(live=live)):
+                  JOIN deals d ON d.id = di.deal_id WHERE d.turkey_link != 'none' AND d.duplicate_of IS NULL
+                  GROUP BY investor ORDER BY n DESC LIMIT 15"""):
         print(f"  {r['investor']:<35} {r['n']:>3} deals ({r['leads']} led)")
 
 
 def cmd_export(args, conn):
-    """Write the published CSVs: every deal not marked as a duplicate, and its investors."""
-    has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
-    live = "d.duplicate_of IS NULL" if has_dup else "1=1"
-    deals = conn.execute(f"""SELECT d.id, d.announced_date, d.company, d.description, d.sector, d.hq_country,
+    """Write the published CSVs: every deal not marked as a duplicate, its investors and its articles."""
+    deals = conn.execute("""SELECT d.id, d.announced_date, d.company, d.description, d.sector, d.hq_country,
                                     d.turkey_link, d.stage, d.amount, d.currency, d.amount_usd, a.url
                              FROM deals d JOIN articles a ON a.id = d.article_id
-                             WHERE {live} ORDER BY d.announced_date DESC, d.id""").fetchall()
-    investors = conn.execute(f"""SELECT d.id, d.company, di.investor, di.role
-                                 FROM deal_investors di JOIN deals d ON d.id = di.deal_id
-                                 WHERE {live}
-                                 ORDER BY d.announced_date DESC, d.id, di.role = 'participant', di.rowid""").fetchall()
+                             WHERE d.duplicate_of IS NULL ORDER BY d.announced_date DESC, d.id""").fetchall()
+    investors = conn.execute("""SELECT d.id, d.company, di.investor, di.role
+                                FROM deal_investors di JOIN deals d ON d.id = di.deal_id
+                                WHERE d.duplicate_of IS NULL
+                                ORDER BY d.announced_date DESC, d.id, di.role = 'participant', di.rowid""").fetchall()
+    articles = conn.execute("""SELECT d.id, d.company, s.source, substr(s.published_at, 1, 10), s.url
+                               FROM deal_sources s JOIN deals d ON d.id = s.deal_id
+                               ORDER BY d.announced_date DESC, d.id, s.published_at, s.url""").fetchall()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for name, header, rows in [
         ("deals.csv", ["deal_id", "announced_date", "company", "description", "sector", "hq_country", "turkey_link",
                        "stage", "amount", "currency", "amount_usd", "source_url"], deals),
         ("deal_investors.csv", ["deal_id", "company", "investor", "role"], investors),
+        ("deal_sources.csv", ["deal_id", "company", "source", "published_date", "url"], articles),
     ]:
         with open(out / name, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(header)
             w.writerows(rows)
-    print(f"Wrote {len(deals)} deals and {len(investors)} investor rows to {out}/")
+    print(f"Wrote {len(deals)} deals, {len(investors)} investor rows and {len(articles)} source articles to {out}/")
 
 
 def cmd_sample(args, conn):
@@ -207,7 +207,7 @@ def main(argv=None):
     e.add_argument("--retry-errors", action="store_true", help="also retry articles that failed before")
     e.set_defaults(fn=cmd_extract)
     s = sub.add_parser("stats"); s.set_defaults(fn=cmd_stats)
-    x = sub.add_parser("export", help="write data/deals.csv and data/deal_investors.csv")
+    x = sub.add_parser("export", help="write deals.csv, deal_investors.csv and deal_sources.csv")
     x.add_argument("--out-dir", default="data"); x.set_defaults(fn=cmd_export)
     l = sub.add_parser("sample-for-labeling"); l.add_argument("--n", type=int, default=150)
     l.add_argument("--out", default="data/labels.csv"); l.set_defaults(fn=cmd_sample)

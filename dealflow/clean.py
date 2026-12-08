@@ -47,12 +47,6 @@ def _fold(s: str) -> str:
     return unicodedata.normalize("NFKC", s).strip().casefold()
 
 
-def ensure_columns(conn):
-    cols = {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
-    if "duplicate_of" not in cols:
-        conn.execute("ALTER TABLE deals ADD COLUMN duplicate_of INTEGER REFERENCES deals(id)")
-
-
 def normalise_investors(conn) -> int:
     changed = 0
     for alias, canon in INVESTOR_ALIASES.items():
@@ -70,8 +64,8 @@ def normalise_investors(conn) -> int:
 
 
 def mark_duplicates(conn) -> list[tuple]:
-    """Point each duplicate at the most recent other record of the same company and copy its investors over."""
-    ensure_columns(conn)
+    """Point each duplicate at the most recent other record of the same company and copy its investors over.
+    The duplicate's article stays linked to the kept deal through the deal_sources view."""
     done = []
     for company, date, source, reason in DUPLICATES:
         sql = """SELECT d.id FROM deals d JOIN articles a ON a.id = d.article_id

@@ -1,4 +1,9 @@
-"""SQLite storage: raw articles -> extracted deals -> investors per deal."""
+"""SQLite storage: raw articles -> extracted deals -> investors per deal.
+
+One deal can be reported by several articles. Each article gets its own row in `deals`;
+`clean` then points the extra rows at one kept row with `duplicate_of`, and the
+`deal_sources` view lists every distinct article behind a kept deal.
+"""
 import json
 import sqlite3
 from pathlib import Path
@@ -33,6 +38,7 @@ CREATE TABLE IF NOT EXISTS deals (
     raw_json        TEXT NOT NULL,          -- extracted record after normalisation, before `clean`
     model           TEXT NOT NULL,
     created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+    duplicate_of    INTEGER REFERENCES deals(id),  -- set by `clean`: same deal as this kept row
     UNIQUE (article_id, company)
 );
 
@@ -61,6 +67,16 @@ CREATE INDEX IF NOT EXISTS idx_articles_extracted ON articles(extracted);
 CREATE INDEX IF NOT EXISTS idx_deal_investors_investor ON deal_investors(investor);
 """
 
+# Every distinct article behind a kept deal: its own article plus those of its duplicates.
+# Grouping by article means one article is never listed twice for the same deal.
+VIEWS = """
+DROP VIEW IF EXISTS deal_sources;
+CREATE VIEW deal_sources AS
+SELECT COALESCE(d.duplicate_of, d.id) AS deal_id, a.id AS article_id, a.source, a.url, a.published_at
+FROM deals d JOIN articles a ON a.id = d.article_id
+GROUP BY COALESCE(d.duplicate_of, d.id), a.id;
+"""
+
 
 def connect(path: str | Path = "data/dealflow.db") -> sqlite3.Connection:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -68,6 +84,9 @@ def connect(path: str | Path = "data/dealflow.db") -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    if "duplicate_of" not in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}:  # databases made before
+        conn.execute("ALTER TABLE deals ADD COLUMN duplicate_of INTEGER REFERENCES deals(id)")
+    conn.executescript(VIEWS)
     return conn
 
 
@@ -94,11 +113,23 @@ def mark_extracted(conn, article_id: str, status: int = 1):
 
 
 def save_deal(conn, article_id: str, d: dict, model: str) -> int:
-    cur = conn.execute(
-        """INSERT OR REPLACE INTO deals
+    """Insert a deal, or update it in place if this article already reported this company.
+
+    Updating in place keeps the deal's id, so `duplicate_of` links and exported ids stay valid.
+    (INSERT OR REPLACE deleted the old row first, which gave it a new id and failed with a
+    foreign key error when another row pointed at it.)
+    """
+    conn.execute(
+        """INSERT INTO deals
            (article_id, company, description, sector, hq_country, turkey_link, stage,
             amount, currency, amount_usd, valuation_usd, announced_date, confidence, raw_json, model)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT (article_id, company) DO UPDATE SET
+             description = excluded.description, sector = excluded.sector, hq_country = excluded.hq_country,
+             turkey_link = excluded.turkey_link, stage = excluded.stage, amount = excluded.amount,
+             currency = excluded.currency, amount_usd = excluded.amount_usd,
+             valuation_usd = excluded.valuation_usd, announced_date = excluded.announced_date,
+             confidence = excluded.confidence, raw_json = excluded.raw_json, model = excluded.model""",
         (
             article_id, d["company"], d.get("description"), d.get("sector"), d.get("hq_country"),
             d.get("turkey_link"), d.get("stage"), d.get("amount"), d.get("currency"),
@@ -106,7 +137,8 @@ def save_deal(conn, article_id: str, d: dict, model: str) -> int:
             d.get("confidence"), json.dumps(d, ensure_ascii=False), model,
         ),
     )
-    deal_id = cur.lastrowid
+    deal_id = conn.execute("SELECT id FROM deals WHERE article_id = ? AND company = ?",
+                           (article_id, d["company"])).fetchone()[0]
     conn.execute("DELETE FROM deal_investors WHERE deal_id = ?", (deal_id,))
     for name in d.get("lead_investors", []):
         conn.execute("INSERT OR IGNORE INTO deal_investors VALUES (?,?,?)", (deal_id, name.strip(), "lead"))

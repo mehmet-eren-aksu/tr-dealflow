@@ -191,6 +191,8 @@ class TestCLI(unittest.TestCase):
                              [("Circle Games", "25000000.0", art["url"])])
             self.assertEqual(investors[0]["role"], "lead")  # leads first
             self.assertEqual(len(investors), 3)
+            with open(f"{tmp}/deal_sources.csv", encoding="utf-8") as f:
+                self.assertEqual([r["url"] for r in csv.DictReader(f)], [art["url"]])
 
             calls = []
             original = cli.extract_deals
@@ -223,6 +225,40 @@ class TestClean(unittest.TestCase):
         self.assertEqual(len(kept), 1)
         invs = {r[0] for r in conn.execute("SELECT investor FROM deal_investors WHERE deal_id=?", kept[0])}
         self.assertEqual(invs, {"Silverton Partners", "Sharks & Partners", "RePie Portföy"})
+
+        # the kept deal shows both articles, once each
+        sources = conn.execute("SELECT article_id, url FROM deal_sources WHERE deal_id = ?", kept[0]).fetchall()
+        self.assertEqual(sorted(tuple(r) for r in sources), [("egirisim:0", "u0"), ("webrazzi:1", "u1")])
+
+        # re-extracting either article updates in place: same ids, links kept, no foreign key error
+        before = conn.execute("SELECT id, article_id, duplicate_of FROM deals ORDER BY id").fetchall()
+        for i, (src, date) in enumerate([("egirisim", "2026-09-28"), ("webrazzi", "2026-09-28")]):
+            d = normalise({"company": "Bluecore Energy", "stage": "seed", "lead_investors": ["X"]}, date)
+            self.assertEqual(db.save_deal(conn, f"{src}:{i}", d, "m2"), before[i]["id"])
+        conn.commit()
+        after = conn.execute("SELECT id, article_id, duplicate_of FROM deals ORDER BY id").fetchall()
+        self.assertEqual([tuple(r) for r in after], [tuple(r) for r in before])
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM deal_sources").fetchone()[0], 2)
+
+    def test_one_article_is_listed_once(self):
+        conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES ('a','s','u','t','d','b')")
+        keep = db.save_deal(conn, "a", normalise({"company": "Acme"}, "2025-01-01"), "m")
+        dup = db.save_deal(conn, "a", normalise({"company": "Acme Inc"}, "2025-01-01"), "m")
+        conn.execute("UPDATE deals SET duplicate_of = ? WHERE id = ?", (keep, dup))
+        self.assertEqual([tuple(r) for r in conn.execute("SELECT deal_id, url FROM deal_sources")], [(keep, "u")])
+
+    def test_old_database_gets_duplicate_column(self):
+        import sqlite3
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            old = sqlite3.connect(f"{tmp}/old.db")
+            old.execute("CREATE TABLE deals (id INTEGER PRIMARY KEY, article_id TEXT, company TEXT)")
+            old.close()
+            conn = db.connect(f"{tmp}/old.db")
+            self.assertIn("duplicate_of", {r[1] for r in conn.execute("PRAGMA table_info(deals)")})
+            conn.close()
 
 
 if __name__ == "__main__":
