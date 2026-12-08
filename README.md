@@ -25,7 +25,7 @@ Coverage is also incomplete. APY Ventures says it made 24 investments in 2025; t
 
 Two further observations, with weaker evidence (small samples, a single main news source):
 
-- **Turkish founders increasingly start companies abroad.** Their share of Türkiye-linked rounds went from 15% in 2025 to 31% in 2026. Over the same period, news volume fell by 25% and rounds of Türkiye-headquartered companies fell by 48%.
+- **Turkish founders increasingly start companies abroad.** Their share of Türkiye-linked rounds went from 15% in 2025 to 31% in 2026. Over the same period, funding news on Egirişim fell by 33% (from 64 to 43 articles per quarter) and rounds of Türkiye-headquartered companies fell by 48%.
 - **Gaming works like its own ecosystem.** It is the largest sector among Türkiye-headquartered rounds (34 of 181). Of the 27 investors with at least two rounds, one of them in gaming, 9 invest only in gaming; in fintech the figure is 4 of 30.
 
 ## Data
