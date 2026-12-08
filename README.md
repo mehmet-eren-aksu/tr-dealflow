@@ -4,7 +4,9 @@
 
 A structured database of Turkish startup funding rounds and acquisitions, built from news articles with an LLM, and a short analysis of what it shows.
 
-**Interactive map (Turkish):** https://mehmet-eren-aksu.github.io/tr-dealflow/
+**Interactive map:** [English](https://mehmet-eren-aksu.github.io/tr-dealflow/en/) · [Türkçe](https://mehmet-eren-aksu.github.io/tr-dealflow/)
+
+[![The map page: key figures, findings and funding rounds per quarter](docs/assets/screenshot.png)](https://mehmet-eren-aksu.github.io/tr-dealflow/en/)
 
 ## Key finding: most rounds are reported without the basics
 
@@ -24,7 +26,7 @@ Coverage is also incomplete. APY Ventures says it made 24 investments in 2025; t
 Two further observations, with weaker evidence (small samples, a single main news source):
 
 - **Turkish founders increasingly start companies abroad.** Their share of Türkiye-linked rounds went from 15% in 2025 to 31% in 2026. Over the same period, news volume fell by 25% and rounds of Türkiye-headquartered companies fell by 48%.
-- **Gaming works like its own ecosystem.** It is the largest sector among Türkiye-headquartered rounds (34 of 181). Among investors with at least two gaming rounds, 9 of 27 invest only in gaming; in fintech the figure is 4 of 30.
+- **Gaming works like its own ecosystem.** It is the largest sector among Türkiye-headquartered rounds (34 of 181). Of the 27 investors with at least two rounds, one of them in gaming, 9 invest only in gaming; in fintech the figure is 4 of 30.
 
 ## Data
 
@@ -64,7 +66,7 @@ python -m dealflow extract --retry-errors  # retry articles that failed (e.g. ne
 python -m dealflow clean
 python -m dealflow stats
 python -m dealflow export                  # writes data/deals.csv, deal_investors.csv, deal_sources.csv
-python -m dealflow build-site              # writes the map page's data (docs/assets/data.js)
+python -m dealflow build-site              # writes docs/assets/data.js for the map (docs/ in Turkish, docs/en/ in English)
 python -m unittest discover tests          # offline tests
 ```
 
