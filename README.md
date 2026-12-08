@@ -55,8 +55,10 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m dealflow fetch --since 2025-01-01
 python -m dealflow extract --limit 20      # default provider: Ollama (free, local)
+python -m dealflow extract --retry-errors  # retry articles that failed (e.g. network errors)
 python -m dealflow clean
 python -m dealflow stats
+python -m dealflow export                   # writes data/deals.csv and data/deal_investors.csv
 python -m unittest discover tests          # offline tests
 ```
 

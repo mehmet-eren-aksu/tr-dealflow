@@ -3,12 +3,14 @@
     python -m dealflow fetch --since 2025-01-01
     python -m dealflow extract --limit 20
     python -m dealflow stats
+    python -m dealflow export
     python -m dealflow sample-for-labeling --n 150
 """
 import argparse
 import csv
 import random
 import sys
+from pathlib import Path
 
 from . import db, sources
 from .extract import MODEL, PROVIDER, extract_deals
@@ -31,6 +33,10 @@ def cmd_fetch(args):
 
 def cmd_extract(args):
     conn = db.connect(args.db)
+    if args.retry_errors:
+        n = conn.execute("UPDATE articles SET extracted = 0 WHERE extracted = -1").rowcount
+        conn.commit()
+        print(f"Retrying {n} articles that failed before.")
     todo = db.pending_articles(conn, args.limit)
     print(f"{len(todo)} articles to process with {PROVIDER}:{MODEL}")
     saved = skipped = empty = errors = 0
@@ -74,6 +80,33 @@ def cmd_stats(args):
                   JOIN deals d ON d.id = di.deal_id WHERE d.turkey_link != 'none' AND d.{live}
                   GROUP BY investor ORDER BY n DESC LIMIT 15""".format(live=live)):
         print(f"  {r['investor']:<35} {r['n']:>3} deals ({r['leads']} led)")
+
+
+def cmd_export(args):
+    """Write the published CSVs: every deal not marked as a duplicate, and its investors."""
+    conn = db.connect(args.db)
+    has_dup = "duplicate_of" in {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
+    live = "d.duplicate_of IS NULL" if has_dup else "1=1"
+    deals = conn.execute(f"""SELECT d.id, d.announced_date, d.company, d.description, d.sector, d.hq_country,
+                                    d.turkey_link, d.stage, d.amount, d.currency, d.amount_usd, a.url
+                             FROM deals d JOIN articles a ON a.id = d.article_id
+                             WHERE {live} ORDER BY d.announced_date DESC, d.id""").fetchall()
+    investors = conn.execute(f"""SELECT d.id, d.company, di.investor, di.role
+                                 FROM deal_investors di JOIN deals d ON d.id = di.deal_id
+                                 WHERE {live}
+                                 ORDER BY d.announced_date DESC, d.id, di.role = 'participant', di.rowid""").fetchall()
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, header, rows in [
+        ("deals.csv", ["deal_id", "announced_date", "company", "description", "sector", "hq_country", "turkey_link",
+                       "stage", "amount", "currency", "amount_usd", "source_url"], deals),
+        ("deal_investors.csv", ["deal_id", "company", "investor", "role"], investors),
+    ]:
+        with open(out / name, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+    print(f"Wrote {len(deals)} deals and {len(investors)} investor rows to {out}/")
 
 
 def cmd_sample(args):
@@ -175,8 +208,12 @@ def main(argv=None):
     p.add_argument("--db", default="data/dealflow.db")
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch"); f.add_argument("--since", default="2025-01-01"); f.set_defaults(fn=cmd_fetch)
-    e = sub.add_parser("extract"); e.add_argument("--limit", type=int); e.set_defaults(fn=cmd_extract)
+    e = sub.add_parser("extract"); e.add_argument("--limit", type=int)
+    e.add_argument("--retry-errors", action="store_true", help="also retry articles that failed before")
+    e.set_defaults(fn=cmd_extract)
     s = sub.add_parser("stats"); s.set_defaults(fn=cmd_stats)
+    x = sub.add_parser("export", help="write data/deals.csv and data/deal_investors.csv")
+    x.add_argument("--out-dir", default="data"); x.set_defaults(fn=cmd_export)
     l = sub.add_parser("sample-for-labeling"); l.add_argument("--n", type=int, default=150)
     l.add_argument("--out", default="data/labels.csv"); l.set_defaults(fn=cmd_sample)
     sc = sub.add_parser("score", help="score models against hand labels")

@@ -166,6 +166,42 @@ class TestDB(unittest.TestCase):
         self.assertEqual(db.pending_articles(conn), [])
 
 
+class TestCLI(unittest.TestCase):
+    def test_export_and_retry_errors(self):
+        import csv
+        import tempfile
+        from dealflow import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            path = f"{tmp}/t.db"
+            conn = db.connect(path)
+            art = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))[0]
+            db.insert_article(conn, art)
+            db.save_deal(conn, art["id"], normalise(CIRCLE_GAMES["deals"][0], art["published_at"]), "m")
+            db.mark_extracted(conn, art["id"], -1)
+            conn.commit()
+            conn.close()
+
+            cli.main(["--db", path, "export", "--out-dir", tmp])
+            with open(f"{tmp}/deals.csv", encoding="utf-8") as f:
+                deals = list(csv.DictReader(f))
+            with open(f"{tmp}/deal_investors.csv", encoding="utf-8") as f:
+                investors = list(csv.DictReader(f))
+            self.assertEqual([(d["company"], d["amount_usd"], d["source_url"]) for d in deals],
+                             [("Circle Games", "25000000.0", art["url"])])
+            self.assertEqual(investors[0]["role"], "lead")  # leads first
+            self.assertEqual(len(investors), 3)
+
+            calls = []
+            original = cli.extract_deals
+            cli.extract_deals = lambda a: calls.append(a["id"]) or []
+            try:
+                cli.main(["--db", path, "extract"])                    # errors are skipped by default
+                cli.main(["--db", path, "extract", "--retry-errors"])  # and retried on request
+            finally:
+                cli.extract_deals = original
+            self.assertEqual(calls, [art["id"]])
+
+
 class TestClean(unittest.TestCase):
     def test_aliases_and_duplicates(self):
         from dealflow import clean
