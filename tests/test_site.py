@@ -3,8 +3,10 @@
 Run:  python -m unittest discover tests
 """
 import json
+import re
 import tempfile
 import unittest
+from pathlib import Path
 
 from dealflow import db, site
 
@@ -75,6 +77,14 @@ class TestFromDatabase(unittest.TestCase):
         self.assertEqual(data["kpi"]["articles"], 3)
         self.assertEqual(data["timeline"][0]["articles"], 2)  # Egirişim only
         self.assertIsNone(data["eval"])
+
+
+class PagesTest(unittest.TestCase):
+    def test_translations_keep_the_same_elements(self):
+        # app.js finds elements by id, so the Turkish and English pages must carry the same ones.
+        docs = Path(__file__).resolve().parent.parent / "docs"
+        ids = lambda p: set(re.findall(r'id="([^"]+)"', p.read_text(encoding="utf-8")))
+        self.assertEqual(ids(docs / "index.html"), ids(docs / "en" / "index.html"))
 
 
 if __name__ == "__main__":

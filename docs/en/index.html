@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkiye Early-Stage Funding Map</title>
+<meta name="description" content="327 Türkiye-linked startup funding rounds and acquisitions, extracted with an LLM from 397 articles on Egirişim and Webrazzi: who invests, with whom, and in which sectors.">
+<meta name="author" content="Mehmet Eren Aksu">
+<link rel="canonical" href="https://mehmet-eren-aksu.github.io/tr-dealflow/en/">
+<link rel="alternate" hreflang="tr" href="https://mehmet-eren-aksu.github.io/tr-dealflow/">
+<link rel="alternate" hreflang="en" href="https://mehmet-eren-aksu.github.io/tr-dealflow/en/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="Türkiye Early-Stage Funding Map">
+<meta property="og:description" content="327 Türkiye-linked startup funding rounds and acquisitions announced between January 2025 and September 2026, extracted from news articles with an LLM.">
+<meta property="og:url" content="https://mehmet-eren-aksu.github.io/tr-dealflow/en/">
+<meta property="og:image" content="https://mehmet-eren-aksu.github.io/tr-dealflow/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Sections"><div class="in">
+  <a class="brand" href="#">TR Dealflow</a>
+  <ul>
+    <li><a href="#ozet">Summary</a></li>
+    <li><a href="#zaman">Over time</a></li>
+    <li><a href="#yatirimcilar">Investors</a></li>
+    <li><a href="#ag">Network</a></li>
+    <li><a href="#sektorler">Sectors</a></li>
+    <li><a href="#seffaflik">Disclosure</a></li>
+    <li><a href="#islemler">Deals</a></li>
+    <li><a href="#yontem">Method</a></li>
+  </ul>
+  <a class="lang" href="../" hreflang="tr" lang="tr" title="Türkçe sürüm">TR</a>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Open data project · compiled from the news with an LLM</div>
+  <h1>Türkiye Early-Stage Funding Map</h1>
+  <p class="lede">Türkiye-linked funding rounds and acquisitions, extracted from 397 articles on Egirişim and Webrazzi, two Turkish startup news sites. Who invests, with whom, and in which sectors.</p>
+  <div class="meta"><span id="m-range"></span><span>Sources: egirisim.com, webrazzi.com</span><span>Extraction: LLM, 84–100% field accuracy on a hand-checked sample of 50 articles (<a href="#ek">Appendix</a>)</span></div>
+</header>
+
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi"><b id="k-deals"></b><span>Türkiye-linked deals</span></div>
+  <div class="kpi"><b id="k-rounds"></b><span>funding rounds, <em id="k-acq"></em> acquisitions</span></div>
+  <div class="kpi hl"><b id="k-unknown"></b><span>of rounds give no stage (seed, Series A…)</span></div>
+  <div class="kpi"><b id="k-amount"></b><span>of rounds give no amount</span></div>
+</section>
+
+<section class="panel" id="ozet">
+  <h2>Key findings</h2>
+  <ul class="findings" id="findings"></ul>
+</section>
+
+<section class="panel" id="zaman">
+  <div class="panel-head"><h2>Funding rounds per quarter</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Türkiye-HQ</span><span><i class="sw" style="background:var(--s2)"></i>Turkish founders abroad</span><span><i class="sw" style="background:var(--s3)"></i>Turkish investor or buyer</span><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="11" cy="5" r="3" fill="var(--panel)" stroke="var(--ink-2)" stroke-width="1.5"/></svg>Funding articles on Egirişim</span></div></div>
+  <p class="sub">Acquisitions are counted separately and shown below the bars. The dashed line is the number of funding articles the source published that quarter.</p>
+  <div class="chart" id="c-time"></div>
+  <p class="callout" id="n-time"></p>
+</section>
+
+<section class="panel" id="yatirimcilar">
+  <div class="panel-head"><h2>Most active investors</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--lead)"></i>Rounds led</span><span><i class="sw" style="background:var(--part)"></i>Rounds joined</span></div></div>
+  <p class="sub">Türkiye-linked funding rounds, acquisitions excluded. Some funds lead rounds; others almost only follow.</p>
+  <div class="chart" id="c-inv"></div>
+</section>
+
+<section class="panel" id="ag">
+  <div class="panel-head"><h2>Co-investment network</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:50%"></i>Most rounds Türkiye-HQ</span><span><i class="sw" style="background:var(--s2);border-radius:50%"></i>Most rounds abroad</span></div></div>
+  <p class="sub" id="net-caption"></p>
+  <div class="chart" id="c-net"></div>
+</section>
+
+<section class="panel" id="sektorler">
+  <div class="panel-head"><h2>Rounds by sector</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Türkiye-HQ</span><span><i class="sw" style="background:var(--s2)"></i>Linked abroad</span></div></div>
+  <div class="chart" id="c-sec"></div>
+  <p class="callout" id="n-sec"></p>
+</section>
+
+<section class="panel" id="seffaflik">
+  <h2>How much do the articles tell?</h2>
+  <p class="sub">Nothing missing from an article was guessed; it was left blank. The bars show in how many of the group's rounds the stage and the amount are missing.</p>
+  <div class="tbl" style="max-height:none"><table class="evt"><thead><tr><th>Group</th><th>Not in the article</th></tr></thead><tbody id="t-body"></tbody></table></div>
+  <p class="callout" id="n-transp"></p>
+</section>
+
+<section class="panel" id="islemler">
+  <div class="panel-head"><h2>All deals</h2><span class="count" id="d-count"></span></div>
+  <div class="filters">
+    <input id="f-q" type="search" placeholder="Search company or investor" aria-label="Search">
+    <select id="f-link" aria-label="Türkiye link"><option value="">All links</option></select>
+    <select id="f-stage" aria-label="Stage"><option value="">All stages</option></select>
+    <select id="f-sector" aria-label="Sector"><option value="">All sectors</option></select>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Date</th><th>Company</th><th>Stage</th><th class="num">Amount (≈ $)</th><th>Lead</th><th>Other investors</th><th>Source</th></tr></thead><tbody id="d-body"></tbody></table></div>
+  <button type="button" class="more" id="d-more" hidden></button>
+</section>
+
+<section class="panel" id="yontem">
+  <h2>Method and limits</h2>
+  <ul class="notes">
+    <li>Articles come from Egirişim's "Yatırım" (Investment) category (382) and Webrazzi's funding feed (15). Rounds the press did not cover are missing; this is a map of what was announced, not a count of the market. Source articles are in Turkish.</li>
+    <li id="n-coverage"></li>
+    <li>"Türkiye-linked": the company is headquartered in Türkiye, or was founded abroad by Turkish founders, or a Turkish investor or company took part in the round or acquisition.</li>
+    <li>A round reported in two articles, or extended later, counts once (7 duplicates removed); its row in the table links to every article. Investor names were merged (e.g. "ÜNLÜ Ventures" → "Ünlü & Co").</li>
+    <li>Dollar amounts use the European Central Bank rate on the day the deal was announced. Amount and stage were filled in only when the article states them; nothing was estimated.</li>
+    <li>Known gap: the summary line under Egirişim's headline is not collected. During checking, one article was found whose round stage appeared only there.</li>
+  </ul>
+</section>
+
+<section class="panel" id="ek">
+  <div class="panel-head"><div><div class="eyebrow">Appendix</div><h2>How accurate is the model that extracted the data?</h2></div>
+    <div class="seg" role="group" aria-label="Label set"><button type="button" id="ev-raw" aria-pressed="true">Raw labels</button><button type="button" id="ev-adj" aria-pressed="false">After review</button></div></div>
+  <p class="sub">50 randomly chosen articles were labelled by hand, and two models' answers were compared with those labels: Gemma, a 4-billion-parameter model running on a laptop, and Claude, which extracted this dataset. The data on the map is Claude's extraction.</p>
+  <div class="tbl" style="max-height:none"><table class="evt"><thead><tr><th>Field</th><th>Accuracy</th></tr></thead><tbody id="ev-body"></tbody></table></div>
+  <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Claude</span><span><i class="sw" style="background:var(--s2)"></i>Gemma 3 4B (local)</span></div>
+  <p class="sub" id="ev-note"></p>
+  <h3 class="h3">Where did the small local model go wrong?</h3>
+  <ul class="notes">
+    <li><b>It made up undisclosed amounts.</b> In 20 of the 22 articles with no amount, it produced a number. In three of them the number matched the example figures in the instructions exactly (e.g. $7.25M, $32.25M): the model copied the examples as answers rather than following them as rules.</li>
+    <li><b>It called most rounds without a stage "seed"</b> (14 of 16), and labelled most acquisitions as growth rounds.</li>
+    <li><b>It took every article for a funding round.</b> Fund launches, an interview and an IPO story were all marked as rounds.</li>
+    <li><b>It could not grasp the idea of a Türkiye link.</b> It answered "no link" for almost every article, including companies based in Istanbul.</li>
+  </ul>
+  <p class="sub">The takeaway: a 4-billion-parameter model can read the text but cannot apply the rule "leave it blank if it is not stated". In a dataset like this a single invented amount distorts the totals, so the map uses a larger model's extraction, checked by hand against a sample of 50 articles.</p>
+</section>
+
+<footer>
+  <div class="who"><b>Mehmet Eren Aksu</b> · Koç University<br>I chose the scope and the questions and hand-labelled the test set; Claude helped with the code.</div>
+  <div class="links">
+    <a href="https://github.com/mehmet-eren-aksu/tr-dealflow">Source code</a>
+    <a href="https://github.com/mehmet-eren-aksu/tr-dealflow/tree/main/data">Download the data (CSV)</a>
+    <a href="https://github.com/mehmet-eren-aksu">GitHub</a>
+  </div>
+  <div class="count" style="flex-basis:100%">Data from articles published up to 28 September 2026. Every row links to its source article.</div>
+</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
