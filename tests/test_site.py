@@ -69,7 +69,7 @@ class TestFromDatabase(unittest.TestCase):
         db.save_deal(conn, "a2", {**rec, "company": "Foreign Co", "turkey_link": "none"}, "m")
         with tempfile.TemporaryDirectory() as tmp:
             site.run(conn, out=f"{tmp}/data.js", eval_path=f"{tmp}/missing.json")
-            text = open(f"{tmp}/data.js", encoding="utf-8").read()
+            text = Path(tmp, "data.js").read_text(encoding="utf-8")
         data = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
         self.assertEqual([d["company"] for d in data["deals"]], ["Acme"])  # duplicate and non-Türkiye deal left out
         self.assertEqual(data["deals"][0]["urls"], ["https://x/0", "https://x/1"])

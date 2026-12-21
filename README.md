@@ -10,31 +10,31 @@ A structured database of Turkish startup funding rounds and acquisitions, built 
 
 ## Key finding: most rounds are reported without the basics
 
-Between January 2025 and September 2026, 274 funding rounds linked to Türkiye were reported in the startup press. Of those:
+Between January 2025 and 21 December 2026, 371 funding rounds linked to Türkiye were reported in the startup press. Of those:
 
 | Missing in the news article | Rounds | Share |
 |---|---|---|
-| Round stage (seed, Series A, ...) | 165 | 60% |
-| Amount | 107 | 39% |
-| Both | 84 | 31% |
-| Lead investor | 78 | 28% |
+| Round stage (seed, Series A, ...) | 209 | 56% |
+| Amount | 134 | 36% |
+| Both | 101 | 27% |
+| Lead investor | 103 | 28% |
 
-Rounds of Türkiye-headquartered companies are the least transparent: 67% have no stage. For Turkish-founded companies headquartered abroad, the figure is 40%. For 44 of the 51 acquisitions, the price was not disclosed.
+Rounds of Türkiye-headquartered companies are the least transparent: 64% have no stage. For Turkish-founded companies headquartered abroad, the figure is 37%. For 67 of the 75 acquisitions, the price was not disclosed.
 
-Coverage is also incomplete. APY Ventures says it made 24 investments in 2025; the press reported 15 of them. Free sources either give only aggregate figures (quarterly ecosystem reports) or are scattered legal records such as the trade registry gazette. Deal-level data is paid. This project is a small example of the missing layer: free, structured and up to date.
+Coverage is also incomplete. APY Ventures says it made 24 investments in 2025; the press reported 18 of them. Free sources either give only aggregate figures (quarterly ecosystem reports) or are scattered legal records such as the trade registry gazette. Deal-level data is paid. This project is a small example of the missing layer: free, structured and up to date.
 
-Two further observations, with weaker evidence (small samples, a single main news source):
+Two further observations, with weaker evidence (small samples, two news sources):
 
-- **Turkish founders increasingly start companies abroad.** Their share of Türkiye-linked rounds went from 15% in 2025 to 31% in 2026. Over the same period, funding news on Egirişim fell by 33% (from 64 to 43 articles per quarter) and rounds of Türkiye-headquartered companies fell by 48%.
-- **Gaming works like its own ecosystem.** It is the largest sector among Türkiye-headquartered rounds (34 of 181). Of the 27 investors with at least two rounds, one of them in gaming, 9 invest only in gaming; in fintech the figure is 4 of 30.
+- **Turkish founders increasingly start companies abroad.** Their share of Türkiye-linked rounds went from 16% in 2025 to 29% in 2026. Over the same period, funding news on Egirişim fell by 36% (from 64 to 41 articles per quarter) and rounds of Türkiye-headquartered companies fell by 47%.
+- **Gaming is the largest sector, but most of its investors are generalists.** It accounts for 44 of the 244 Türkiye-headquartered rounds, ahead of fintech (37) and AI (36). Of the 34 investors with at least two rounds, one of them in gaming, only 6 invest in nothing else; in fintech the figure is 6 of 43.
 
 ## Data
 
 | File | Contents |
 |---|---|
-| `data/deals.csv` | 349 deals: date, company, one-line description, sector, HQ country, Türkiye link, stage, amount (original currency and USD), source article URL |
-| `data/deal_investors.csv` | 977 investor–deal pairs, with role (lead / participant) |
-| `data/deal_sources.csv` | 356 deal–article links: every distinct news article that reported a deal (6 deals were reported in two or three articles) |
+| `data/deals.csv` | 473 deals: date, company, one-line description, sector, HQ country, Türkiye link, stage, amount (original currency and USD), source article URL |
+| `data/deal_investors.csv` | 1,315 investor–deal pairs, with role (lead / participant) |
+| `data/deal_sources.csv` | 744 deal–article links: every distinct news article that reported a deal (251 deals were reported in more than one article) |
 
 Article texts are not included; every row links to its source. Türkiye link categories: `hq_turkey` (headquartered in Türkiye), `turkish_founders` (headquartered abroad, Turkish founders), `turkish_investor` (foreign company, Turkish investor in the round), `none`.
 
@@ -43,15 +43,15 @@ Article texts are not included; every row links to its source. Türkiye link cat
 ```
 Egirişim (WordPress API) ─┐                         ┌─ deals (company, stage, amount, sector)
                           ├─► articles ─► LLM ─────┤
-Webrazzi (RSS) ───────────┘   (SQLite)   extraction └─ deal_investors (lead / participant)
+Webrazzi (RSS, sitemap) ──┘   (SQLite)   extraction └─ deal_investors (lead / participant)
 ```
 
-1. `fetch` downloads investment news from Egirişim and Webrazzi into SQLite.
-2. A keyword prefilter skips articles that are clearly not about a deal.
+1. `fetch` downloads investment news from Egirişim and Webrazzi into SQLite. Webrazzi's feed holds only its 15 newest posts, so older ones are found through the site's sitemap and opened one by one. The first run back to January 2025 takes about an hour; it can be stopped and restarted.
+2. A keyword prefilter skips articles that are clearly not about a deal, and Webrazzi's news about companies with no visible link to Türkiye.
 3. `extract` sends each remaining article to an LLM that must answer in one fixed JSON schema (company, stage, amount, investors, sector, Türkiye link).
-4. Currency conversion and investor-name merging run in Python, not in the model. Amounts are converted to USD at the ECB reference rate of the announcement date ([Frankfurter](https://frankfurter.dev), free, no key). `clean` merges alias spellings of the same fund and marks rounds that were reported twice; the round keeps a link to every article that reported it.
+4. Currency conversion and investor-name merging run in Python, not in the model. Amounts are converted to USD at the ECB reference rate of the announcement date ([Frankfurter](https://frankfurter.dev), free, no key). `clean` merges alias spellings of the same fund and marks rounds that were reported twice, by the same site or by both; the round keeps a link to every article that reported it.
 
-To check accuracy, I hand-labelled a random set of 50 articles. On that set the extraction model (Claude) got the round stage right in 41 of 44 cases and the amount in 42 of 45. A small local model (Gemma 3 4B via Ollama) was much weaker: 11 of 44 and 25 of 45. The published dataset therefore uses Claude's extraction.
+To check accuracy, I hand-labelled a random set of 50 articles. On that set the extraction model (Claude) got the round stage right in 41 of 44 cases and the amount in 42 of 45. A small local model (Gemma 3 4B via Ollama) was much weaker: 11 of 44 and 25 of 45. The published dataset therefore uses Claude's extraction. The records added in December 2026 (34 Egirişim articles and the Webrazzi archive) were also extracted by Claude, but are not covered by this test.
 
 ## Run it
 
@@ -76,9 +76,10 @@ The default local model is `gemma3:4b`, the one in the accuracy test above. It r
 
 ## Limitations
 
-- 382 of the 397 articles come from Egirişim. Webrazzi's RSS feed only exposes recent posts.
-- Egirişim shows a short subtitle above each article that the WordPress API does not return. At least one labelled article gave its stage only there, so the 60% missing-stage figure is an upper bound.
-- Totals in USD are dominated by a single deal (Dream Games, $2B). The analysis uses deal counts and medians instead.
+- Egirişim covers the whole period (416 articles). On Webrazzi, 1,614 funding headlines from the same period were opened and the 367 with a Türkiye link, or already in the dataset, were used; they added 96 deals that Egirişim did not report. An article that names neither Türkiye nor a known local investor, only a founder with a Turkish name, is easy to miss: the automatic prefilter lets through 328 of the 351 Türkiye-linked articles.
+- Rounds that are only mentioned in passing in a later article are not recorded (e.g. fal.ai's $350M Series E of April 2026).
+- Egirişim's short subtitle above each article is now collected too. Re-reading the rounds without a stage against the subtitles and article texts added a stage to 15 of them. The model can still miss a stage that is written, so the 56% missing-stage figure is an upper bound.
+- Totals in USD are dominated by a few deals (Dream Games $2B, fal.ai $1.3B). The analysis uses deal counts and medians instead.
 
 ## About
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türkiye Girişim Yatırım Haritası</title>
-<meta name="description" content="Egirişim ve Webrazzi'deki 397 haberden LLM ile çıkarılmış, Türkiye bağlantılı 327 girişim yatırımı ve satın alma: kim yatırım yapıyor, kiminle birlikte, hangi sektöre.">
+<meta name="description" content="Egirişim ve Webrazzi'deki 783 haberden LLM ile çıkarılmış, Türkiye bağlantılı 448 girişim yatırımı ve satın alma: kim yatırım yapıyor, kiminle birlikte, hangi sektöre.">
 <meta name="author" content="Mehmet Eren Aksu">
 <link rel="canonical" href="https://mehmet-eren-aksu.github.io/tr-dealflow/">
 <link rel="alternate" hreflang="tr" href="https://mehmet-eren-aksu.github.io/tr-dealflow/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Türkiye Girişim Yatırım Haritası">
-<meta property="og:description" content="Ocak 2025 – Eylül 2026 arasında basında duyurulan 327 Türkiye bağlantılı girişim yatırımı ve satın alma, haberlerden LLM ile çıkarıldı.">
+<meta property="og:description" content="Ocak 2025 – Aralık 2026 arasında basında duyurulan 448 Türkiye bağlantılı girişim yatırımı ve satın alma, haberlerden LLM ile çıkarıldı.">
 <meta property="og:url" content="https://mehmet-eren-aksu.github.io/tr-dealflow/">
 <meta property="og:image" content="https://mehmet-eren-aksu.github.io/tr-dealflow/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
 <header>
   <div class="eyebrow">Açık veri projesi · haberlerden LLM ile derlendi</div>
   <h1>Türkiye Girişim Yatırım Haritası</h1>
-  <p class="lede">Egirişim ve Webrazzi'de duyurulan 397 haberden çıkarılmış, Türkiye bağlantılı yatırım turları ve satın almalar. Kim yatırım yapıyor, kiminle birlikte, hangi sektöre.</p>
+  <p class="lede">Egirişim ve Webrazzi'de duyurulan 783 haberden çıkarılmış, Türkiye bağlantılı yatırım turları ve satın almalar. Kim yatırım yapıyor, kiminle birlikte, hangi sektöre.</p>
   <div class="meta"><span id="m-range"></span><span>Kaynak: egirisim.com, webrazzi.com</span><span>Çıkarım: LLM, 50 haberlik elle kontrol edilmiş örnekte alan doğruluğu %84–100 (<a href="#ek">Ek</a>)</span></div>
 </header>
 
@@ -63,7 +63,7 @@
 <section class="panel" id="zaman">
   <div class="panel-head"><h2>Çeyreklere göre yatırım turları</h2>
     <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Türkiye merkezli</span><span><i class="sw" style="background:var(--s2)"></i>Yurtdışında Türk kurucu</span><span><i class="sw" style="background:var(--s3)"></i>Türk yatırımcı veya alıcı</span><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="11" cy="5" r="3" fill="var(--panel)" stroke="var(--ink-2)" stroke-width="1.5"/></svg>Egirişim'deki yatırım haberleri</span></div></div>
-  <p class="sub">Satın almalar ayrı sayıldı ve çubukların altında gösteriliyor. Kesikli çizgi, kaynağın o çeyrekte yayımladığı yatırım haberi sayısı.</p>
+  <p class="sub">Çubukların altında o çeyrekteki toplam tur sayısı ve onun altında, ayrı sayılan satın almalar var. Kesikli çizgi, Egirişim'in o çeyrekte yayımladığı yatırım haberi sayısı. 2026'nın son çeyreği 21 Aralık'a kadar.</p>
   <div class="chart" id="c-time"></div>
   <p class="callout" id="n-time"></p>
 </section>
@@ -111,12 +111,12 @@
 <section class="panel" id="yontem">
   <h2>Yöntem ve sınırlar</h2>
   <ul class="notes">
-    <li>Haberler Egirişim'in "Yatırım" kategorisinden (382) ve Webrazzi'nin yatırım akışından (15) toplandı. Basına yansımayan turlar burada yok; bu bir pazar sayımı değil, basında duyurulanların haritası.</li>
+    <li>Haberler Egirişim'in "Yatırım" kategorisinden (416) ve Webrazzi'nin aynı dönemdeki 1.614 yatırım haberinden Türkiye bağlantılı olanlardan (367) toplandı. Basına yansımayan turlar burada yok; bu bir pazar sayımı değil, basında duyurulanların haritası.</li>
     <li id="n-coverage"></li>
     <li>"Türkiye bağlantılı": şirket Türkiye merkezli, ya da yurtdışında Türk kurucular tarafından kurulmuş, ya da tura veya satın almaya Türk bir yatırımcı/şirket katılmış.</li>
-    <li>Aynı tur iki haberde geçtiyse veya sonradan büyütüldüyse tek kayıt sayıldı (7 tekrar ayıklandı); tablodaki satırı tüm haberlere bağlantı veriyor. Yatırımcı adları birleştirildi (ör. "ÜNLÜ Ventures" → "Ünlü & Co").</li>
+    <li>Aynı tur iki haberde geçtiyse veya sonradan büyütüldüyse tek kayıt sayıldı (271 tekrar ayıklandı, çoğu iki sitenin aynı anlaşmayı haberleştirmesi); tablodaki satırı tüm haberlere bağlantı veriyor. Yatırımcı adları birleştirildi (ör. "ÜNLÜ Ventures" → "Ünlü & Co").</li>
     <li>Dolar karşılıkları, işlemin duyurulduğu günün Avrupa Merkez Bankası kuruyla hesaplandı. Tutar ve aşama yalnızca haberde açıkça yazıyorsa girildi; tahmin yok.</li>
-    <li>Bilinen eksik: Egirişim'in haber başlığı altındaki özet cümlesi veri toplamada alınmıyor. Doğrulama sırasında bir haberde tur aşamasının yalnızca orada yazdığı fark edildi.</li>
+    <li>Aşaması boş kalan turlar, Egirişim'in başlık altındaki özet cümlesi de dahil edilerek yeniden okundu ve 15 turun aşaması eklendi. Model haberde yazan bir aşamayı yine de kaçırmış olabilir; "aşama yazmıyor" oranı bu yüzden bir üst sınır.</li>
   </ul>
 </section>
 
@@ -145,7 +145,7 @@
     <a href="https://github.com/mehmet-eren-aksu">GitHub</a>
     <a href="https://www.linkedin.com/in/mehmeterenaksu/">LinkedIn</a>
   </div>
-  <div class="count" style="flex-basis:100%">Veriler 28 Eylül 2026'ya kadar yayımlanan haberlerden. Her satır kaynak habere bağlantı veriyor.</div>
+  <div class="count" style="flex-basis:100%">Veriler 21 Aralık 2026'ya kadar yayımlanan haberlerden. Her satır kaynak habere bağlantı veriyor.</div>
 </footer>
 </div>
 <div class="tip" id="tip" hidden></div>

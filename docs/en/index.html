@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Türkiye Early-Stage Funding Map</title>
-<meta name="description" content="327 Türkiye-linked startup funding rounds and acquisitions, extracted with an LLM from 397 articles on Egirişim and Webrazzi: who invests, with whom, and in which sectors.">
+<meta name="description" content="448 Türkiye-linked startup funding rounds and acquisitions, extracted with an LLM from 783 articles on Egirişim and Webrazzi: who invests, with whom, and in which sectors.">
 <meta name="author" content="Mehmet Eren Aksu">
 <link rel="canonical" href="https://mehmet-eren-aksu.github.io/tr-dealflow/en/">
 <link rel="alternate" hreflang="tr" href="https://mehmet-eren-aksu.github.io/tr-dealflow/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:title" content="Türkiye Early-Stage Funding Map">
-<meta property="og:description" content="327 Türkiye-linked startup funding rounds and acquisitions announced between January 2025 and September 2026, extracted from news articles with an LLM.">
+<meta property="og:description" content="448 Türkiye-linked startup funding rounds and acquisitions announced between January 2025 and December 2026, extracted from news articles with an LLM.">
 <meta property="og:url" content="https://mehmet-eren-aksu.github.io/tr-dealflow/en/">
 <meta property="og:image" content="https://mehmet-eren-aksu.github.io/tr-dealflow/assets/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
 <header>
   <div class="eyebrow">Open data project · compiled from the news with an LLM</div>
   <h1>Türkiye Early-Stage Funding Map</h1>
-  <p class="lede">Türkiye-linked funding rounds and acquisitions, extracted from 397 articles on Egirişim and Webrazzi, two Turkish startup news sites. Who invests, with whom, and in which sectors.</p>
+  <p class="lede">Türkiye-linked funding rounds and acquisitions, extracted from 783 articles on Egirişim and Webrazzi, two Turkish startup news sites. Who invests, with whom, and in which sectors.</p>
   <div class="meta"><span id="m-range"></span><span>Sources: egirisim.com, webrazzi.com</span><span>Extraction: LLM, 84–100% field accuracy on a hand-checked sample of 50 articles (<a href="#ek">Appendix</a>)</span></div>
 </header>
 
@@ -64,7 +64,7 @@
 <section class="panel" id="zaman">
   <div class="panel-head"><h2>Funding rounds per quarter</h2>
     <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Türkiye-HQ</span><span><i class="sw" style="background:var(--s2)"></i>Turkish founders abroad</span><span><i class="sw" style="background:var(--s3)"></i>Turkish investor or buyer</span><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="11" cy="5" r="3" fill="var(--panel)" stroke="var(--ink-2)" stroke-width="1.5"/></svg>Funding articles on Egirişim</span></div></div>
-  <p class="sub">Acquisitions are counted separately and shown below the bars. The dashed line is the number of funding articles the source published that quarter.</p>
+  <p class="sub">Below each bar: the number of rounds, then acquisitions (+), which are counted separately. The dashed line is the number of funding articles Egirişim published that quarter. The last quarter of 2026 runs to 21 December.</p>
   <div class="chart" id="c-time"></div>
   <p class="callout" id="n-time"></p>
 </section>
@@ -112,12 +112,12 @@
 <section class="panel" id="yontem">
   <h2>Method and limits</h2>
   <ul class="notes">
-    <li>Articles come from Egirişim's "Yatırım" (Investment) category (382) and Webrazzi's funding feed (15). Rounds the press did not cover are missing; this is a map of what was announced, not a count of the market. Source articles are in Turkish.</li>
+    <li>Articles come from Egirişim's "Yatırım" (Investment) category (416) and from the Türkiye-linked ones (367) among the 1,614 funding stories Webrazzi ran in the same period. Rounds the press did not cover are missing; this is a map of what was announced, not a count of the market. Source articles are in Turkish.</li>
     <li id="n-coverage"></li>
     <li>"Türkiye-linked": the company is headquartered in Türkiye, or was founded abroad by Turkish founders, or a Turkish investor or company took part in the round or acquisition.</li>
-    <li>A round reported in two articles, or extended later, counts once (7 duplicates removed); its row in the table links to every article. Investor names were merged (e.g. "ÜNLÜ Ventures" → "Ünlü & Co").</li>
+    <li>A round reported in two articles, or extended later, counts once (271 duplicates removed, most of them the same deal on both sites); its row in the table links to every article. Investor names were merged (e.g. "ÜNLÜ Ventures" → "Ünlü & Co").</li>
     <li>Dollar amounts use the European Central Bank rate on the day the deal was announced. Amount and stage were filled in only when the article states them; nothing was estimated.</li>
-    <li>Known gap: the summary line under Egirişim's headline is not collected. During checking, one article was found whose round stage appeared only there.</li>
+    <li>Rounds without a stage were read again, this time with the summary line under Egirişim's headline, and 15 of them gained a stage. The model may still have missed a stage that is written, so the share of rounds without one is an upper bound.</li>
   </ul>
 </section>
 
@@ -146,7 +146,7 @@
     <a href="https://github.com/mehmet-eren-aksu">GitHub</a>
     <a href="https://www.linkedin.com/in/mehmeterenaksu/">LinkedIn</a>
   </div>
-  <div class="count" style="flex-basis:100%">Data from articles published up to 28 September 2026. Every row links to its source article.</div>
+  <div class="count" style="flex-basis:100%">Data from articles published up to 21 December 2026. Every row links to its source article.</div>
 </footer>
 </div>
 <div class="tip" id="tip" hidden></div>
