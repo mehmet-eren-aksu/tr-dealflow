@@ -65,12 +65,10 @@ class TestSources(unittest.TestCase):
         self.assertEqual(art["body"], "Tohum turu\n\nBody")
         self.assertEqual(sources.parse_egirisim_posts([{**post, "subtitle": None}])[0]["body"], "Body")
 
-    def test_parse_rss_with_category_filter(self):
-        xml = (FIX / "webrazzi_feed.xml").read_text()
-        self.assertEqual(len(sources.parse_rss(xml, "webrazzi")), 2)
-        only = sources.parse_rss(xml, "webrazzi", only_category="Yatırım")
-        self.assertEqual(len(only), 1)
-        self.assertEqual(only[0]["published_at"], "2026-09-25T15:00:00+03:00")
+    def test_parse_rss(self):
+        arts = sources.parse_rss((FIX / "webrazzi_feed.xml").read_text(), "webrazzi")
+        self.assertEqual(len(arts), 2)
+        self.assertIn("2026-09-25T15:00:00+03:00", [a["published_at"] for a in arts])
 
     def test_prefilter(self):
         posts = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))

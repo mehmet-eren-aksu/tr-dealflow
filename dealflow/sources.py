@@ -94,13 +94,10 @@ def fetch_egirisim(since: str, max_pages: int = 50) -> list[dict]:
 
 # ---------- Webrazzi (RSS) ----------
 
-def parse_rss(xml_text: str, source: str, only_category: str | None = None) -> list[dict]:
+def parse_rss(xml_text: str, source: str) -> list[dict]:
     root = ET.fromstring(xml_text)
     out = []
     for item in root.iter("item"):
-        cats = [c.text or "" for c in item.findall("category")]
-        if only_category and only_category not in cats:
-            continue
         link = (item.findtext("link") or "").strip()
         body_html = item.findtext("content:encoded", namespaces=NS) or item.findtext("description") or ""
         pub = item.findtext("pubDate")

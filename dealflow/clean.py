@@ -50,8 +50,9 @@ SAME_ROUND_DAYS = 14
 SAME_INVESTOR_DAYS = 60
 SAME_ACQUISITION_DAYS = 180
 
-# Rounds that rule cannot see. (company, date of the duplicate, its source or None, date of the kept deal, reason). Found by listing
-# companies with >1 record and reading both articles. Different rounds of the same company stay separate.
+# Rounds that rule cannot see: (company, date of the duplicate, its source or None, date of the kept
+# deal, reason). Found by listing companies with >1 record and reading both articles. Different
+# rounds of the same company stay separate.
 DUPLICATES = [
     ("Bluecore Energy", "2026-09-28", "egirisim", "2026-09-28", "same round reported by Egirişim and Webrazzi"),
     ("GetirAraç", "2025-10-07", None, "2025-10-06", "follow-up article on the same acquisition"),
