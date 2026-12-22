@@ -19,17 +19,19 @@ from .extract import MODEL, PROVIDER, extract_deals
 
 
 def cmd_fetch(args, conn):
-    batches = []
-    print("Fetching Egirişim ...")
-    batches += sources.fetch_egirisim(since=args.since)
-    print("Fetching Webrazzi ...")
-    try:
-        batches += sources.fetch_webrazzi()
-    except Exception as e:  # one source failing should not kill the run
-        print(f"  webrazzi failed: {e}", file=sys.stderr)
-    new = sum(db.insert_article(conn, a) for a in batches)
-    conn.commit()
-    print(f"Done: {len(batches)} fetched, {new} new articles stored.")
+    fetched = new = 0
+    known = {u for (u,) in conn.execute("SELECT url FROM articles")}
+    for name, fetch in [("Egirişim", lambda: sources.fetch_egirisim(args.since)),
+                        ("Webrazzi", lambda: sources.fetch_webrazzi(args.since, known))]:
+        print(f"Fetching {name} ...")
+        try:
+            for a in fetch():
+                fetched += 1
+                new += db.insert_article(conn, a)
+                conn.commit()
+        except Exception as e:  # one source failing should not kill the run
+            print(f"  {name} failed: {e}", file=sys.stderr)
+    print(f"Done: {fetched} fetched, {new} new articles stored.")
 
 
 def cmd_extract(args, conn):

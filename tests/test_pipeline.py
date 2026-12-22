@@ -6,6 +6,9 @@ import json
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
+
+import requests
 
 from dealflow import db, sources
 from dealflow import extract
@@ -54,17 +57,80 @@ class TestSources(unittest.TestCase):
         self.assertNotIn("Bakan", arts[1]["body"])  # figure captions stripped
         self.assertIn("Terminal İstanbul’da", arts[1]["title"])  # HTML entities decoded
 
-    def test_parse_rss_with_category_filter(self):
-        xml = (FIX / "webrazzi_feed.xml").read_text()
-        self.assertEqual(len(sources.parse_rss(xml, "webrazzi")), 2)
-        only = sources.parse_rss(xml, "webrazzi", only_category="Yatırım")
-        self.assertEqual(len(only), 1)
-        self.assertEqual(only[0]["published_at"], "2026-09-25T12:00:00+00:00")
+    def test_egirisim_date_and_subtitle(self):
+        post = {"id": 1, "link": "u", "title": {"rendered": "T"}, "content": {"rendered": "<p>Body</p>"},
+                "date": "2026-08-17T00:30:06", "date_gmt": "2026-08-16T21:30:06", "subtitle": "Tohum turu"}
+        art = sources.parse_egirisim_posts([post])[0]
+        self.assertEqual(art["published_at"][:10], "2026-08-17")  # the day in Türkiye, as in the article's URL
+        self.assertEqual(art["body"], "Tohum turu\n\nBody")
+        self.assertEqual(sources.parse_egirisim_posts([{**post, "subtitle": None}])[0]["body"], "Body")
+
+    def test_parse_rss(self):
+        arts = sources.parse_rss((FIX / "webrazzi_feed.xml").read_text(), "webrazzi")
+        self.assertEqual(len(arts), 2)
+        self.assertIn("2026-09-25T15:00:00+03:00", [a["published_at"] for a in arts])
 
     def test_prefilter(self):
         posts = sources.parse_egirisim_posts(json.loads((FIX / "egirisim_posts.json").read_text()))
         self.assertTrue(sources.looks_like_funding(posts[0]))   # Circle Games round
         self.assertFalse(sources.looks_like_funding(posts[1]))  # event news
+
+
+class FakeWebrazzi:
+    """Serves the feed, a two-part sitemap and article pages; counts what was opened."""
+    BASE = "https://webrazzi.com"
+    PAGE = """<meta property="article:published_time" content="{}T22:30:00.000000+00:00">
+              <h1 class="single-post-title">{}</h1><div class="single-post-summary">Summary</div>
+              <div class="single-post-content"><p>Body</p></div><div class="comments-wrapper">Comment</div>"""
+
+    def __init__(self):
+        loc = lambda *paths: "".join(f"<loc>{self.BASE}{p}</loc>" for p in paths)
+        self.opened, self.headers = [], {}
+        self.pages = {
+            "/kategori/yatirim/feed/": (FIX / "webrazzi_feed.xml").read_text(),
+            "/sitemap/index.xml": loc("/sitemap/posts/1.xml", "/sitemap/posts/2.xml", "/sitemap/posts/10.xml", "/sitemap/pages.xml"),
+            "/sitemap/posts/10.xml": loc("/2006/10/10/stray-old-post/", "/2025/03/02/acme-yatirim-aldi/", "/2025/03/02/new-phone/",
+                                         "/2025/03/03/known-yatirim-aldi/", "/2025/03/04/gone-yatirim-aldi/"),
+            "/sitemap/posts/2.xml": loc("/2024/12/31/old-yatirim-aldi/"),
+            "/2025/03/02/acme-yatirim-aldi/": self.PAGE.format("2025-03-02", "Acme &amp; Co"),
+        }
+
+    def get(self, url, timeout):
+        path = url.removeprefix(self.BASE)
+        self.opened.append(path)
+
+        def raise_for_status():
+            if path not in self.pages:
+                raise requests.HTTPError("404")
+        return SimpleNamespace(status_code=200 if path in self.pages else 404, text=self.pages.get(path, ""),
+                               raise_for_status=raise_for_status)
+
+
+class TestWebrazzi(unittest.TestCase):
+    def fetch(self, since):
+        web = FakeWebrazzi()
+        with patch.object(sources, "_session", lambda: web), patch.object(sources.time, "sleep"), patch("builtins.print"):
+            return web, list(sources.fetch_webrazzi(since, {web.BASE + "/2025/03/03/known-yatirim-aldi/"}))
+
+    def test_history_comes_from_the_sitemap(self):
+        web, arts = self.fetch("2025-01-01")
+        acme = arts[-1]
+        self.assertEqual(len(arts), 3)  # two from the feed, one older post; the removed page is skipped
+        self.assertEqual((acme["title"], acme["body"]), ("Acme & Co", "Summary\n\nBody"))
+        self.assertEqual(acme["published_at"], "2025-03-03T01:30:00+03:00")  # Türkiye time
+        self.assertNotIn("/2025/03/02/new-phone/", web.opened)          # not a funding headline
+        self.assertNotIn("/2025/03/03/known-yatirim-aldi/", web.opened)  # already stored
+        self.assertNotIn("/sitemap/posts/1.xml", web.opened)            # stops at the first part that is too old
+
+    def test_since_applies_to_the_feed_too(self):
+        self.assertEqual(self.fetch("2027-01-01")[1], [])
+
+    def test_foreign_news_is_skipped_before_extraction(self):
+        art = {"source": "webrazzi", "title": "Acme, 5 milyon dolar yatırım aldı", "body": "ABD merkezli Acme ..."}
+        self.assertFalse(sources.looks_like_funding(art))
+        self.assertTrue(sources.looks_like_funding({**art, "body": "İstanbul merkezli Acme ..."}))
+        self.assertTrue(sources.looks_like_funding({**art, "body": "Acme, yeni ürünler geliştirecek."}))  # no place named
+        self.assertTrue(sources.looks_like_funding({**art, "body": "ABD merkezli Acme'ye Borusan Ventures katıldı."}))
 
 
 class TestExtract(unittest.TestCase):
@@ -239,6 +305,50 @@ class TestClean(unittest.TestCase):
         after = conn.execute("SELECT id, article_id, duplicate_of FROM deals ORDER BY id").fetchall()
         self.assertEqual([tuple(r) for r in after], [tuple(r) for r in before])
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM deal_sources").fetchone()[0], 2)
+
+    def test_duplicate_stays_on_its_round_after_a_new_one(self):
+        from dealflow import clean
+        conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
+        ids = {}
+        for date in ("2025-05-27", "2025-07-21", "2027-01-10"):  # duplicate, the round it belongs to, a later round
+            conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES (?,'egirisim',?,'t',?,'b')",
+                         (date, date, date))
+            ids[date] = db.save_deal(conn, date, normalise({"company": "Milvus Robotics"}, date), "m")
+        clean.run(conn)
+        links = dict(conn.execute("SELECT id, duplicate_of FROM deals").fetchall())
+        self.assertEqual(links, {ids["2025-05-27"]: ids["2025-07-21"], ids["2025-07-21"]: None, ids["2027-01-10"]: None})
+
+    def test_same_round_from_two_sources_is_merged(self):
+        from dealflow import clean
+        conn = db.connect(":memory:")
+        self.addCleanup(conn.close)
+
+        def add(source, date, **deal):
+            key = f"{source}:{date}:{deal['company']}"
+            conn.execute("INSERT INTO articles (id, source, url, title, published_at, body) VALUES (?,?,?,'t',?,'b')",
+                         (key, source, key, date))
+            d = normalise({"currency": "USD", **deal}, date)
+            return db.save_deal(conn, key, d, "m")
+
+        kept = add("egirisim", "2025-03-01", company="Acme", other_investors=["e2vc"])
+        same = add("webrazzi", "2025-03-05", company="ACME", stage="seed", amount=1e6, lead_investors=["e2vc"],
+                   other_investors=["212"])
+        later = add("webrazzi", "2025-04-20", company="Acme", stage="series_a", amount=9e6)      # weeks later
+        exit_ = add("webrazzi", "2025-03-09", company="Acme", stage="acquisition")
+        other = add("egirisim", "2025-06-01", company="Beta", amount=5e5)
+        bigger = add("webrazzi", "2025-06-03", company="Beta", amount=2e6)                       # contradicting amount
+        gamma = add("egirisim", "2025-08-01", company="Gamma", lead_investors=["Re-Pie"])
+        gamma2 = add("webrazzi", "2025-09-10", company="Gamma", lead_investors=["RePie Portföy"])  # same investor
+        clean.run(conn)
+        clean.run(conn)  # idempotent
+        self.assertEqual(dict(conn.execute("SELECT id, duplicate_of FROM deals").fetchall()),
+                         {kept: None, same: kept, later: None, exit_: None, other: None, bigger: None,
+                          gamma: None, gamma2: gamma})
+        self.assertEqual(tuple(conn.execute("SELECT stage, amount, amount_usd FROM deals WHERE id = ?", (kept,)).fetchone()),
+                         ("seed", 1e6, 1e6))
+        self.assertEqual(dict(conn.execute("SELECT investor, role FROM deal_investors WHERE deal_id = ?", (kept,)).fetchall()),
+                         {"e2vc": "lead", "212": "participant"})
 
     def test_one_article_is_listed_once(self):
         conn = db.connect(":memory:")

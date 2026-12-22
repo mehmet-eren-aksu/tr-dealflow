@@ -1,10 +1,104 @@
 deal_id,company,investor,role
+393,Heepimiz,Akan Abdula,participant
+393,Heepimiz,Ayşe Nazmiye Uca,participant
+393,Heepimiz,Beste Özdeşlik Özgür,participant
+393,Heepimiz,Duygu Mutlu Özcan,participant
+393,Heepimiz,Ferdiye Büyükkuşoğlu,participant
+393,Heepimiz,Meltem Meral,participant
+393,Heepimiz,Nesrin Tunalı,participant
+393,Heepimiz,Sedef Erdoğmuş,participant
+530,Cormind,SSTEK,lead
+531,Hepiyi Sigorta,UNIQA,lead
+392,Breathment,Diffusion Capital Partners,participant
+392,Breathment,APY Ventures,participant
+392,Breathment,ZOHO VC,participant
+392,Breathment,İTÜ ARI Teknokent,participant
+391,HiCCUP,Balderton,lead
+391,HiCCUP,Bek Ventures,lead
+391,HiCCUP,Atlantic Labs,participant
+391,HiCCUP,G Squared,participant
+391,HiCCUP,Şükrü Dağdelen,participant
+390,Müthiş Psikoloji,Ahmet Gönüllü,lead
+389,Machina Games,e2vc,participant
+389,Machina Games,Arcadia Gaming Partners,participant
+389,Machina Games,Play Ventures,participant
+388,Soket AI,Government of India (IndiaAI Mission),lead
+388,Soket AI,Bajaj Finserv,participant
+388,Soket AI,Pennant Technologies,participant
+388,Soket AI,Finvolve,participant
+387,Project Omega,B Capital,lead
+387,Project Omega,Borusan Ventures,participant
+387,Project Omega,noa VC,participant
+387,Project Omega,645 Ventures,participant
+387,Project Omega,Starship Ventures,participant
+387,Project Omega,Mantis Ventures,participant
+386,PixoAnalytics,ACT Venture Partners,lead
+385,Compuvi,Consulta Ventures,lead
+384,Brandefense,Yapay Zeka Fabrikası,lead
+384,Brandefense,Sharks & Partners,participant
+384,Brandefense,TechOne VC,participant
+384,Brandefense,Sabancı Ventures,participant
+384,Brandefense,Finberg,participant
+384,Brandefense,Gelecek Etki GSYF,participant
+384,Brandefense,Maxis Ventures,participant
+538,Appsilon Diamond Technologies,Neo Portföy,lead
+383,Bucked Games,Startupfon,lead
+382,Eachlabs,Revo Capital,lead
+382,Eachlabs,EBRD,lead
+537,Listnivo,FutureBright Ventures,lead
+381,Stoa,212,lead
+379,For Physician,Orhan Mutlu Topal,participant
+379,For Physician,Ünlü & Co,participant
+380,fal.ai,Bessemer Venture Partners,lead
+380,fal.ai,Sound Ventures,participant
+380,fal.ai,HOF Capital,participant
+380,fal.ai,NVIDIA,participant
+380,fal.ai,T. Rowe Price,participant
+378,Perciv AI,Destinus,lead
+377,Arke Telekom,ACT Venture Partners,lead
+529,Raiden Space,e2vc,lead
+375,Leasingim,Insha Ventures,lead
+376,Flow Games,Tencent,participant
+376,Flow Games,Makers Fund,participant
+376,Flow Games,Arcadia Gaming Partners,participant
+376,Flow Games,Ludus Ventures,participant
+528,Paidax,DOMiNO Ventures,participant
+528,Paidax,Philip Capital,participant
+528,Paidax,White Hill Capital,participant
+528,Paidax,Aloqa Ventures,participant
+374,Helix Digital Infrastructure,Samsung Electronics,lead
+374,Helix Digital Infrastructure,Samsung C&T,participant
+374,Helix Digital Infrastructure,Samsung SDS,participant
+374,Helix Digital Infrastructure,Samsung SDI,participant
+374,Helix Digital Infrastructure,Samsung Life Insurance,participant
+374,Helix Digital Infrastructure,Samsung Fire & Marine Insurance,participant
+373,Loops AI,a16z Speedrun,participant
+373,Loops AI,NTT DOCOMO,participant
+373,Loops AI,Connecticut Innovations,participant
+373,Loops AI,Monday Capital,participant
+373,Loops AI,Alumni Ventures,participant
+371,Craftgate,Turkven,lead
+372,Magentic,Felicis,lead
+372,Magentic,Borusan Ventures,participant
+372,Magentic,The Westly Group,participant
+372,Magentic,Sequoia,participant
+368,Zingly.ai,Pegasus Innovation Lab,lead
+369,AppNava,Jet Ventures,lead
+369,AppNava,Arya VC,participant
+367,Okulyo,Halil Erdoğmuş,lead
+365,HASO,Tarfin Flex,lead
+366,Mobge,Joygrid Ventures,lead
+364,Smartwings,Pegasus Hava Yolları,lead
+362,M-Based,ODTÜ 70. Yıl GSYF,lead
+362,M-Based,Elemental Ventures,participant
+362,M-Based,Hatcher+,participant
+363,Quarkslab,Airbus,lead
 7,Bluecore Energy,Silverton Partners,lead
 7,Bluecore Energy,Borusan Ventures,participant
-7,Bluecore Energy,Harlem Capital Partners,participant
-7,Bluecore Energy,LMNT Ventures,participant
-7,Bluecore Energy,Precursor Ventures,participant
 7,Bluecore Energy,Slauson & Co,participant
+7,Bluecore Energy,Harlem Capital Partners,participant
+7,Bluecore Energy,Precursor Ventures,participant
+7,Bluecore Energy,LMNT Ventures,participant
 8,Precision,Ackman Oxman Institute,lead
 8,Precision,Pershing Square,lead
 8,Precision,ARK Invest,participant
@@ -65,7 +159,6 @@ deal_id,company,investor,role
 17,Altis Labs,Fusion Fund,participant
 17,Altis Labs,Innovation Endeavors,participant
 18,Vantora,Silversmith Capital Partners,lead
-19,Ingosa,FutureBright Ventures,lead
 20,EnduroSat,Atreides Management,lead
 20,EnduroSat,Riot Ventures,lead
 20,EnduroSat,Emphatic Capital,participant
@@ -96,23 +189,26 @@ deal_id,company,investor,role
 22,CADDi,Woven Capital,participant
 23,Arcustin Games,Webrazzi GSYF,lead
 24,Safahat.ai,Insha Ventures,participant
+527,Bilet.com,MetropolCard,lead
 25,Akkim,Sika,lead
 26,HubX,Point72,lead
 27,Basil,Zeynep Köksal Yaykıran,lead
-28,Surge Games,Drilo Ventures,participant
-28,Surge Games,Play Ventures,participant
 28,Surge Games,Simya VC,participant
+28,Surge Games,Play Ventures,participant
+28,Surge Games,Drilo Ventures,participant
 29,Provenance,212,participant
-29,Provenance,Peter Bell,participant
 29,Provenance,SSC Venture Partners,participant
+29,Provenance,Peter Bell,participant
 30,Rotatelab,Arcadia Gaming Partners,lead
 30,Rotatelab,Laton Ventures,lead
 30,Rotatelab,Mert Gür,participant
 31,Kahuna,Yapay Zeka Fabrikası,participant
+542,Maxeo.ai,Basefy Innovation Lab,lead
 32,HOUF Games,ŞirketOrtağım,lead
 33,Ingosa,FutureBright Ventures,lead
-34,Ore Energy,HV Capital,lead
+541,kayIQ.ai,Magis Teknoloji,lead
 34,Ore Energy,Plural,lead
+34,Ore Energy,HV Capital,lead
 34,Ore Energy,Positron Ventures,participant
 35,Otosende,Ergün Holding,lead
 36,Tasklet,Oleka Capital,participant
@@ -121,6 +217,7 @@ deal_id,company,investor,role
 39,Enocta,Aquila,lead
 40,Kalder,Luumis,lead
 41,Gosan Tech,Epson,lead
+42,MyGarage Global,Bintug Sahbal,lead
 43,NewFrame,FutureBright Ventures,lead
 44,imagi,Brighteye Ventures,lead
 44,imagi,Day One Capital,lead
@@ -131,30 +228,47 @@ deal_id,company,investor,role
 44,imagi,Thomas Dohmke,participant
 44,imagi,We Are Human,participant
 44,imagi,will.i.am,participant
+526,Vivense,RePie Portföy,lead
+46,EELI Technology,APY Ventures,lead
+46,EELI Technology,Activate,participant
+46,EELI Technology,Safar Partners,participant
+46,EELI Technology,JLL Foundation,participant
+46,EELI Technology,Light Ray Ventures,participant
+46,EELI Technology,Wolf Point Capital,participant
+46,EELI Technology,E8 Climate Angels,participant
+46,EELI Technology,Galata Business Angels,participant
+46,EELI Technology,O'Shaughnessy Ventures,participant
+46,EELI Technology,California Energy Commission,participant
+46,EELI Technology,US Department of Energy,participant
+46,EELI Technology,National Science Foundation,participant
 47,microagi,Hummingbird Ventures,lead
-47,microagi,LocalGlobe,participant
 47,microagi,Northzone,participant
+47,microagi,LocalGlobe,participant
 47,microagi,Village Global,participant
 47,microagi,redalpine,participant
 48,ya da Multicosmetics,Nevzat Aydın,lead
 49,Kant Labs,Anka Ventures,lead
 50,DSALTA,Yapay Zeka Fabrikası,lead
-51,PulpoAR,Alix Avien,participant
-51,PulpoAR,Decacorn Angels,participant
-51,PulpoAR,ENA Venture Capital,participant
-51,PulpoAR,Fintegral Holding,participant
-51,PulpoAR,Helo Angel Network,participant
-51,PulpoAR,LEAP Investment,participant
-51,PulpoAR,Nev Cap,participant
+51,PulpoAR,RePie Portföy,participant
+51,PulpoAR,StartersHub,participant
 51,PulpoAR,Nurol Portföy – İdacapital İvmelendirme GSYF,participant
 51,PulpoAR,OBSS Ventures,participant
-51,PulpoAR,Pastel Cosmetics,participant
 51,PulpoAR,Q Angels,participant
-51,PulpoAR,RePie Portföy,participant
-51,PulpoAR,Sharks & Partners,participant
-51,PulpoAR,StartersHub,participant
+51,PulpoAR,LEAP Investment,participant
 51,PulpoAR,Teknasyon,participant
+51,PulpoAR,Decacorn Angels,participant
+51,PulpoAR,Helo Angel Network,participant
+51,PulpoAR,Nev Cap,participant
+51,PulpoAR,Pastel Cosmetics,participant
+51,PulpoAR,Alix Avien,participant
+51,PulpoAR,Fintegral Holding,participant
 51,PulpoAR,Yahya Ülker,participant
+51,PulpoAR,ENA Venture Capital,participant
+51,PulpoAR,Sharks & Partners,participant
+521,Bold Games,Arcadia Gaming Partners,lead
+521,Bold Games,Makers Fund,lead
+521,Bold Games,e2vc,lead
+521,Bold Games,JIMCO,participant
 52,Omen AI,Nava Ventures,lead
 52,Omen AI,Borusan Ventures,participant
 52,Omen AI,CRV,participant
@@ -162,120 +276,60 @@ deal_id,company,investor,role
 52,Omen AI,Sheryl Sandberg,participant
 53,Monogram,DST Global,lead
 53,Monogram,Lux Capital,lead
-53,Monogram,Arthur Mensch,participant
-53,Monogram,Charlie Songhurst,participant
 53,Monogram,Conviction,participant
-53,Monogram,Garry Tan,participant
-53,Monogram,Gradient Ventures,participant
-53,Monogram,Karim Atiyeh,participant
-53,Monogram,Lenny Rachitsky,participant
-53,Monogram,Logan Green,participant
-53,Monogram,Mario Schlosser,participant
-53,Monogram,Maxitech,participant
-53,Monogram,Othman Laraki,participant
-53,Monogram,Pete Flint,participant
 53,Monogram,SOMA Capital,participant
+53,Monogram,Gradient Ventures,participant
 53,Monogram,e2vc,participant
+53,Monogram,Maxitech,participant
+53,Monogram,Arthur Mensch,participant
+53,Monogram,Logan Green,participant
+53,Monogram,Karim Atiyeh,participant
+53,Monogram,Garry Tan,participant
+53,Monogram,Pete Flint,participant
+53,Monogram,Mario Schlosser,participant
+53,Monogram,Othman Laraki,participant
+53,Monogram,Lenny Rachitsky,participant
+53,Monogram,Charlie Songhurst,participant
 54,Apollo,Ünlü & Co,lead
 55,Vignetim,İTÜ ARI Teknokent,lead
-56,Timus Networks,CyberFOX,lead
-57,Spektra Games,APY Ventures,lead
-58,Bluedot,Epic Charging,lead
-59,Playable Factory,Tamatem,lead
-60,SWAZA,Techventure VC,lead
-61,Vignetim,Driventure,lead
-62,iRobot,Picea Robotics,lead
-63,Forithmus,Point Nine,lead
-63,Forithmus,e2vc,lead
-64,Aepnus,212 NexT,participant
-65,Getir,Uber,lead
-66,Flowla,Revo Capital,lead
-66,Flowla,AI Startup Factory,participant
-66,Flowla,Sharks & Partners,participant
-66,Flowla,Türkiye Kalkınma Fonu,participant
-67,Bixcod Teknoloji,Ahlatcı Holding,lead
-68,HrPanda,HubX,lead
-69,Ono,İSO GSYF,lead
-70,Abrakadabra Games,MİA Teknoloji,lead
-71,Traick AI,iLab,lead
-72,Pax Animi Games,Yapı Kredi Portföy Entertech GSYF,lead
-73,Envoyo,Navlungo,lead
-74,ConverJinn,Alesta,lead
-75,PixelByte,VLMedia,lead
-76,Loops AI,Launch Accelerator,lead
-77,Born,Accel,participant
-77,Born,Laton Ventures,participant
-77,Born,Tencent,participant
-78,Affiniture Cards Limited,Moka United,lead
-79,Kondukto,Invicti,lead
-80,IDaNote,Boğaziçi Ventures,lead
-81,Nanomik,Arya VC,lead
-81,Nanomik,APY Ventures,participant
-81,Nanomik,Derin Teknoloji GSYF,participant
-81,Nanomik,Teknoloji ve İnovasyon Fonu,participant
-81,Nanomik,İTÜ ARI Teknokent,participant
-82,Circle Games,BITKRAFT Ventures,lead
-82,Circle Games,APY Ventures,participant
-82,Circle Games,Play Ventures,participant
-82,Circle Games,a16z Speedrun,participant
-82,Circle Games,e2vc,participant
-83,AppLovin game studios,Tripledot Studios,lead
-84,Planla.ai,Kayacan Ventures,lead
-85,Sipay,Elephant,lead
-85,Sipay,QuantumLight VC,participant
-86,Uniti AI,Prudence,lead
-86,Uniti AI,Alate Partners,participant
-86,Uniti AI,Flex Capital,participant
-86,Uniti AI,Observer Capital,participant
-86,Uniti AI,RE Angels,participant
-87,MehirApp,Insha Ventures,lead
-88,Jobtogo,APY Ventures,participant
-88,Jobtogo,Ahu Serter,participant
-88,Jobtogo,Alim Küçükpehlivan,participant
-88,Jobtogo,KT Portföy,participant
-88,Jobtogo,Onur Bayındır,participant
-88,Jobtogo,SGlobe,participant
-89,Minted Connect,APY Ventures,lead
-89,Minted Connect,ForInvest,participant
-89,Minted Connect,Insha Ventures,participant
-89,Minted Connect,Kayacan Ventures,participant
-89,Minted Connect,Tmob,participant
-90,NEOPAY,Arcapita,lead
-90,NEOPAY,Dgpays,lead
-91,Talp,Aito Capital,participant
+525,Orfeo Labs,Webrazzi GSYF,lead
 91,Talp,Formus Capital,participant
 91,Talp,Sunshine Lake Ventures,participant
+91,Talp,Aito Capital,participant
 91,Talp,a16z Scout Fund,participant
 92,Spaceflow,Y Combinator,participant
+56,Timus Networks,CyberFOX,lead
 93,Lucida AI,Velocity Capital,lead
-93,Lucida AI,Boğaziçi Ventures,participant
-93,Lucida AI,Look AI Ventures,participant
 93,Lucida AI,Next Tier Ventures,participant
+93,Lucida AI,Look AI Ventures,participant
+93,Lucida AI,Boğaziçi Ventures,participant
 93,Lucida AI,Yapı Kredi FRWRD Ventures,participant
 93,Lucida AI,Ünlü & Co,participant
 94,Derya,212,participant
-94,Derya,Umur Çubukçu,participant
 94,Derya,Y Combinator,participant
+94,Derya,Umur Çubukçu,participant
+524,Cypien AI,Orbit Ventures,participant
+524,Cypien AI,AJI Capital,participant
 95,Ideasets,Gelecek Holding,participant
 96,Causa Prima,Creandum,lead
-96,Causa Prima,Angel Invest,participant
 96,Causa Prima,Borusan Ventures,participant
 96,Causa Prima,HelloWorld,participant
+96,Causa Prima,Angel Invest,participant
 96,Causa Prima,K Fund,participant
 97,Revogo,Akbank,lead
 98,Syzygy Plasmonics,Tüpraş Ventures,participant
 99,Via Separations,Tüpraş Ventures,participant
 100,Aqualung Carbon Capture,Tüpraş Ventures,participant
 101,Turbo Law,Revo Capital,lead
-101,Turbo Law,Alchemist Accelerator,participant
-101,Turbo Law,BridgeX Ventures,participant
-101,Turbo Law,Gokul Rajaram,participant
 101,Turbo Law,Treeo VC,participant
-102,Poltio,Inveo Ventures,lead
+101,Turbo Law,BridgeX Ventures,participant
+101,Turbo Law,Alchemist Accelerator,participant
+101,Turbo Law,Gokul Rajaram,participant
 102,Poltio,Rota Portföy Teknoloji GSYF,lead
-102,Poltio,BFV Yatırımları,participant
+102,Poltio,Inveo Ventures,lead
 102,Poltio,InMerge Ventures,participant
 102,Poltio,Mentor's Fund,participant
+102,Poltio,BFV Yatırımları,participant
 103,Atana Elements,Lowercarbon Capital,lead
 103,Atana Elements,Borusan Ventures,participant
 103,Atana Elements,Earthshot Ventures,participant
@@ -285,17 +339,27 @@ deal_id,company,investor,role
 103,Atana Elements,Verve Ventures,participant
 103,Atana Elements,Volta Energy Technologies,participant
 103,Atana Elements,WovenEarth,participant
-104,Compuvi,Özay Hukuk Bürosu,participant
 104,Compuvi,İslam Yıldız,participant
+104,Compuvi,Özay Hukuk Bürosu,participant
+523,Promake,212,lead
+523,Promake,Arya VC,participant
+523,Promake,JIMCO,participant
+523,Promake,Ak Portföy,participant
+523,Promake,Gelecek Etki GSYF,participant
+523,Promake,Maxis Ventures,participant
+57,Spektra Games,APY Ventures,lead
 105,Atlantic,Galata Business Angels,lead
-105,Atlantic,Ahu Serter,participant
 105,Atlantic,Arif Akdağ,participant
-105,Atlantic,Ata Uzunhasan,participant
-105,Atlantic,Bülent Çelebi,participant
-105,Atlantic,Görkem Güven,participant
 105,Atlantic,Kaan Boyner,participant
+105,Atlantic,Bülent Çelebi,participant
 105,Atlantic,Uğur Şeker,participant
+105,Atlantic,Görkem Güven,participant
+105,Atlantic,Ata Uzunhasan,participant
+105,Atlantic,Ahu Serter,participant
 106,Vendorside,Türk Hava Yolları GSYF,lead
+520,Nuvolog,APY Ventures,participant
+520,Nuvolog,Fuat Pamukçu,participant
+520,Nuvolog,Ahmet Arslan,participant
 107,Viseur AI,APY Ventures,lead
 108,Driven AVS,Önder Erdem,lead
 109,Stonki,Investing.com,lead
@@ -304,160 +368,208 @@ deal_id,company,investor,role
 112,Grand Games,Bek Ventures,participant
 112,Grand Games,Laton Ventures,participant
 112,Grand Games,Mert Gür,participant
+113,Hardal,Simya VC,participant
 113,Hardal,Invest101,participant
 113,Hardal,Maxis Ventures,participant
 113,Hardal,Sharks & Partners,participant
-113,Hardal,Simya VC,participant
 114,MobileAction,InMobi,lead
+58,Bluedot,Epic Charging,lead
 115,Mindtail,APY Ventures,lead
-115,Mindtail,Ak Portföy,participant
 115,Mindtail,Inveo Ventures,participant
+115,Mindtail,Ak Portföy,participant
 116,Karavan,StartupCentrum Alpha GSYF,lead
+117,Patientdesk.ai,Y Combinator,participant
+117,Patientdesk.ai,US News & World Report,participant
+117,Patientdesk.ai,e2vc,participant
+117,Patientdesk.ai,Treeo VC,participant
+117,Patientdesk.ai,TIBAS Ventures,participant
 117,Patientdesk.ai,Blast Club,participant
 117,Patientdesk.ai,Eksim Ventures,participant
-117,Patientdesk.ai,TIBAS Ventures,participant
-117,Patientdesk.ai,Treeo VC,participant
-117,Patientdesk.ai,US News & World Report,participant
-117,Patientdesk.ai,Y Combinator,participant
-117,Patientdesk.ai,e2vc,participant
 118,Maxi Mobilite,ŞirketOrtağım,lead
-119,Lumnion,RePie Portföy,participant
+59,Playable Factory,Tamatem,lead
 119,Lumnion,Sharks & Partners,participant
+119,Lumnion,RePie Portföy,participant
+517,Qubitrium,Türkiye Kalkınma Fonu,participant
+517,Qubitrium,ACT Venture Partners,participant
 121,Mission Control Games,General Catalyst,lead
 121,Mission Control Games,Arcadia Gaming Partners,participant
 121,Mission Control Games,e2vc,participant
+516,Brix,Webrazzi GSYF,participant
+516,Brix,Circle Ventures,participant
+516,Brix,ConsenSys,participant
+516,Brix,Borderless Capital,participant
+516,Brix,Paribu Ventures,participant
+516,Brix,Kemal Kaya,participant
+516,Brix,Fevzi Güngör,participant
+516,Brix,Sertaç Özinal,participant
+516,Brix,Yapı Kredi FRWRD Ventures,participant
+513,Shubuo,TURPE,lead
+514,Co Print 3D,MetaTechTR,lead
+515,wamo,3TS Capital Partners,lead
+515,wamo,Oleka Capital,participant
 122,Replenit,Movens Capital,lead
 122,Replenit,Vastpoint,lead
-122,Replenit,Caucasus Ventures,participant
-122,Replenit,Finberg,participant
 122,Replenit,Logo Ventures,participant
+122,Replenit,Finberg,participant
+122,Replenit,Caucasus Ventures,participant
 122,Replenit,Mati Staniszewski,participant
+519,HexemBio,Draper Associates,lead
+519,HexemBio,SOSV,participant
+519,HexemBio,Seraphim,participant
+519,HexemBio,Treeo VC,participant
 123,PhiTech,Yapı Kredi Portföy Entertech GSYF,lead
-123,PhiTech,Adem Akkaya,participant
-123,PhiTech,Ahmet Kemal Atasoy,participant
-123,PhiTech,Arya VC,participant
-123,PhiTech,Banu Başaran,participant
-123,PhiTech,Candan Karabağlı,participant
 123,PhiTech,Eksim Ventures,participant
 123,PhiTech,Founder One,participant
-123,PhiTech,Gelecek Etki GSYF,participant
-123,PhiTech,Kamil Buğra Rodoper,participant
-123,PhiTech,Mert Erdoğmuş,participant
-123,PhiTech,Muharrem Usta,participant
-123,PhiTech,Osman Alp Arlı,participant
-123,PhiTech,Selami Düz,participant
-123,PhiTech,TechnoBee,participant
-123,PhiTech,Zeynep Seval,participant
 123,PhiTech,İTK Ventures,participant
+123,PhiTech,TechnoBee,participant
+123,PhiTech,Arya VC,participant
 123,PhiTech,İstcapital,participant
+123,PhiTech,Gelecek Etki GSYF,participant
+123,PhiTech,Muharrem Usta,participant
+123,PhiTech,Kamil Buğra Rodoper,participant
+123,PhiTech,Banu Başaran,participant
+123,PhiTech,Mert Erdoğmuş,participant
+123,PhiTech,Ahmet Kemal Atasoy,participant
+123,PhiTech,Adem Akkaya,participant
+123,PhiTech,Zeynep Seval,participant
+123,PhiTech,Selami Düz,participant
+123,PhiTech,Candan Karabağlı,participant
+123,PhiTech,Osman Alp Arlı,participant
 124,Eloquent AI,Foundation Capital,lead
 124,Eloquent AI,Revo Capital,participant
 125,Lebby Snacks,Balsu Gıda,lead
+60,SWAZA,Techventure VC,lead
+61,Vignetim,Driventure,lead
 126,Intechne Teknoloji,GearUp,lead
+62,iRobot,Picea Robotics,lead
 127,TARCOM,Ergün Holding,lead
 128,Aidea,ENA Venture Capital,participant
 128,Aidea,RePie Portföy,participant
+511,Datasance,İTÜ ARI Teknokent,participant
+511,Datasance,TRAngels,participant
+512,Bulbi,NEO Ventures,lead
 129,lem0n.ai,Bombora Digital,lead
+130,Pocket eSIM,Ziraat Portföy,participant
 130,Pocket eSIM,Bacacı Yatırım Holding,participant
 130,Pocket eSIM,Milenium VC,participant
 130,Pocket eSIM,Negmar Venture,participant
-130,Pocket eSIM,Ziraat Portföy,participant
+63,Forithmus,Point Nine,lead
+63,Forithmus,e2vc,lead
 131,Müzigo,RHYM,lead
 132,Clave,Paribu,lead
+509,Startsub,Luvu,lead
 133,YED Teknoloji,Driventure,lead
 134,Archimetis,Inspired Capital,lead
 134,Archimetis,Borusan Ventures,participant
 134,Archimetis,Homebrew,participant
-134,Archimetis,Incite Capital,participant
 134,Archimetis,MCJ,participant
+134,Archimetis,Incite Capital,participant
 135,Cheer Games,Makers Fund,lead
 135,Cheer Games,Play Ventures,participant
+136,Cognizo,Galata Business Angels,participant
+136,Cognizo,Mana Ventures,participant
+136,Cognizo,Treeo VC,participant
+136,Cognizo,Orange.fund,participant
 136,Cognizo,Arif Akdağ,participant
-136,Cognizo,Ata Uzunhasan,participant
+136,Cognizo,Emre Kurttepeli,participant
+136,Cognizo,Kaan Boyner,participant
+136,Cognizo,Görkem Güven,participant
+136,Cognizo,Mustafa Kıral,participant
 136,Cognizo,Bülent Çelebi,participant
 136,Cognizo,Emrah Ünal,participant
-136,Cognizo,Emre Kurttepeli,participant
 136,Cognizo,Esat Uğurlu,participant
-136,Cognizo,Galata Business Angels,participant
-136,Cognizo,Görkem Güven,participant
-136,Cognizo,Kaan Boyner,participant
-136,Cognizo,Mana Ventures,participant
-136,Cognizo,Mustafa Kıral,participant
-136,Cognizo,Naci Topçuoğlu,participant
-136,Cognizo,Orange.fund,participant
 136,Cognizo,Saruhan Tan,participant
-136,Cognizo,Treeo VC,participant
-137,Vento Games,Arcadia Gaming Partners,lead
+136,Cognizo,Naci Topçuoğlu,participant
+136,Cognizo,Ata Uzunhasan,participant
 137,Vento Games,Makers Fund,lead
-138,Antiverse,DBW,participant
+137,Vento Games,Arcadia Gaming Partners,lead
 138,Antiverse,DOMiNO Ventures,participant
-138,Antiverse,InnoSpark,participant
-138,Antiverse,Innovation Investment Capital,participant
-138,Antiverse,Kadmos Capital,participant
 138,Antiverse,Soulmates Ventures,participant
-138,Antiverse,TotiPotent,participant
+138,Antiverse,Innovation Investment Capital,participant
+138,Antiverse,DBW,participant
+138,Antiverse,Kadmos Capital,participant
 138,Antiverse,i&i Biotech Fund,participant
+138,Antiverse,InnoSpark,participant
+138,Antiverse,TotiPotent,participant
+510,Tamarind Bio,Dimension,lead
+510,Tamarind Bio,Y Combinator,participant
 139,Validfor,DOMiNO Ventures,lead
 139,Validfor,Curiosity VC,participant
+140,Monq,Outward VC,lead
+140,Monq,Revo Capital,participant
 140,Monq,Cornerstone VC,participant
+140,Monq,Portfolio Ventures,participant
+140,Monq,Octopus Ventures,participant
 140,Monq,Endurance Ventures,participant
 140,Monq,Lakestar Halo,participant
-140,Monq,Octopus Ventures,participant
-140,Monq,Outward VC,participant
-140,Monq,Portfolio Ventures,participant
-140,Monq,Revo Capital,participant
 140,Monq,Sequoia Scouts,participant
+508,Patientdesk.ai,Y Combinator,lead
+508,Patientdesk.ai,e2vc,participant
 141,Loom Games,Scopely,lead
-142,Vimesoft,Bülent Tekmen,participant
 142,Vimesoft,MADA Girişim Sermayesi,participant
+142,Vimesoft,Bülent Tekmen,participant
+142,Vimesoft,Ziraat Portföy,participant
+142,Vimesoft,Rubellius Capital,participant
 142,Vimesoft,Murat Tanrıöver,participant
+142,Vimesoft,Soner Gedik,participant
 142,Vimesoft,Mustafa Alpay Güler,participant
 142,Vimesoft,RePie Portföy,participant
-142,Vimesoft,Rubellius Capital,participant
-142,Vimesoft,Soner Gedik,participant
-142,Vimesoft,Ziraat Portföy,participant
-143,Paket Mutfak,Ali Sabancı,participant
-143,Paket Mutfak,Corsini Global,participant
-143,Paket Mutfak,Fırat İşbecer,participant
+64,Aepnus,212 NexT,participant
 143,Paket Mutfak,Nokta Yatırım Holding,participant
-143,Paket Mutfak,Robert Baler,participant
-143,Paket Mutfak,Sip & Bite GSYF,participant
 143,Paket Mutfak,Ünlü & Co,participant
-144,Neptune,Coşay Altuğ,participant
+143,Paket Mutfak,Fırat İşbecer,participant
+143,Paket Mutfak,Ali Sabancı,participant
+143,Paket Mutfak,Sip & Bite GSYF,participant
+143,Paket Mutfak,Robert Baler,participant
+143,Paket Mutfak,Corsini Global,participant
 144,Neptune,John Engle,participant
+144,Neptune,Coşay Altuğ,participant
+507,Kuzu,Apple,lead
 145,Cendra,Revo Capital,lead
-145,Cendra,APY Ventures,participant
 145,Cendra,Heartfelt Capital,participant
 145,Cendra,Türkiye Kalkınma Fonu,participant
+145,Cendra,APY Ventures,participant
 146,HOGO Games,Nokta Games,lead
+506,Ödüyo,QNB eSolutions,lead
+65,Getir,Uber,lead
 147,Haelixa,212 NexT,participant
 147,Haelixa,Verve Ventures,participant
 147,Haelixa,Zürcher Kantonalbank,participant
 148,Orion Twin,PlayGate Ventures,participant
 148,Orion Twin,TÜBİTAK BiGG,participant
+504,Ortak,NEO Yatırım Holding,lead
 149,Datatruck,DOMiNO Ventures,participant
+149,Datatruck,Avenue Growth Partners,participant
+149,Datatruck,IT Park Ventures,participant
+149,Datatruck,Aloqa Ventures,participant
 150,Corezzle Electronics,GearUp,lead
+66,Flowla,Revo Capital,lead
+66,Flowla,AI Startup Factory,participant
+66,Flowla,Türkiye Kalkınma Fonu,participant
+66,Flowla,Sharks & Partners,participant
 151,Monetari,Tera Girişim,lead
 152,Arctis AI,PT1,lead
 152,Arctis AI,EWOR,participant
 152,Arctis AI,Superangels,participant
+502,Game Actor,Yapı Kredi Portföy Entertech GSYF,lead
+502,Game Actor,PlayGate Ventures,participant
 153,Qrambo,212,lead
 153,Qrambo,Rubin Ritter,participant
 154,TaleMonster Games,Arcadia Gaming Partners,lead
 154,TaleMonster Games,a16z,lead
 154,TaleMonster Games,General Catalyst,participant
 154,TaleMonster Games,Point72,participant
-155,Mindsite,Finberg,participant
-155,Mindsite,Gelecek Etki GSYF,participant
-155,Mindsite,LEAP Investment,participant
-155,Mindsite,Sharks & Partners,participant
-155,Mindsite,TT Ventures GSYF,participant
 155,Mindsite,Teknoloji Yatırım,participant
+155,Mindsite,Sharks & Partners,participant
+155,Mindsite,Finberg,participant
 155,Mindsite,Teknoloji ve İnovasyon Fonu,participant
+155,Mindsite,Gelecek Etki GSYF,participant
+155,Mindsite,TT Ventures GSYF,participant
+155,Mindsite,LEAP Investment,participant
 155,Mindsite,Ömer Hayri Erkmen,participant
 156,Dataroid,Tacirler Portföy FinAI GSYF,lead
-156,Dataroid,Endeavor Catalyst,participant
 156,Dataroid,Gelecek Etki GSYF,participant
+156,Dataroid,Endeavor Catalyst,participant
 157,VidRush,Andrew,lead
 158,xAI,Baron Capital Group,participant
 158,xAI,Cisco Investments,participant
@@ -467,229 +579,339 @@ deal_id,company,investor,role
 158,xAI,Qatar Investment Authority,participant
 158,xAI,StepStone Group,participant
 158,xAI,Valor Equity Partners,participant
-159,Brandefense,Yapay Zeka Fabrikası,lead
+500,Defy,ŞirketOrtağım,lead
+500,Defy,Finesta Yatırım,participant
+500,Defy,Sertaç Özinal,participant
+501,Cypien AI,Webrazzi GSYF,lead
+496,DİA Yazılım,Mikro Yazılım,lead
+497,e-Güven,Esistem,lead
 160,Loom Games,Akın Babayiğit,participant
 160,Loom Games,e2vc,participant
+499,reprai,Simya VC,lead
+499,reprai,Arya VC,participant
 161,Okulyo,Insha Ventures,lead
 162,Büyütech,Yapay Zeka Fabrikası,lead
 163,GameByte,Webrazzi GSYF,lead
 165,FiberLAST,Koray GSYO,lead
+489,Next Big App,Webrazzi GSYF,lead
+67,Bixcod Teknoloji,Ahlatcı Holding,lead
 166,Bloocell Sağlık Teknolojileri,AgeSA,lead
 167,Biges Kompozit,AgeSA,lead
 168,Zenith FPV,Yapı Kredi Portföy Entertech GSYF,lead
 169,Rudiq,Simya VC,lead
-169,Rudiq,RePie Portföy,participant
 169,Rudiq,Savco Yatırım,participant
-171,Getmobil,IFC,lead
+169,Rudiq,RePie Portföy,participant
+170,Buluttan,Arya VC,participant
+170,Buluttan,APY Ventures,participant
 171,Getmobil,Lowercarbon Capital,lead
-171,Getmobil,212,participant
+171,Getmobil,IFC,lead
 171,Getmobil,2150 VC,participant
-171,Getmobil,Arya VC,participant
-171,Getmobil,Dutch Founders Fund,participant
 171,Getmobil,Endeavor Catalyst,participant
-171,Getmobil,Maxis Ventures,participant
+171,Getmobil,Dutch Founders Fund,participant
 171,Getmobil,TechOne VC,participant
+171,Getmobil,Maxis Ventures,participant
+171,Getmobil,Arya VC,participant
+171,Getmobil,212,participant
+494,OlduBil,MARS,lead
+68,HrPanda,HubX,lead
 172,Rownd Precision,APY Ventures,lead
+493,Grizzle Technology,DOF Robotics,lead
 173,Best Grup,Tera Yatırım Teknoloji Holding,lead
 174,dentalPrices,White Unicorn,lead
 175,Roamless,Rasmal Ventures,lead
+175,Roamless,Shorooq,participant
+175,Roamless,Revo Capital,participant
 175,Roamless,Finberg,participant
 175,Roamless,JIMCO,participant
-175,Roamless,Revo Capital,participant
-175,Roamless,Shorooq,participant
 176,Aibuild,IQ Capital,lead
 176,Aibuild,212 NexT,participant
-176,Aibuild,ACT Venture Partners,participant
-176,Aibuild,Atlas Ventures,participant
 176,Aibuild,Driventure,participant
+176,Aibuild,ACT Venture Partners,participant
 176,Aibuild,Force Over Mass Capital,participant
+176,Aibuild,Atlas Ventures,participant
 177,Abonesepeti,FonOrion,lead
-178,ARC Clean Technology,Banpu Ventures,participant
 178,ARC Clean Technology,Cleantech Ventures,participant
-178,ARC Clean Technology,Core Synergy,participant
-178,ARC Clean Technology,Hennessy Capital Group,participant
 178,ARC Clean Technology,Xplor Ventures,participant
+178,ARC Clean Technology,Banpu Ventures,participant
+178,ARC Clean Technology,Hennessy Capital Group,participant
+178,ARC Clean Technology,Core Synergy,participant
 178,ARC Clean Technology,YEO Teknoloji,participant
 179,Mükellef Teknoloji,Türkiye Kalkınma Fonu,lead
-179,Mükellef Teknoloji,APY Ventures,participant
-179,Mükellef Teknoloji,Finberg,participant
 179,Mükellef Teknoloji,Teknoloji ve İnovasyon Fonu,participant
+179,Mükellef Teknoloji,Finberg,participant
+179,Mükellef Teknoloji,APY Ventures,participant
+492,Gardiyan,APY Ventures,lead
+492,Gardiyan,Yeni Nesil Teknoloji GSYF,participant
+492,Gardiyan,İvedik GSYF,participant
+492,Gardiyan,Ostim GSYF,participant
+533,Fervo Energy,B Capital,lead
+533,Fervo Energy,Google,participant
+533,Fervo Energy,Breakthrough Energy Ventures,participant
+533,Fervo Energy,Sabancı Climate Ventures,participant
+533,Fervo Energy,AllianceBernstein,participant
+533,Fervo Energy,CalSTRS,participant
+533,Fervo Energy,CPP Investments,participant
+533,Fervo Energy,Mitsubishi Heavy Industries,participant
+533,Fervo Energy,Mitsui & Co.,participant
+533,Fervo Energy,Liberty Mutual Investments,participant
+533,Fervo Energy,Devon Energy,participant
+69,Ono,İSO GSYF,lead
 180,fal.ai,Sequoia,lead
-180,fal.ai,Alkeon Capital,participant
-180,fal.ai,Bessemer Venture Partners,participant
-180,fal.ai,Kindred Ventures,participant
 180,fal.ai,Kleiner Perkins,participant
+180,fal.ai,Alkeon Capital,participant
+180,fal.ai,a16z,participant
+180,fal.ai,Kindred Ventures,participant
+180,fal.ai,Bessemer Venture Partners,participant
+180,fal.ai,Notable Capital,participant
+180,fal.ai,Shopify Ventures,participant
+180,fal.ai,Salesforce Ventures,participant
 180,fal.ai,Meritech Capital,participant
 180,fal.ai,NVIDIA,participant
-180,fal.ai,Notable Capital,participant
-180,fal.ai,Salesforce Ventures,participant
-180,fal.ai,Shopify Ventures,participant
-180,fal.ai,a16z,participant
 181,Bolt Insight,Pembroke VCT,lead
 181,Bolt Insight,212,participant
 181,Bolt Insight,Active Partners,participant
-181,Bolt Insight,TIBAS Ventures,participant
 181,Bolt Insight,Velocity,participant
+181,Bolt Insight,TIBAS Ventures,participant
 182,Abrakadabra Games,Link Bilgisayar,lead
+485,Loops AI,a16z Speedrun,lead
 183,UnoMoi,nivo,lead
 184,Parabellum Systems,Kayacan Ventures,lead
 185,CoinMENA,Paribu,lead
 186,SeedScope AI,Serdar Turan,lead
 187,Werer Energy,Westure VC,lead
 188,Influencer Finance,Pars VC,lead
-189,EVE,Acquisition.com Ventures,participant
 189,EVE,DOMiNO Ventures,participant
 189,EVE,Firsthand Ventures,participant
-189,EVE,Founders Future,participant
+189,EVE,a16z Scout Fund,participant
+189,EVE,Acquisition.com Ventures,participant
 189,EVE,Geek Ventures,participant
+189,EVE,Founders Future,participant
 189,EVE,Punch Capital,participant
 189,EVE,Silicon Gardens,participant
-189,EVE,a16z Scout Fund,participant
 190,Basil,Zeynep Köksal Yaykıran,lead
+70,Abrakadabra Games,MİA Teknoloji,lead
 191,Agra Fintech,Sistem Global,lead
 192,Wonderful,Index Ventures,lead
 192,Wonderful,Bessemer Venture Partners,participant
 192,Wonderful,IVP,participant
 192,Wonderful,Insight Partners,participant
 192,Wonderful,Vine Ventures,participant
-193,Helio AI,Axiom,participant
+484,Skymod,ENA Venture Capital,participant
+484,Skymod,SIF Ventures,participant
+484,Skymod,ŞirketOrtağım,participant
+484,Skymod,EGİAD Melekleri,participant
+484,Skymod,TRAngels,participant
 193,Helio AI,DOMiNO Ventures,participant
-193,Helio AI,SABAH.fund,participant
 193,Helio AI,Tetrad VC,participant
+193,Helio AI,Axiom,participant
+193,Helio AI,SABAH.fund,participant
 194,EasyCep,Oleka Capital,participant
 194,EasyCep,RePie Portföy,participant
 194,EasyCep,Ziraat Portföy,participant
+488,Komünite,Nevzat Aydın,lead
+488,Komünite,Volkan Biçer,participant
+488,Komünite,Kaan Kayabalı,participant
+488,Komünite,Engin Özören,participant
+488,Komünite,Altan Atabarut,participant
+488,Komünite,Teknasyon,participant
+488,Komünite,Easyapp,participant
 195,SuperGears,Hedef Portföy,lead
-195,SuperGears,ACK Ventures,participant
 195,SuperGears,APY Ventures,participant
-195,SuperGears,Emre Yıldız,participant
 195,SuperGears,KRAFTON,participant
 195,SuperGears,The TMRW Foundation,participant
+195,SuperGears,ACK Ventures,participant
 195,SuperGears,Yıldız Tekno GSYO,participant
 195,SuperGears,İbrahim Akman,participant
+195,SuperGears,Emre Yıldız,participant
+479,Oculera,Ünlü & Co,participant
+480,Forestall,Ünlü & Co,participant
+481,The Good Wild,Beyond Equal,participant
+481,The Good Wild,Founder One,participant
+481,The Good Wild,Light Eagle,participant
+481,The Good Wild,Ünlü & Co,participant
+483,Permify,FusionAuth,lead
 196,Blueit,Deniz Portföy,lead
 197,Apsiyon,Aareon Group,lead
 198,GoWit,Nuwa Capital,lead
+198,GoWit,Formus Capital,participant
 198,GoWit,APY Ventures,participant
 198,GoWit,DCP,participant
-198,GoWit,Formus Capital,participant
 199,Venlo,Kayacan Ventures,participant
 200,Onlayer,Oleka Capital,lead
 200,Onlayer,Deniz Ventures,participant
-200,Onlayer,Gelecek Etki GSYF,participant
-200,Onlayer,Invest101,participant
 200,Onlayer,Revo Capital,participant
+200,Onlayer,Invest101,participant
 200,Onlayer,Sandeep Gomes,participant
 200,Onlayer,Vestel Ventures,participant
+200,Onlayer,Gelecek Etki GSYF,participant
+478,Freya,DOMiNO Ventures,participant
+478,Freya,Y Combinator,participant
+478,Freya,Formosa Capital,participant
+478,Freya,Rebel Fund,participant
+478,Freya,BD Partners,participant
+478,Freya,N1 Tech,participant
+478,Freya,212,participant
+478,Freya,BLAST,participant
+478,Freya,Eight Capital,participant
+478,Freya,Maiora Rebel Ventures,participant
 201,Everstar,Third Prime VC,lead
 201,Everstar,Borusan Ventures,participant
+201,Everstar,Pelican Energy Partners,participant
 201,Everstar,EXCEL Services,participant
+201,Everstar,Virta Ventures,participant
 201,Everstar,Generational Partners,participant
 201,Everstar,Page One Ventures,participant
-201,Everstar,Pelican Energy Partners,participant
-201,Everstar,Virta Ventures,participant
 202,Novus,Yapay Zeka Fabrikası,lead
+71,Traick AI,iLab,lead
 203,TeklifimGelsin,Hedef Portföy,lead
 204,Borusan Lojistik,CEVA Logistics,lead
 205,Iron Games,Arcadia Gaming Partners,lead
 206,Bucked Games,Insha Ventures,lead
+477,Hyperever,Öncü GSYO,lead
+477,Hyperever,Murat Büyümez,participant
 207,Mindra,TQ Ventures,lead
+208,Polygraf AI,DOMiNO Ventures,participant
 208,Polygraf AI,Allegis Capital,participant
 208,Polygraf AI,Alumni Ventures,participant
-208,Polygraf AI,DOMiNO Ventures,participant
 208,Polygraf AI,DataPower VC,participant
 209,Carvak,Borusan Next,lead
-210,Şarjnerde,Aspar Asansör,lead
 210,Şarjnerde,Gaia Teknoloji,lead
-211,Upsonic,APY Ventures,participant
+210,Şarjnerde,Aspar Asansör,lead
+72,Pax Animi Games,Yapı Kredi Portföy Entertech GSYF,lead
+475,Portfoy,Inveo Ventures,lead
+211,Upsonic,Orange.fund,participant
+211,Upsonic,Gelecek Etki GSYF,participant
 211,Upsonic,Cem Sibay,participant
 211,Upsonic,Doğan Aksoy,participant
-211,Upsonic,Gelecek Etki GSYF,participant
-211,Upsonic,Orange.fund,participant
 211,Upsonic,Tambi Jalouqa,participant
 211,Upsonic,Taygun Alban,participant
+211,Upsonic,APY Ventures,participant
 212,Surveill,Simya VC,participant
+73,Envoyo,Navlungo,lead
 213,Flai,First Round Capital,lead
 213,Flai,Borusan Ventures,participant
 213,Flai,Innovation Endeavors,participant
 213,Flai,Y Combinator,participant
 214,Skymod,EGİAD Melekleri,lead
+74,ConverJinn,Alesta,lead
 216,Beespenser,EIT Manufacturing,lead
 217,GetirAraç,TikTak,lead
-218,Cypher Games,Play Ventures,lead
 218,Cypher Games,The Raine Group,lead
-218,Cypher Games,Big Bets,participant
+218,Cypher Games,Play Ventures,lead
 218,Cypher Games,MIT Endowment,participant
 218,Cypher Games,e2vc,participant
+218,Cypher Games,Big Bets,participant
 219,Marqby,SGlobe,lead
+220,Periodic Labs,a16z,participant
+220,Periodic Labs,NVIDIA,participant
 220,Periodic Labs,Accel,participant
-220,Periodic Labs,DST Global,participant
 220,Periodic Labs,Elad Gil,participant
+220,Periodic Labs,Jeff Dean,participant
 220,Periodic Labs,Eric Schmidt,participant
 220,Periodic Labs,Jeff Bezos,participant
-220,Periodic Labs,Jeff Dean,participant
-220,Periodic Labs,NVIDIA,participant
-220,Periodic Labs,a16z,participant
+220,Periodic Labs,DST Global,participant
+487,Menulux,ATP Capital,lead
+75,PixelByte,VLMedia,lead
 221,EchoTwin AI,Metis Ventures,lead
 221,EchoTwin AI,Automotive Ventures,participant
+221,EchoTwin AI,Supernova,participant
 221,EchoTwin AI,Eksim Ventures,participant
 221,EchoTwin AI,Higher Life Ventures,participant
-221,EchoTwin AI,Supernova,participant
 221,EchoTwin AI,Tesserakt Ventures,participant
 222,Dorinsight,TeklifimGelsin,lead
 223,Apollo,Arya VC,lead
 224,ConectoHub,idenfit,lead
+76,Loops AI,Launch Accelerator,lead
 225,Kahuna,Revo Capital,lead
 227,VReators,Kemal Temel,lead
 228,Interzoon Teknoloji,Ange Makine,lead
 229,SmartAlpha,Eksim Ventures,lead
 230,PhiTech,Eksim Ventures,lead
+231,Fonmap,Turkcell Yeni Teknolojiler GSYF,participant
 231,Fonmap,RePie Portföy,participant
 231,Fonmap,Tera Girişim,participant
-231,Fonmap,Turkcell Yeni Teknolojiler GSYF,participant
 232,dentalPrices,Casta Healthcare,lead
+233,PeriVision,Arya VC,lead
+233,PeriVision,DART Ventures,participant
+233,PeriVision,Zühlke Ventures,participant
+233,PeriVision,MEDKAP,participant
+233,PeriVision,SICTIC,participant
+233,PeriVision,Yapay Zeka Fabrikası,participant
+233,PeriVision,Venturekick,participant
+233,PeriVision,InaTec,participant
+233,PeriVision,Juchum Foundation,participant
+233,PeriVision,CADFEM,participant
+233,PeriVision,OOMNIUM,participant
+77,Born,Laton Ventures,participant
+77,Born,Tencent,participant
+77,Born,Accel,participant
 234,SuLe,Sharks & Partners,participant
+456,Bottom UP,Galata Business Angels,lead
+78,Affiniture Cards Limited,Moka United,lead
 236,Itz Nutz,ŞirketOrtağım,lead
 236,Itz Nutz,Mehmet Betil,participant
+455,Goldtag,RePie Portföy,lead
+455,Goldtag,Turkcell,participant
+455,Goldtag,Colendi,participant
+455,Goldtag,Finberg,participant
+455,Goldtag,Inveo Portföy,participant
+472,Parny,Webrazzi GSYF,lead
 237,Eachlabs,Revo Capital,participant
+532,Dengage,TIBAS Ventures,lead
+532,Dengage,Vestel Ventures,participant
+532,Dengage,Türkiye Kalkınma Fonu,participant
+532,Dengage,Gelecek Etki GSYF,participant
+532,Dengage,Maxis Ventures,participant
 238,Winfluencer,FCB Artgroup,lead
 238,Winfluencer,Yapay Zeka Fabrikası,lead
 238,Winfluencer,Decacorn Angels,participant
-239,reprai,Simya VC,lead
+238,Winfluencer,İTÜ ARI Teknokent,participant
+240,Breathment,Meerkat,participant
+240,Breathment,SCE Freiraum Ventures,participant
+240,Breathment,Ipp Investment,participant
+240,Breathment,Michael Friebe,participant
+240,Breathment,Claudia Fell,participant
+240,Breathment,Alihan Özbayrak,participant
 241,Onedocs,APY Ventures,participant
 241,Onedocs,Arz Portföy,participant
 242,MagicPay,ENA Venture Capital,lead
 243,Manibux,Insha Ventures,lead
 244,ThingsHappen,ŞirketOrtağım,lead
-245,Myth AI,Inveo Ventures,lead
 245,Myth AI,Revo Capital,lead
+245,Myth AI,Inveo Ventures,lead
 246,Aalo,Valor Equity Partners,lead
-246,Aalo,50Y,participant
-246,Aalo,Alumni Ventures,participant
-246,Aalo,Crescent Enterprises,participant
-246,Aalo,Crosscut,participant
-246,Aalo,Fine Structure Ventures,participant
-246,Aalo,Gaingels,participant
-246,Aalo,Harpoon Ventures,participant
-246,Aalo,Hitachi Ventures,participant
-246,Aalo,Hypernova,participant
-246,Aalo,Kindred Ventures,participant
-246,Aalo,MCJ,participant
-246,Aalo,NRG Energy,participant
-246,Aalo,Nucleation Capital,participant
-246,Aalo,Startupfon,participant
-246,Aalo,Tishman Speyer,participant
-246,Aalo,Vamos Ventures,participant
 246,Aalo,İTK Ventures,participant
+246,Aalo,Startupfon,participant
+246,Aalo,Fine Structure Ventures,participant
+246,Aalo,Hitachi Ventures,participant
+246,Aalo,Crosscut,participant
+246,Aalo,NRG Energy,participant
+246,Aalo,Vamos Ventures,participant
+246,Aalo,Tishman Speyer,participant
+246,Aalo,Kindred Ventures,participant
+246,Aalo,50Y,participant
+246,Aalo,Harpoon Ventures,participant
+246,Aalo,Crescent Enterprises,participant
+246,Aalo,Alumni Ventures,participant
+246,Aalo,MCJ,participant
+246,Aalo,Gaingels,participant
+246,Aalo,Nucleation Capital,participant
+246,Aalo,Hypernova,participant
 247,Mamentis,Kayacan Ventures,lead
 248,Kodgem,Infinia,lead
 249,Midas,QED Investors,lead
 249,Midas,IFC,participant
 251,Arf Lojistik Teknolojileri,Lojimod,lead
+468,Drivee,Tera Yatırım,lead
+79,Kondukto,Invicti,lead
 252,Bilet.com,Insha Ventures,lead
-253,Kuantist,Alpogan Sabri Erdoğan,participant
+454,Palabra AI,Seven Seven Six,lead
+454,Palabra AI,Creator Ventures,participant
+454,Palabra AI,Akın Babayiğit,participant
+467,Boxbilet,Paribu,lead
 253,Kuantist,Gravity Team,participant
 253,Kuantist,Murat Çetinkaya,participant
+253,Kuantist,Alpogan Sabri Erdoğan,participant
 254,Wupdoc,Sharks & Partners,participant
 255,Platform Sağlık Hizmetleri,Bupa Türkiye,lead
 256,Unmind,TELUS Global Ventures,lead
@@ -697,89 +919,115 @@ deal_id,company,investor,role
 256,Unmind,Project A,participant
 256,Unmind,Sapphire Ventures,participant
 257,fal.ai,Meritech Capital,lead
-257,fal.ai,Bessemer Venture Partners,participant
-257,fal.ai,First Round Capital,participant
-257,fal.ai,Google AI Futures Fund,participant
-257,fal.ai,Kindred Ventures,participant
-257,fal.ai,Notable Capital,participant
 257,fal.ai,Salesforce Ventures,participant
 257,fal.ai,Shopify Ventures,participant
+257,fal.ai,Google AI Futures Fund,participant
+257,fal.ai,Bessemer Venture Partners,participant
+257,fal.ai,Kindred Ventures,participant
+257,fal.ai,a16z,participant
+257,fal.ai,Notable Capital,participant
+257,fal.ai,First Round Capital,participant
 257,fal.ai,Unusual Ventures,participant
 257,fal.ai,Village Global,participant
-257,fal.ai,a16z,participant
+453,Good Job Games,Menlo Ventures,lead
+453,Good Job Games,Anthos Capital,lead
+453,Good Job Games,Bessemer Venture Partners,participant
+452,SmartPulse,Volue,lead
+80,IDaNote,Boğaziçi Ventures,lead
+466,1Komma5,Sabancı Climate Ventures,lead
 259,Vitayou,Murat Demirhan,lead
 260,Ortus4C,Bupa Türkiye,lead
 261,Delve,Insight Partners,lead
 262,Startups.watch,Inveo Ventures,lead
-263,Remus Enerji,Cleantech Ventures,participant
 263,Remus Enerji,DOMiNO Ventures,participant
+263,Remus Enerji,Cleantech Ventures,participant
 264,Milvus Robotics,TT Ventures GSYF,lead
 264,Milvus Robotics,APY Ventures,participant
-264,Milvus Robotics,Ak Portföy,participant
 264,Milvus Robotics,Bölgesel Kalkınma Fonu,participant
-264,Milvus Robotics,Inveo Ventures,participant
 264,Milvus Robotics,Maxis Ventures,participant
-265,TASS Vision,500 Global,participant
-265,TASS Vision,Activat,participant
-265,TASS Vision,Big Sky Capital,participant
-265,TASS Vision,Caucasus Ventures,participant
+264,Milvus Robotics,Inveo Ventures,participant
+264,Milvus Robotics,Ak Portföy,participant
+81,Nanomik,Arya VC,lead
+81,Nanomik,APY Ventures,participant
+81,Nanomik,Teknoloji ve İnovasyon Fonu,participant
+81,Nanomik,Derin Teknoloji GSYF,participant
+81,Nanomik,İTÜ ARI Teknokent,participant
 265,TASS Vision,DOMiNO Ventures,participant
-265,TASS Vision,IT Park Ventures,participant
-265,TASS Vision,Pragma Tech VC,participant
 265,TASS Vision,Purple Ventures,participant
+265,TASS Vision,Pragma Tech VC,participant
 265,TASS Vision,SABAH.fund,participant
+265,TASS Vision,Caucasus Ventures,participant
+265,TASS Vision,Big Sky Capital,participant
+265,TASS Vision,IT Park Ventures,participant
+265,TASS Vision,500 Global,participant
 265,TASS Vision,UzVC,participant
+265,TASS Vision,Activat,participant
 266,Virgosol,Revo Capital,lead
 267,Saykal Elektronik,İş Portföy Yenilenebilir Enerji Teknolojileri GSYF,lead
-267,Saykal Elektronik,APY Ventures,participant
-267,Saykal Elektronik,Empa Elektronik,participant
 267,Saykal Elektronik,Fark Holding,participant
-267,Saykal Elektronik,RePie Portföy,participant
+267,Saykal Elektronik,APY Ventures,participant
 267,Saykal Elektronik,T3 GSYF,participant
+267,Saykal Elektronik,RePie Portföy,participant
+267,Saykal Elektronik,Empa Elektronik,participant
+451,AET Electronics,Elkar Port,lead
 268,Treasy,APY Ventures,lead
 268,Treasy,Tera Portföy,participant
+469,Airalo,CVC Capital Partners,lead
+469,Airalo,Peak XV,participant
+469,Airalo,Antler Elevate,participant
+82,Circle Games,BITKRAFT Ventures,lead
+82,Circle Games,a16z Speedrun,participant
+82,Circle Games,Play Ventures,participant
+82,Circle Games,APY Ventures,participant
+82,Circle Games,e2vc,participant
 269,Logate,Odine,lead
-270,Loops AI,Mantra,participant
 270,Loops AI,Monday Capital,participant
+270,Loops AI,Mantra,participant
 271,Tark Games,Ludus Ventures,lead
-271,Tark Games,APY Ventures,participant
 271,Tark Games,Maxis Ventures,participant
+271,Tark Games,APY Ventures,participant
 272,DT Cloud,Yenilikçi ve İleri Teknolojiler GSYF,lead
+450,UDEPA,Enocta,lead
 273,OctoXLabs,Yapı Kredi FRWRD Ventures,lead
-273,OctoXLabs,Finberg,participant
 273,OctoXLabs,Gelecek Etki GSYF,participant
-273,OctoXLabs,Maxis Ventures,participant
-273,OctoXLabs,TT Ventures GSYF,participant
 273,OctoXLabs,Teknoloji ve İnovasyon Fonu,participant
+273,OctoXLabs,TT Ventures GSYF,participant
+273,OctoXLabs,Finberg,participant
+273,OctoXLabs,Maxis Ventures,participant
 274,Baktek,Pragma Capital Partners,lead
-274,Baktek,Haluk Bayraktar,participant
 274,Baktek,Murat Can Ertöz,participant
+274,Baktek,Haluk Bayraktar,participant
+449,Boby.ai,Revo Capital,participant
 275,Easyapp,Aykut Karaalioğlu,lead
 276,Tamamlıyo,Nexrone Global,lead
-276,Tamamlıyo,Ahmet Taşpınar,participant
 276,Tamamlıyo,Ali Çebi,participant
-276,Tamamlıyo,Emre Akman,participant
-276,Tamamlıyo,Sami Ergüneş,participant
-276,Tamamlıyo,Selim Gündoğan,participant
-276,Tamamlıyo,Selman Delil,participant
-276,Tamamlıyo,Serpil Dedeoğlu,participant
-276,Tamamlıyo,Taner Selamioğlu,participant
-276,Tamamlıyo,Yeşim Çevik,participant
 276,Tamamlıyo,Şamil Demir,participant
+276,Tamamlıyo,Taner Selamioğlu,participant
+276,Tamamlıyo,Sami Ergüneş,participant
+276,Tamamlıyo,Selman Delil,participant
+276,Tamamlıyo,Selim Gündoğan,participant
+276,Tamamlıyo,Ahmet Taşpınar,participant
+276,Tamamlıyo,Emre Akman,participant
+276,Tamamlıyo,Serpil Dedeoğlu,participant
+276,Tamamlıyo,Yeşim Çevik,participant
 277,ManageCash,Pars VC,lead
-278,EverDye,Crédit Mutuel Innovation,lead
 278,EverDye,Daphni,lead
+278,EverDye,Crédit Mutuel Innovation,lead
 278,EverDye,212 NexT,participant
-278,EverDye,Asterion Ventures,participant
 278,EverDye,European Innovation Council,participant
-278,EverDye,Maki.vc,participant
 278,EverDye,Ring Capital,participant
+278,EverDye,Asterion Ventures,participant
+278,EverDye,Maki.vc,participant
 279,Orbina AI,ENA Venture Capital,lead
 280,Beekod,H2O Investment,lead
 281,Doktar,European Circular Bioeconomy Fund,lead
 281,Doktar,Pymwymic,lead
 281,Doktar,Diffusion Capital Partners,participant
 282,Ticimax,team.blue,lead
+448,Mavis Games,Habby,lead
+473,Simplisales,SFC Capital,lead
+473,Simplisales,Startup Wise Guys,participant
+473,Simplisales,Wise Angels,participant
 283,IdeaSoft,Sipay,lead
 284,Enlighty AI,ENA Venture Capital,lead
 284,Enlighty AI,TRAngels,participant
@@ -794,134 +1042,199 @@ deal_id,company,investor,role
 288,Payrails,General Catalyst,participant
 289,Kolaj Co,Bixcod Teknoloji,lead
 290,VenueX,Orbit Startups,lead
-290,VenueX,Akkök Holding,participant
 290,VenueX,Akyaşam,participant
+290,VenueX,Akkök Holding,participant
 290,VenueX,RePie Portföy,participant
 291,Branchsight,Teknoloji Yatırım,lead
-291,Branchsight,Arz Portföy,participant
 291,Branchsight,Berkay Mollamustafaoğlu,participant
 291,Branchsight,Yaman Tunaoğlu,participant
+291,Branchsight,Arz Portföy,participant
+465,MUBI,Sequoia,lead
+465,MUBI,Summit Partners,participant
+465,MUBI,Closer Media,participant
 292,idenfit,Ünlü & Co,lead
 292,idenfit,Pragma Capital Partners,participant
 292,idenfit,Sistem Global,participant
 292,idenfit,Türkiye Kalkınma Fonu,participant
 293,Werover,Alchemist Doha,lead
-293,Werover,Ata Akça,participant
-293,Werover,Burcu Gezegen,participant
+293,Werover,Kerim Kotan,participant
 293,Werover,Cleantech Ventures,participant
 293,Werover,Erdem Holding,participant
+293,Werover,Ata Akça,participant
 293,Werover,Founder One,participant
-293,Werover,Kerim Kotan,participant
+293,Werover,Burcu Gezegen,participant
 293,Werover,Yalın Karadoğan,participant
 295,Virasoft,Eksim Ventures,lead
 296,DefensX,Eksim Ventures,lead
 297,Algoma,Zacua Ventures,lead
-297,Algoma,ComposeVC,participant
 297,Algoma,DOMiNO Ventures,participant
-297,Algoma,Iron Prairie Ventures,participant
 297,Algoma,SOSV,participant
+297,Algoma,Iron Prairie Ventures,participant
+297,Algoma,ComposeVC,participant
 298,Valenspara,Insha Ventures,lead
 299,TaleMonster Games,General Catalyst,lead
+299,TaleMonster Games,a16z Speedrun,participant
 299,TaleMonster Games,Arcadia Gaming Partners,participant
 299,TaleMonster Games,Ludus Ventures,participant
-299,TaleMonster Games,a16z Speedrun,participant
+440,Materix,Decacorn Angels,lead
 300,Co-one,Ak Portföy,lead
-300,Co-one,DOMiNO Ventures,participant
-300,Co-one,LEAP Investment,participant
 300,Co-one,Maxis Ventures,participant
+300,Co-one,DOMiNO Ventures,participant
 300,Co-one,TechOne VC,participant
+300,Co-one,LEAP Investment,participant
+439,Raquun IoT,Aksa Müşteri Çözümleri,lead
+464,MilSOFT,Forte Bilgi İletişim,lead
 301,Alpaka Games,Ludus Ventures,participant
-301,Alpaka Games,Revo Capital,participant
 301,Alpaka Games,a16z Speedrun,participant
+301,Alpaka Games,Revo Capital,participant
+83,AppLovin game studios,Tripledot Studios,lead
 302,Fuse Games,Griffin Gaming Partners,lead
-302,Fuse Games,Actera,participant
 302,Fuse Games,Lakestar,participant
 302,Fuse Games,NFX,participant
+302,Fuse Games,Actera,participant
 303,Rentser,Kayacan Ventures,lead
 304,Trendyol GO,Uber,lead
+432,Peki,ANDX Global,lead
+433,Slash,ANDX Global,lead
 305,Fuze,Galaxy,lead
 305,Fuze,e& capital,lead
-306,Sneaks Up,Azimut Portföy,participant
 306,Sneaks Up,Lycian Capital,participant
+306,Sneaks Up,Azimut Portföy,participant
 306,Sneaks Up,Maxis Ventures,participant
+462,Khazna,TIBAS Ventures,participant
+462,Khazna,Speedinvest,participant
+462,Khazna,SANAD Fund for MSME,participant
+462,Khazna,anb capital,participant
+462,Khazna,Aljazira Capital,participant
+462,Khazna,Khwarizmi Ventures,participant
+462,Khazna,Nclude,participant
+462,Khazna,ICU Ventures,participant
+462,Khazna,Quona Capital,participant
+462,Khazna,DisrupTech Ventures,participant
 307,Dream Games,CVC Capital Partners,lead
 307,Dream Games,Blackstone,participant
 309,Kiralarsın,TIBAS Ventures,lead
 309,Kiralarsın,Arya VC,participant
 309,Kiralarsın,QNBEYOND Ventures,participant
+540,Lotus Flow,HubX,lead
 310,HOGO Games,Red Axe Games,lead
-311,Datatruck,Aloqa Ventures,participant
 311,Datatruck,DOMiNO Ventures,participant
+311,Datatruck,Aloqa Ventures,participant
 311,Datatruck,IT Park Ventures,participant
+84,Planla.ai,Kayacan Ventures,lead
 312,Boby AI,London Venture Partners,lead
 312,Boby AI,Diffusion Capital Partners,participant
 312,Boby AI,F4 Fund,participant
 313,Fourier,General Catalyst,lead
 313,Fourier,Paramark Ventures,lead
-313,Fourier,Airbus Ventures,participant
 313,Fourier,Borusan Ventures,participant
-313,Fourier,GSBackers,participant
+313,Fourier,Airbus Ventures,participant
 313,Fourier,MCJ,participant
+313,Fourier,GSBackers,participant
 313,Fourier,Positive Ventures,participant
-314,MaestroHub,Cevher Grubu,participant
+426,VNGRS,BtcTurk,lead
 314,MaestroHub,Fark Labs,participant
+314,MaestroHub,Cevher Grubu,participant
+424,Yuppo,Logo Ventures,participant
+424,Yuppo,Wamda,participant
+424,Yuppo,Faruk Eczacıbaşı,participant
+424,Yuppo,Ahu Serter,participant
+424,Yuppo,Münteha Adalı,participant
+424,Yuppo,Mert Fırat,participant
+424,Yuppo,Ali Kerim Diler,participant
+424,Yuppo,Okan Coşgun,participant
+424,Yuppo,Ak Portföy,participant
+463,n11,DMSF Holding,lead
+85,Sipay,Elephant,lead
+85,Sipay,QuantumLight VC,participant
 315,PhilosopherKing,212,lead
 315,PhilosopherKing,468 Capital,lead
 316,Time Reactor,Siskon Endüstriyel Otomasyon,lead
 317,Feraset,Play Ventures,participant
 317,Feraset,e2vc,participant
 318,FlexyWatt,Ahmet Bilgen,lead
+86,Uniti AI,Prudence,lead
+86,Uniti AI,Alate Partners,participant
+86,Uniti AI,Flex Capital,participant
+86,Uniti AI,Observer Capital,participant
+86,Uniti AI,RE Angels,participant
+87,MehirApp,Insha Ventures,lead
 319,Büyütech,Teknoloji ve İnovasyon Fonu,lead
+420,Viseur AI,Decacorn Angels,lead
 320,Peak,UiPath,lead
+88,Jobtogo,KT Portföy,participant
+88,Jobtogo,APY Ventures,participant
+88,Jobtogo,SGlobe,participant
+88,Jobtogo,Ahu Serter,participant
+88,Jobtogo,Alim Küçükpehlivan,participant
+88,Jobtogo,Onur Bayındır,participant
 322,Fazla,Deniz Portföy,participant
 323,Replenit,Logo Ventures,lead
+323,Replenit,Caucasus Ventures,participant
+323,Replenit,Bülent Çelebi,participant
+323,Replenit,Kaan Boyner,participant
+323,Replenit,Görkem Güven,participant
+323,Replenit,Varol Civil,participant
 323,Replenit,Arif Akdağ,participant
 323,Replenit,Ata Uzunhasan,participant
-323,Replenit,Bülent Çelebi,participant
-323,Replenit,Caucasus Ventures,participant
-323,Replenit,Görkem Güven,participant
-323,Replenit,Kaan Boyner,participant
-323,Replenit,Tunç Berkman,participant
-323,Replenit,Varol Civil,participant
 323,Replenit,Özgür Erdem,participant
-324,Navlungo,Akiş GYO,participant
-324,Navlungo,Akkök Holding,participant
-324,Navlungo,Arya VC,participant
+323,Replenit,Tunç Berkman,participant
 324,Navlungo,Arz Portföy,participant
-324,Navlungo,MOST Ventures,participant
-324,Navlungo,OBSS Ventures,participant
 324,Navlungo,idacapital,participant
+324,Navlungo,Akkök Holding,participant
+324,Navlungo,Akiş GYO,participant
+324,Navlungo,Arya VC,participant
+324,Navlungo,OBSS Ventures,participant
+324,Navlungo,MOST Ventures,participant
 325,Workflex,Expertera,lead
 326,Perculus,Constructor Tech,lead
 327,Yuva,Startans,lead
 328,Surpass Games,Laton Ventures,lead
 329,Angel Effect,NetSafe,lead
+470,Spiky.ai,Amrock,participant
+470,Spiky.ai,TechOne VC,participant
+470,Spiky.ai,Roo Capital,participant
+470,Spiky.ai,Draper,participant
+470,Spiky.ai,GNV,participant
+470,Spiky.ai,Ignite Ventures,participant
+470,Spiky.ai,Innovent,participant
+470,Spiky.ai,Kültepe,participant
+470,Spiky.ai,APY Ventures,participant
+470,Spiky.ai,43North,participant
 330,EtraPay,Ava Labs,lead
 331,Pointship,Startup Wise Guys,participant
+461,Flow48,Breega,lead
+461,Flow48,212,participant
+461,Flow48,Speedinvest,participant
+461,Flow48,Daphni,participant
+461,Flow48,Endeavor Catalyst,participant
+461,Flow48,Evolution Ventures,participant
+461,Flow48,+VC,participant
 332,Splitvolt,Vestel Ventures,participant
 333,Eachlabs,Right Side Capital,lead
+333,Eachlabs,ENA Venture Capital,participant
+333,Eachlabs,Treeo VC,participant
 333,Eachlabs,Alper Güler,participant
 333,Eachlabs,Andaç Türkmen,participant
 333,Eachlabs,Begim Başlıgil,participant
 333,Eachlabs,Cihat İmamoğlu,participant
 333,Eachlabs,Dara Hizveren,participant
-333,Eachlabs,ENA Venture Capital,participant
+333,Eachlabs,Gökben Demir,participant
 333,Eachlabs,Galip Selçuk,participant
 333,Eachlabs,Gertjan Ndoja,participant
-333,Eachlabs,Gökben Demir,participant
 333,Eachlabs,Korhan Erçin,participant
 333,Eachlabs,Kristian Serani,participant
 333,Eachlabs,Nevzat Aydın,participant
 333,Eachlabs,Orçun Şimşek,participant
 333,Eachlabs,Serra Küçükoğlu,participant
 333,Eachlabs,Silva Ndoja,participant
-333,Eachlabs,Treeo VC,participant
-334,Albert Health,Ak Portföy,participant
-334,Albert Health,Eksim Ventures,participant
-334,Albert Health,Maxis Ventures,participant
+411,Good Job Games,Menlo Ventures,lead
 334,Albert Health,Sabancı Ventures,participant
-334,Albert Health,TT Ventures GSYF,participant
+334,Albert Health,Ak Portföy,participant
+334,Albert Health,Maxis Ventures,participant
 334,Albert Health,Yapay Zeka Fabrikası,participant
+334,Albert Health,Eksim Ventures,participant
+334,Albert Health,TT Ventures GSYF,participant
 335,QuEra,Google,lead
 335,QuEra,Sabancı Ventures,participant
 335,QuEra,SoftBank Vision Fund 2,participant
@@ -929,16 +1242,25 @@ deal_id,company,investor,role
 336,Tripy,Ahu Serter,participant
 336,Tripy,Selcen Uyguntüzel,participant
 337,Aposto,Paribu,lead
+460,Finsmart AI,ENA Venture Capital,lead
+338,Mundi,Speedinvest,lead
 338,Mundi,DeBa Ventures,participant
-338,Mundi,Speedinvest,participant
+458,Integral,General Catalyst,lead
+458,Integral,Cherry Ventures,lead
+458,Integral,Puzzle Ventures,participant
+459,fal.ai,Notable Capital,lead
+459,fal.ai,Bessemer Venture Partners,lead
+459,fal.ai,a16z,participant
+459,fal.ai,Kindred Ventures,participant
+459,fal.ai,First Round Capital,participant
 339,Tyba,Energize Capital,lead
 339,Tyba,Borusan Ventures,participant
-339,Tyba,Lorimer,participant
-339,Tyba,Mobilize Climate Capital,participant
 339,Tyba,Pear VC,participant
+339,Tyba,Mobilize Climate Capital,participant
 339,Tyba,Powerhouse,participant
-339,Tyba,Virta Ventures,participant
 339,Tyba,Wireframe,participant
+339,Tyba,Virta Ventures,participant
+339,Tyba,Lorimer,participant
 340,Playable Factory,Ludus Ventures,lead
 341,Eluvium,Simya VC,lead
 341,Eluvium,Heartfelt Capital,participant
@@ -947,24 +1269,38 @@ deal_id,company,investor,role
 342,Fimple,APY Ventures,participant
 342,Fimple,Tera Portföy,participant
 343,Onlayer,Gelecek Etki GSYF,lead
-343,Onlayer,Global Trust Ventures,participant
+343,Onlayer,Sytze Koolen,participant
 343,Onlayer,Mehmet Ali Tombalak,participant
 343,Onlayer,Mehmet Sait Halıcı,participant
-343,Onlayer,Sytze Koolen,participant
+343,Onlayer,Global Trust Ventures,participant
 343,Onlayer,Vestel Ventures,participant
+404,Game Changer Worldwide,Boğaziçi Ventures,lead
+403,Netcad,Hedef Portföy,participant
+403,Netcad,Neo Portföy,participant
+403,Netcad,Ral GSYO,participant
 345,Everpixel,VLMedia,lead
 346,TeamSec,Deniz Ventures,participant
 346,TeamSec,Rasmal Ventures,participant
 347,Hepsiburada,Kaspi.kz,lead
 348,Turan,United Payment,lead
 349,HockeyStack,Bessemer Venture Partners,lead
-349,HockeyStack,QNBEYOND Ventures,participant
-349,HockeyStack,Uncorrelated,participant
 349,HockeyStack,Y Combinator,participant
+349,HockeyStack,Uncorrelated,participant
+349,HockeyStack,QNBEYOND Ventures,participant
+350,Grower,H2O Investment,participant
+457,Axoflow,Credo Ventures,participant
+457,Axoflow,e2vc,participant
+457,Axoflow,EBRD,participant
 351,Wboxgo,Capital Collective,lead
+398,OneNewOne,Alesta Yatırım,lead
 352,Mega Fortuna,Aonic,lead
 353,Büyütech,T3 GSYF,lead
 354,FineDine,Arya VC,lead
+89,Minted Connect,APY Ventures,lead
+89,Minted Connect,Insha Ventures,participant
+89,Minted Connect,ForInvest,participant
+89,Minted Connect,Tmob,participant
+89,Minted Connect,Kayacan Ventures,participant
 355,Lojipay,Diginak,lead
 356,NN Hayat ve Emeklilik,Zurich Türkiye,lead
 357,ActZero,WatchGuard,lead
@@ -975,4 +1311,6 @@ deal_id,company,investor,role
 359,Skai Apple Search Ads business,MobileAction,lead
 360,Magnus,Decacorn Angels,participant
 360,Magnus,Techventure VC,participant
+90,NEOPAY,Dgpays,lead
+90,NEOPAY,Arcapita,lead
 361,Meetgate,ŞirketOrtağım,lead

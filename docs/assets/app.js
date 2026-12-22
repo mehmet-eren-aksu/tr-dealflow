@@ -25,7 +25,7 @@ const bar = (name, v, col, cls="") => `<div class="bar2 ${cls}"><span>${name}</s
 
 // ---------- KPIs & findings ----------
 const K = DATA.kpi, I = DATA.insights, inv = DATA.investors, T = DATA.timeline;
-const fd = s => new Date(s).toLocaleDateString(L.locale, {month: "long", year: "numeric"});
+const fd = s => new Date(s).toLocaleDateString(L.locale, {month: "long", year: "numeric", timeZone: "UTC"});
 $("m-range").textContent = `${fd(K.from)} – ${fd(K.to)}`;
 $("k-deals").textContent = K.deals;
 $("k-rounds").textContent = K.rounds;
@@ -43,7 +43,7 @@ $("n-coverage").innerHTML = L.coverageNote(I);
 // ---------- Timeline (stacked bars, one count axis; dashed line = articles published by Egirişim) ----------
 CHARTS.push(function(){
   const box = $("c-time"); box.innerHTML = "";
-  const W = Math.max(320, box.clientWidth), small = W < 560, H = small ? 260 : 300, m = {t:16,r:8,b:small?62:58,l:30};
+  const W = Math.max(320, box.clientWidth), small = W < 560, H = small ? 278 : 318, m = {t:16,r:8,b:small?80:76,l:30};
   const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, width:"100%", role:"img", "aria-label":L.time.aria}, box);
   const keys = ["hq_turkey","turkish_founders","turkish_investor"], cols = ["--s1","--s2","--s3"];
   const art = T.every(r => r.articles != null);
@@ -56,9 +56,10 @@ CHARTS.push(function(){
     keys.forEach((k,j)=>{ if(!r[k]) return; const top = y(acc+r[k]), bot = y(acc), last = keys.slice(j+1).every(kk=>!r[kk]);
       const h = bot-top-(acc>0?2:0);
       el("path",{d: last ? barPath(x, top, w, h, 4) : `M${x},${top}h${w}v${h}h${-w}Z`, fill:`var(${cols[j]})`}, svg); acc += r[k]; });
-    txt(svg, x+w/2, y(tot[i])-6, tot[i], {"text-anchor":"middle", class:"val"});
     txt(svg, x+w/2, H-m.b+18, small ? L.time.qShort(r.q) : L.time.q(r.q), {"text-anchor":"middle", class:"lbl"});
-    txt(svg, x+w/2, H-m.b+36, small ? L.time.acqShort(r.acquisition) : L.time.acq(r.acquisition), {"text-anchor":"middle"});
+    // under the bar, not on top of it: there the total would collide with the dashed line
+    txt(svg, x+w/2, H-m.b+36, small ? tot[i] : L.time.total(tot[i]), {"text-anchor":"middle", class:"val"});
+    txt(svg, x+w/2, H-m.b+54, small ? L.time.acqShort(r.acquisition) : L.time.acq(r.acquisition), {"text-anchor":"middle"});
   });
   if (art) {
     const cx = i => m.l+i*bw+bw/2;
@@ -76,7 +77,7 @@ CHARTS.push(function(){
 // ---------- Investors (horizontal stacked: led + participated) ----------
 CHARTS.push(function(){
   const box = $("c-inv"); box.innerHTML = "";
-  const W = Math.max(320, box.clientWidth), rows = inv.slice(0,15), rowH = 26, m = {t:8,r:30,b:8,l:Math.min(190, W*0.42)}, H = m.t+m.b+rows.length*rowH;
+  const W = Math.max(320, box.clientWidth), rows = inv.slice(0,15), rowH = 26, m = {t:8,r:30,b:8,l:Math.min(190, W*0.46)}, H = m.t+m.b+rows.length*rowH;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, width:"100%", role:"img", "aria-label":L.inv.aria}, box);
   const max = Math.max(...rows.map(r=>r.deals)), iw = W-m.l-m.r, x = v => iw*v/max;
   rows.forEach((r,i)=>{
