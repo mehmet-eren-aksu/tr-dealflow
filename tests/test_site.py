@@ -50,7 +50,6 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(i["founders_share"], {"2025": [0, 2], "2026": [1, 1]})
         self.assertEqual(i["acq_price_missing"], [1, 1])
         self.assertEqual(i["missing_by_link"]["hq_turkey"]["stage"], [1, 2])
-        self.assertEqual(i["specialists"]["gaming"], [0, 2])  # A and C also invest in fintech; B1 has one round
         self.assertEqual(i["articles_per_quarter"], {"2025": 2.5, "2026": 3.0})
 
 

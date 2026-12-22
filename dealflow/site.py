@@ -59,17 +59,7 @@ def insights(deals: list[dict], timeline: list[dict]) -> dict:
     def share(pool, test):
         return [sum(map(test, pool)), len(pool)]
 
-    sectors_of = defaultdict(list)  # investor -> sector of each round
-    for d in rounds:
-        for name in d["lead"] + d["other"]:
-            sectors_of[name].append(d["sector"])
-
-    def specialists(sector):  # investors with 2+ rounds, at least one in `sector`: how many invest only there
-        pool = [s for s in sectors_of.values() if len(s) >= 2 and sector in s]
-        return [sum(set(s) == {sector} for s in pool), len(pool)]
-
     acquisitions = [d for d in deals if d["stage"] == "acquisition"]
-    hq = [d for d in rounds if d["link"] == "hq_turkey"]
     return {
         "founders_share": {y: share([d for d in rounds if d["date"].startswith(y)],
                                     lambda d: d["link"] == "turkish_founders") for y in years},
@@ -80,8 +70,6 @@ def insights(deals: list[dict], timeline: list[dict]) -> dict:
                             for link in ("hq_turkey", "turkish_founders", "turkish_investor")
                             for pool in [[d for d in rounds if d["link"] == link]]},
         "acq_price_missing": share(acquisitions, lambda d: d["amount"] is None),
-        "top_hq_sector": [*Counter(d["sector"] for d in hq).most_common(1)[0], len(hq)],
-        "specialists": {s: specialists(s) for s in ("gaming", "fintech")},
         "apy_2025": sum("APY Ventures" in d["lead"] + d["other"] for d in rounds if d["date"].startswith("2025")),
     }
 

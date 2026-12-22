@@ -36,7 +36,6 @@ const safeInv = inv.map(i => ({...i, name: esc(i.name)}));
 $("findings").innerHTML = L.findings(I, K, safeInv, share).filter(Boolean)
   .map((f, i) => `<li><i>${String(i+1).padStart(2, "0")}</i><span>${f}</span></li>`).join("");
 $("n-time").innerHTML = L.timeNote(I, share);
-$("n-sec").innerHTML = L.sectorNote(I);
 $("n-transp").innerHTML = L.transpNote(I);
 $("n-coverage").innerHTML = L.coverageNote(I);
 
